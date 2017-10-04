@@ -16,6 +16,7 @@ class MiniTreeMakerCommon {
   int    npv;
   int    jet_n;
   int    mu_n;
+
   std::vector<double> * mu_pt;
   std::vector<double> * mu_eta;
   std::vector<double> * mu_phi;
