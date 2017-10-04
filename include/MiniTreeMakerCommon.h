@@ -24,12 +24,23 @@ class MiniTreeMakerCommon {
   std::vector<double> * incl_mu_pt;
   std::vector<double> * incl_mu_eta;
   std::vector<double> * incl_mu_phi;
+  std::vector<double> * mu_sf;
+  std::vector<double> * mu_trigsf;
+  std::vector<double> * mu_trigmceff;
+  std::vector<bool> * mu_trigMatch;
   
   std::vector< std::pair<float,std::string> > * mu_syspt_vec;
   std::vector< std::pair<float,std::string> > * mu_syssf_vec;
   std::vector< std::pair<float,std::string> > * mu_systrigsf_vec;
   
+  std::vector<double> * el_pt;
+  std::vector<double> * el_eta;
+  std::vector<double> * el_phi;
   std::vector<double> * el_d0sig;
+  std::vector<double> * el_sf;
+  std::vector<double> * el_trigsf;
+  std::vector<double> * el_trigmceff;
+  std::vector<bool> * el_trigMatch;
   
   std::vector<double> * tlep_dressed_pt;
   std::vector<double> * tlep_dressed_eta;
@@ -59,22 +70,15 @@ class MiniTreeMakerCommon {
   std::vector<double> * tjet_eta;
   std::vector<double> * tjet_phi;
   std::vector<double> * tjet_e;
-  std::vector<double> * mu_sf;
-  std::vector<double> * mu_trigsf;
   
   int tparton_pdgId1;
   int tparton_pdgId2;
   
 
-  double mu_trigmceff;
-  bool   mu_trigMatch;
   int    el_n;
-  double el_sf;
-  double el_trigmceff;
-  double el_trigsf;
-  bool   el_trigMatch;
   bool   passTrigger_el;
   bool   passTrigger_mu;
+
   double   tboson_pt;
   double   tboson_eta;
   double   tboson_phi;
@@ -93,12 +97,23 @@ class MiniTreeMakerCommon {
   incl_mu_eta->clear();
   incl_mu_phi->clear();
   mu_trigsf->clear();
+  mu_trigmceff->clear();
+  mu_trigMatch->clear();
   mu_sf->clear();
   mu_syspt_vec->clear();
   mu_syssf_vec->clear();
   mu_systrigsf_vec->clear();
 
+
+  el_pt->clear();
+  el_eta->clear();
+  el_phi->clear();
   el_d0sig->clear();
+  el_trigsf->clear();
+  el_trigmceff->clear();
+  el_trigMatch->clear();
+  el_sf->clear();
+
 
   tlep_dressed_pt->clear();
   tlep_dressed_eta->clear();
