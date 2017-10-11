@@ -3,6 +3,10 @@
 //#include "MiniTreeMaker.h"
   //Output tree variables
 
+#include <string>
+#include <map>
+
+
 class MiniTreeMakerCommon {
 
   friend class MiniTreeMaker;
@@ -21,6 +25,7 @@ class MiniTreeMakerCommon {
   std::vector<double> * mu_eta;
   std::vector<double> * mu_phi;
   std::vector<double> * mu_d0sig;
+  std::vector<double> * mu_charge;
   std::vector<double> * incl_mu_pt;
   std::vector<double> * incl_mu_eta;
   std::vector<double> * incl_mu_phi;
@@ -29,19 +34,26 @@ class MiniTreeMakerCommon {
   std::vector<double> * mu_trigmceff;
   std::vector<bool> * mu_trigMatch;
   
-  std::vector< std::pair<float,std::string> > * mu_syspt_vec;
-  std::vector< std::pair<float,std::string> > * mu_syssf_vec;
-  std::vector< std::pair<float,std::string> > * mu_systrigsf_vec;
+  std::vector< std::map<std::string, float> > * mu_syspt_vec;
+  std::vector< std::map<std::string, float> > * mu_syssf_vec;
+  std::vector< std::map<std::string, float> > * mu_systrigsf_vec;
   
   std::vector<double> * el_pt;
   std::vector<double> * el_eta;
   std::vector<double> * el_phi;
   std::vector<double> * el_d0sig;
-  std::vector<double> * el_sf;
+  std::vector<double> * el_recosf;
+  std::vector<double> * el_idsf;
+  std::vector<double> * el_charge;
   std::vector<double> * el_trigsf;
   std::vector<double> * el_trigmceff;
   std::vector<bool> * el_trigMatch;
   
+  std::vector< std::map<std::string, float> > * el_syspt_vec;
+  std::vector< std::map<std::string, float> > * el_sysrecosf_vec;
+  std::vector< std::map<std::string, float> > * el_sysidsf_vec;
+  std::vector< std::map<std::string, float> > * el_systrigsf_vec;
+
   std::vector<double> * tlep_dressed_pt;
   std::vector<double> * tlep_dressed_eta;
   std::vector<double> * tlep_dressed_phi;
@@ -93,6 +105,7 @@ class MiniTreeMakerCommon {
   mu_eta->clear();
   mu_phi->clear();
   mu_d0sig->clear();
+  mu_charge->clear();
   incl_mu_pt->clear();
   incl_mu_eta->clear();
   incl_mu_phi->clear();
@@ -103,8 +116,7 @@ class MiniTreeMakerCommon {
   mu_syspt_vec->clear();
   mu_syssf_vec->clear();
   mu_systrigsf_vec->clear();
-
-
+  
   el_pt->clear();
   el_eta->clear();
   el_phi->clear();
@@ -112,8 +124,9 @@ class MiniTreeMakerCommon {
   el_trigsf->clear();
   el_trigmceff->clear();
   el_trigMatch->clear();
-  el_sf->clear();
-
+  el_recosf->clear();
+  el_idsf->clear();
+  el_charge->clear();
 
   tlep_dressed_pt->clear();
   tlep_dressed_eta->clear();
