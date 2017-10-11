@@ -54,6 +54,10 @@ class MiniTreeMakerCommon {
   std::vector< std::map<std::string, float> > * el_sysidsf_vec;
   std::vector< std::map<std::string, float> > * el_systrigsf_vec;
 
+  std::map<std::string, float> * u_et;
+  std::map<std::string, float> * u_phi;
+  std::map<std::string, float> * u_sumet;
+
   std::vector<double> * tlep_dressed_pt;
   std::vector<double> * tlep_dressed_eta;
   std::vector<double> * tlep_dressed_phi;
