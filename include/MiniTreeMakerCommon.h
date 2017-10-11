@@ -1,7 +1,7 @@
 #ifndef MINITREEMAKERCOMMON_H
 #define MINITREEMAKERCOMMON_H
 //#include "MiniTreeMaker.h"
-  //Output tree variables
+//Output tree variables
 
 #include <string>
 #include <map>
@@ -10,14 +10,23 @@
 class MiniTreeMakerCommon {
 
   friend class MiniTreeMaker;
- public: 
+  friend class MiniTreeMaker13TeV;
+  friend class Anahelp;
+  
+  public: 
   MiniTreeMakerCommon(){};
   virtual ~MiniTreeMakerCommon(){};
+
+  private:
   
- private:
+  bool m_isMC;
+  
+  
   //eventwise variables
   std::map<std::string, float> EventWeight;
-  double vxp_z_0;
+  float    RunNumber;
+  float    EvtNumber;
+  float    vxp_z0;
   float    npv;
   float    nintime;
   float    bcid;
@@ -25,200 +34,418 @@ class MiniTreeMakerCommon {
   bool   passTrigger_el;
   bool   passTrigger_mu;
 
+  //jets "just for fun"
+  std::vector<float> * jet_pt;
+  std::vector<float> * jet_eta;
+  std::vector<float> * jet_phi;
+
   //muon kinematics and variables
-  std::vector<double> * mu_pt;
-  std::vector<double> * mu_eta;
-  std::vector<double> * mu_phi;
-  std::vector<double> * mu_charge;
-  std::vector<double> * mu_d0sig;
-  std::vector<double> * mu_delta_z0;
-  std::vector<double> * mu_ptvarcone30;
-  std::vector<double> * mu_topoetcone20;
-  std::vector<double> * mu_idsf;
-  std::vector<double> * mu_isosf;
-  std::vector<double> * mu_trigsf;
-  std::vector<double> * mu_trigmceff;
+  std::vector<float> * mu_pt;
+  std::vector<float> * mu_eta;
+  std::vector<float> * mu_phi;
+  std::vector<float> * mu_charge;
+  std::vector<float> * mu_d0sig;
+  std::vector<float> * mu_delta_z0;
+  std::vector<float> * mu_ptvarcone30;
+  std::vector<float> * mu_topoetcone20;
+  std::vector<float> * mu_idsf;
+  std::vector<float> * mu_isosf;
+  std::vector<float> * mu_trigsf;
+  std::vector<float> * mu_trigmceff;
   std::vector<bool> * mu_trigMatch;
   std::vector<bool> * mu_inrecoil;
-  
+
   //muon systematics
   std::vector< std::map<std::string, float> > * mu_syspt_vec;
   std::vector< std::map<std::string, float> > * mu_sysidsf_vec;
   std::vector< std::map<std::string, float> > * mu_sysisosf_vec;
   std::vector< std::map<std::string, float> > * mu_systrigsf_vec;
-  
+
   //electron kinematics and variables
-  std::vector<double> * el_pt;
-  std::vector<double> * el_eta;
-  std::vector<double> * el_phi;
-  std::vector<double> * el_charge;
-  std::vector<double> * el_d0sig;
-  std::vector<double> * el_delta_z0;
-  std::vector<double> * el_ptvarcone20;
-  std::vector<double> * el_topoetcone20;
-  std::vector<double> * el_recosf;
-  std::vector<double> * el_idsf;
-  std::vector<double> * el_isosf;
-  std::vector<double> * el_trigsf;
-  std::vector<double> * el_trigmceff;
+  std::vector<float> * el_pt;
+  std::vector<float> * el_eta;
+  std::vector<float> * el_phi;
+  std::vector<float> * el_charge;
+  std::vector<float> * el_d0sig;
+  std::vector<float> * el_delta_z0;
+  std::vector<float> * el_ptvarcone20;
+  std::vector<float> * el_topoetcone20;
+  std::vector<float> * el_recosf;
+  std::vector<float> * el_idsf;
+  std::vector<float> * el_isosf;
+  std::vector<float> * el_trigsf;
+  std::vector<float> * el_trigmceff;
   std::vector<bool> * el_trigMatch;
   std::vector<bool> * el_inrecoil;
-  
+
   //electron systematics
   std::vector< std::map<std::string, float> > * el_syspt_vec;
   std::vector< std::map<std::string, float> > * el_sysrecosf_vec;
   std::vector< std::map<std::string, float> > * el_sysidsf_vec;
-  std::vector< std::map<std::string, float> > * el_sysiso_vec;
+  std::vector< std::map<std::string, float> > * el_sysisosf_vec;
   std::vector< std::map<std::string, float> > * el_systrigsf_vec;
-  
+
   //recoil variables
-  std::map<std::string, float> u_et;
+  std::map<std::string, float> u_pt;
   std::map<std::string, float> u_phi;
   std::map<std::string, float> u_sumet;
-  std::vector<double> * incl_mu_pt;
-  std::vector<double> * incl_mu_eta;
-  std::vector<double> * incl_mu_phi;
-  
+  std::vector<float> * incl_mu_pt;
+  std::vector<float> * incl_mu_eta;
+  std::vector<float> * incl_mu_phi;
+
   //truth variables
   //truth recoil
-  std::map<std::string, float> tu_et;
+  std::map<std::string, float> tu_pt;
   std::map<std::string, float> tu_phi;
   std::map<std::string, float> tu_sumet;
   //truth leptons
-  std::vector<double> * tlep_dressed_pt;
-  std::vector<double> * tlep_dressed_eta;
-  std::vector<double> * tlep_dressed_phi;
-  std::vector<double> * tlep_dressed_e;
+  std::vector<float> * tlep_dressed_pt;
+  std::vector<float> * tlep_dressed_eta;
+  std::vector<float> * tlep_dressed_phi;
+  std::vector<float> * tlep_dressed_e;
   std::vector<int> * tlep_dressed_pdgId;
-  std::vector<double> * tlep_bare_pt;
-  std::vector<double> * tlep_bare_eta;
-  std::vector<double> * tlep_bare_phi;
-  std::vector<double> * tlep_bare_e;
+  std::vector<float> * tlep_bare_pt;
+  std::vector<float> * tlep_bare_eta;
+  std::vector<float> * tlep_bare_phi;
+  std::vector<float> * tlep_bare_e;
   std::vector<int> * tlep_bare_pdgId;
-  std::vector<double> * tlep_born_pt;
-  std::vector<double> * tlep_born_eta;
-  std::vector<double> * tlep_born_phi;
-  std::vector<double> * tlep_born_e;
+  std::vector<float> * tlep_born_pt;
+  std::vector<float> * tlep_born_eta;
+  std::vector<float> * tlep_born_phi;
+  std::vector<float> * tlep_born_e;
   std::vector<int> * tlep_born_pdgId;
-  std::vector<double> * tneutrino_pt;
-  std::vector<double> * tneutrino_eta;
-  std::vector<double> * tneutrino_phi;
-  std::vector<double> * tneutrino_e;
+  std::vector<float> * tneutrino_pt;
+  std::vector<float> * tneutrino_eta;
+  std::vector<float> * tneutrino_phi;
+  std::vector<float> * tneutrino_e;
   std::vector<int> * tneutrino_pdgId;
   //truth photons
-  std::vector<double> * tphoton_pt;
-  std::vector<double> * tphoton_eta;
-  std::vector<double> * tphoton_phi;
-  std::vector<double> * tphoton_e;
+  std::vector<float> * tphoton_pt;
+  std::vector<float> * tphoton_eta;
+  std::vector<float> * tphoton_phi;
+  std::vector<float> * tphoton_e;
   //truth jets
-  std::vector<double> * tjet_pt;
-  std::vector<double> * tjet_eta;
-  std::vector<double> * tjet_phi;
-  std::vector<double> * tjet_e;
+  std::vector<float> * tjet_pt;
+  std::vector<float> * tjet_eta;
+  std::vector<float> * tjet_phi;
+  std::vector<float> * tjet_e;
   //truth boson
-  double   tboson_pt;
-  double   tboson_eta;
-  double   tboson_phi;
-  double   tboson_e;
+  float   tboson_pt;
+  float   tboson_eta;
+  float   tboson_phi;
+  float   tboson_e;
   int   tboson_pdgId;
   //incoming partons
   int tparton_pdgId1;
   int tparton_pdgId2;
-  
+
+  TTree *t;
+
+  void initialiseTree(){
+    t = new TTree("treeAnaWZ","Tree for W mass analysis");
+
+    t->Branch("EventWeight",&EventWeight);
+    t->Branch("RunNumber",&RunNumber);
+    t->Branch("EvtNumber",&EvtNumber);
+    t->Branch("vxp_z0",&vxp_z0);
+    t->Branch("npv",&npv);
+    t->Branch("nintime",&nintime);
+    t->Branch("bcid",&bcid);
+    t->Branch("actual_mu",&actual_mu);
+    t->Branch("passTrigger_el",&passTrigger_el);
+    t->Branch("passTrigger_mu",&passTrigger_mu);
+
+    t->Branch("mu_pt",&mu_pt);
+    t->Branch("mu_eta",&mu_eta);
+    t->Branch("mu_phi",&mu_phi);
+    t->Branch("mu_charge",&mu_charge);
+    t->Branch("mu_d0sig",&mu_d0sig);
+    t->Branch("mu_delta_z0",&mu_delta_z0);
+    t->Branch("mu_ptvarcone30",&mu_ptvarcone30);
+    t->Branch("mu_topoetcone20",&mu_topoetcone20);
+    t->Branch("mu_idsf",&mu_idsf);
+    t->Branch("mu_isosf",&mu_isosf);
+    t->Branch("mu_trigsf",&mu_trigsf);
+    t->Branch("mu_trigmceff",&mu_trigmceff);
+    t->Branch("mu_trigMatch",&mu_trigMatch);
+    t->Branch("mu_inrecoil",&mu_inrecoil);
+    t->Branch("mu_syspt_vec",&mu_syspt_vec);
+    t->Branch("mu_sysidsf_vec",&mu_sysidsf_vec);
+    t->Branch("mu_sysisosf_vec",&mu_sysisosf_vec);
+    t->Branch("mu_systrigsf_vec",&mu_systrigsf_vec);
+
+    t->Branch("el_pt",&el_pt);
+    t->Branch("el_eta",&el_eta);
+    t->Branch("el_phi",&el_phi);
+    t->Branch("el_charge",&el_charge);
+    t->Branch("el_d0sig",&el_d0sig);
+    t->Branch("el_delta_z0",&el_delta_z0);
+    t->Branch("el_ptvarcone20",&el_ptvarcone20);
+    t->Branch("el_topoetcone20",&el_topoetcone20);
+    t->Branch("el_recosf",&el_recosf);
+    t->Branch("el_idsf",&el_idsf);
+    t->Branch("el_isosf",&el_isosf);
+    t->Branch("el_trigsf",&el_trigsf);
+    t->Branch("el_trigmceff",&el_trigmceff);
+    t->Branch("el_trigMatch",&el_trigMatch);
+    t->Branch("el_inrecoil",&el_inrecoil);
+    t->Branch("el_syspt_vec",&el_syspt_vec);
+    t->Branch("el_sysrecosf_vec",&el_sysrecosf_vec);
+    t->Branch("el_sysidsf_vec",&el_sysidsf_vec);
+    t->Branch("el_sysisosf_vec",&el_sysisosf_vec);
+    t->Branch("el_systrigsf_vec",&el_systrigsf_vec);
+
+    t->Branch("u_pt",&u_pt);
+    t->Branch("u_phi",&u_phi);
+    t->Branch("u_sumet",&u_sumet);
+    t->Branch("incl_mu_pt",&incl_mu_pt);
+    t->Branch("incl_mu_eta",&incl_mu_eta);
+    t->Branch("incl_mu_phi",&incl_mu_phi);
 
 
+    t->Branch("jet_pt",&jet_pt);
+    t->Branch("jet_eta",&jet_eta);
+    t->Branch("jet_phi",&jet_phi);
 
- public:
+    if(m_isMC){
+      t->Branch("tu_pt",&u_pt);
+      t->Branch("tu_phi",&u_phi);
+      t->Branch("tu_sumet",&u_sumet);
 
-  void clearVec(){
-  
-  EventWeight->clear();
-  
-  mu_pt->clear();
-  mu_eta->clear();
-  mu_phi->clear();
-  mu_charge->clear();
-  mu_d0sig->clear();
-  mu_delta_z0->clear();
-  mu_ptvarcone30->clear();
-  mu_topoetcone20->clear();
-  mu_idsf->clear();
-  mu_isosf->clear();
-  mu_trigsf->clear();
-  mu_trigmceff->clear();
-  mu_trigMatch->clear();
-  mu_inrecoil->clear();
-  mu_syspt_vec->clear();
-  mu_sysidsf_vec->clear();
-  mu_sysisosf_vec->clear();
-  mu_systrigsf_vec->clear();
-  
-  el_pt->clear();
-  el_eta->clear();
-  el_phi->clear();
-  el_charge->clear();
-  el_d0sig->clear();
-  el_delta_z0->clear();
-  el_ptvarcone20->clear();
-  el_topoetcone20->clear();
-  el_recosf->clear();
-  el_idsf->clear();
-  el_isosf->clear();
-  el_trigsf->clear();
-  el_trigmceff->clear();
-  el_trigMatch->clear();
-  el_inrecoil->clear();
-  
-  el_syspt_vec->clear();
-  el_sysrecosf_vec->clear();
-  el_sysidsf_vec->clear();
-  el_sysisosf_vec->clear();
-  el_systrigsf_vec->clear();
+      t->Branch("tjet_pt",&tjet_pt);
+      t->Branch("tjet_eta",&tjet_eta);
+      t->Branch("tjet_phi",&tjet_phi);
+      t->Branch("tjet_e",&tjet_e);
 
-  u_et.clear();
-  u_phi.clear();
-  u_sumet.clear();
-  incl_mu_pt->clear();
-  incl_mu_eta->clear();
-  incl_mu_phi->clear();
-  tu_et.clear();
-  tu_phi.clear();
-  tu_sumet.clear();
+      t->Branch("tboson_pt",&tboson_pt);
+      t->Branch("tboson_eta",&tboson_eta);
+      t->Branch("tboson_phi",&tboson_phi);
+      t->Branch("tboson_e",&tboson_e);
+      t->Branch("tboson_pdgId",&tboson_pdgId);
 
-  tlep_dressed_pt->clear();
-  tlep_dressed_eta->clear();
-  tlep_dressed_phi->clear();
-  tlep_dressed_e->clear();
-  tlep_dressed_pdgId->clear();
-  tlep_bare_pt->clear();
-  tlep_bare_eta->clear();
-  tlep_bare_phi->clear();
-  tlep_bare_e->clear();
-  tlep_bare_pdgId->clear();
-  tlep_born_pt->clear();
-  tlep_born_eta->clear();
-  tlep_born_phi->clear();
-  tlep_born_e->clear();
-  tlep_born_pdgId->clear();
-  tneutrino_pt->clear();
-  tneutrino_eta->clear();
-  tneutrino_phi->clear();
-  tneutrino_e->clear();
-  tneutrino_pdgId->clear();
-  tphoton_pt->clear();
-  tphoton_eta->clear();
-  tphoton_phi->clear();
-  tphoton_e->clear();
-  tjet_pt->clear();
-  tjet_eta->clear();
-  tjet_phi->clear();
-  tjet_e->clear();
-  tparton_pdgId1 = -9999;
-  tparton_pdgId2 = -9999;
+      t->Branch("tphoton_pt",&tphoton_pt);
+      t->Branch("tphoton_eta",&tphoton_eta);
+      t->Branch("tphoton_phi",&tphoton_phi);
+      t->Branch("tphoton_e",&tphoton_e);
 
+      t->Branch("tlep_dressed_pt",&tlep_dressed_pt);
+      t->Branch("tlep_dressed_eta",&tlep_dressed_eta);
+      t->Branch("tlep_dressed_phi",&tlep_dressed_phi);
+      t->Branch("tlep_dressed_e",&tlep_dressed_e);
+      t->Branch("tlep_dressed_pdgId",&tlep_dressed_pdgId);
 
+      t->Branch("tlep_bare_pt",&tlep_bare_pt);
+      t->Branch("tlep_bare_eta",&tlep_bare_eta);
+      t->Branch("tlep_bare_phi",&tlep_bare_phi);
+      t->Branch("tlep_bare_e",&tlep_bare_e);
+      t->Branch("tlep_bare_pdgId",&tlep_bare_pdgId);
+
+      t->Branch("tlep_born_pt",&tlep_born_pt);
+      t->Branch("tlep_born_eta",&tlep_born_eta);
+      t->Branch("tlep_born_phi",&tlep_born_phi);
+      t->Branch("tlep_born_e",&tlep_born_e);
+      t->Branch("tlep_born_pdgId",&tlep_born_pdgId);
+
+      t->Branch("tneutrino_pt",&tneutrino_pt);
+      t->Branch("tneutrino_eta",&tneutrino_eta);
+      t->Branch("tneutrino_phi",&tneutrino_phi);
+      t->Branch("tneutrino_e",&tneutrino_e);
+      t->Branch("tneutrino_pdgId",&tneutrino_pdgId);
+
+      t->Branch("tparton_pdgId1",&tparton_pdgId1);
+      t->Branch("tparton_pdgId2",&tparton_pdgId2);
+    }
   }
-  
+  public:
+
+  void initVec(){
+    
+    jet_pt = new std::vector<float>();
+    jet_eta = new std::vector<float>();
+    jet_phi = new std::vector<float>();
+
+    mu_pt = new std::vector<float>();
+    mu_eta = new std::vector<float>();
+    mu_phi = new std::vector<float>();
+    mu_charge = new std::vector<float>();
+    mu_d0sig = new std::vector<float>();
+    mu_delta_z0 = new std::vector<float>();
+    mu_ptvarcone30 = new std::vector<float>();
+    mu_topoetcone20 = new std::vector<float>();
+    mu_idsf = new std::vector<float>();
+    mu_isosf = new std::vector<float>();
+    mu_trigsf = new std::vector<float>();
+    mu_trigmceff = new std::vector<float>();
+    mu_trigMatch = new std::vector<bool>();
+    mu_inrecoil = new std::vector<bool>();
+    mu_syspt_vec = new std::vector< std::map<std::string, float> >();
+    mu_sysidsf_vec = new std::vector< std::map<std::string, float> >();
+    mu_sysisosf_vec = new std::vector< std::map<std::string, float> >();
+    mu_systrigsf_vec = new std::vector< std::map<std::string, float> >();
+
+    el_pt = new std::vector<float>();
+    el_eta = new std::vector<float>();
+    el_phi = new std::vector<float>();
+    el_charge = new std::vector<float>();
+    el_d0sig = new std::vector<float>();
+    el_delta_z0 = new std::vector<float>();
+    el_ptvarcone20 = new std::vector<float>();
+    el_topoetcone20 = new std::vector<float>();
+    el_recosf = new std::vector<float>();
+    el_idsf = new std::vector<float>();
+    el_isosf = new std::vector<float>();
+    el_trigsf = new std::vector<float>();
+    el_trigmceff = new std::vector<float>();
+    el_trigMatch = new std::vector<bool>();
+    el_inrecoil = new std::vector<bool>();
+
+    el_syspt_vec = new std::vector< std::map<std::string, float> >();
+    el_sysrecosf_vec = new std::vector< std::map<std::string, float> >();
+    el_sysidsf_vec = new std::vector< std::map<std::string, float> >();
+    el_sysisosf_vec = new std::vector< std::map<std::string, float> >();
+    el_systrigsf_vec = new std::vector< std::map<std::string, float> >();
+
+    incl_mu_pt = new std::vector<float>();
+    incl_mu_eta = new std::vector<float>();
+    incl_mu_phi = new std::vector<float>();
+
+    if(m_isMC){
+
+      tlep_dressed_pt = new std::vector<float>();
+      tlep_dressed_eta = new std::vector<float>();
+      tlep_dressed_phi = new std::vector<float>();
+      tlep_dressed_e = new std::vector<float>();
+      tlep_dressed_pdgId = new std::vector<int>();
+      tlep_bare_pt = new std::vector<float>();
+      tlep_bare_eta = new std::vector<float>();
+      tlep_bare_phi = new std::vector<float>();
+      tlep_bare_e = new std::vector<float>();
+      tlep_bare_pdgId = new std::vector<int>();
+      tlep_born_pt = new std::vector<float>();
+      tlep_born_eta = new std::vector<float>();
+      tlep_born_phi = new std::vector<float>();
+      tlep_born_e = new std::vector<float>();
+      tlep_born_pdgId = new std::vector<int>();
+      tneutrino_pt = new std::vector<float>();
+      tneutrino_eta = new std::vector<float>();
+      tneutrino_phi = new std::vector<float>();
+      tneutrino_e = new std::vector<float>();
+      tneutrino_pdgId = new std::vector<int>();
+      tphoton_pt = new std::vector<float>();
+      tphoton_eta = new std::vector<float>();
+      tphoton_phi = new std::vector<float>();
+      tphoton_e = new std::vector<float>();
+      tjet_pt = new std::vector<float>();
+      tjet_eta = new std::vector<float>();
+      tjet_phi = new std::vector<float>();
+      tjet_e = new std::vector<float>();
+    }
+  };
+  void clearVec(){
+    jet_pt->clear();
+    jet_eta->clear();
+    jet_phi->clear();
+
+    EventWeight.clear();
+    mu_pt->clear();
+    mu_eta->clear();
+    mu_phi->clear();
+    mu_charge->clear();
+    mu_d0sig->clear();
+    mu_delta_z0->clear();
+    mu_ptvarcone30->clear();
+    mu_topoetcone20->clear();
+    mu_idsf->clear();
+    mu_isosf->clear();
+    mu_trigsf->clear();
+    mu_trigmceff->clear();
+    mu_trigMatch->clear();
+    mu_inrecoil->clear();
+    mu_syspt_vec->clear();
+    mu_sysidsf_vec->clear();
+    mu_sysisosf_vec->clear();
+    mu_systrigsf_vec->clear();
+
+    el_pt->clear();
+    el_eta->clear();
+    el_phi->clear();
+    el_charge->clear();
+    el_d0sig->clear();
+    el_delta_z0->clear();
+    el_ptvarcone20->clear();
+    el_topoetcone20->clear();
+    el_recosf->clear();
+    el_idsf->clear();
+    el_isosf->clear();
+    el_trigsf->clear();
+    el_trigmceff->clear();
+    el_trigMatch->clear();
+    el_inrecoil->clear();
+
+    el_syspt_vec->clear();
+    el_sysrecosf_vec->clear();
+    el_sysidsf_vec->clear();
+    el_sysisosf_vec->clear();
+    el_systrigsf_vec->clear();
+
+    u_pt.clear();
+    u_phi.clear();
+    u_sumet.clear();
+    incl_mu_pt->clear();
+    incl_mu_eta->clear();
+    incl_mu_phi->clear();
+
+    if(m_isMC){
+      tu_pt.clear();
+      tu_phi.clear();
+      tu_sumet.clear();
+
+      tlep_dressed_pt->clear();
+      tlep_dressed_eta->clear();
+      tlep_dressed_phi->clear();
+      tlep_dressed_e->clear();
+      tlep_dressed_pdgId->clear();
+      tlep_bare_pt->clear();
+      tlep_bare_eta->clear();
+      tlep_bare_phi->clear();
+      tlep_bare_e->clear();
+      tlep_bare_pdgId->clear();
+      tlep_born_pt->clear();
+      tlep_born_eta->clear();
+      tlep_born_phi->clear();
+      tlep_born_e->clear();
+      tlep_born_pdgId->clear();
+      tneutrino_pt->clear();
+      tneutrino_eta->clear();
+      tneutrino_phi->clear();
+      tneutrino_e->clear();
+      tneutrino_pdgId->clear();
+      tphoton_pt->clear();
+      tphoton_eta->clear();
+      tphoton_phi->clear();
+      tphoton_e->clear();
+      tjet_pt->clear();
+      tjet_eta->clear();
+      tjet_phi->clear();
+      tjet_e->clear();
+      tparton_pdgId1 = -9999;
+      tparton_pdgId2 = -9999;
+    }
+  };
+  public:
+    TTree *getTree(){
+      return t;
+    };
+    void initialise (bool isMC) {
+      m_isMC = isMC;
+      initVec();
+      initialiseTree();
+    };
+    void finaliseEvent(){
+    
+      clearVec();
+    
+    };
 };
 
 #endif //MINITREEMAKERCOMMON_H
