@@ -41,6 +41,7 @@ class MiniTreeMakerCommon {
 
   //muon kinematics and variables
   std::vector<float> * mu_pt;
+  std::vector<float> * mu_idpt;
   std::vector<float> * mu_eta;
   std::vector<float> * mu_phi;
   std::vector<float> * mu_charge;
@@ -48,7 +49,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_delta_z0;
   std::vector<float> * mu_ptvarcone30;
   std::vector<float> * mu_topoetcone20;
-  std::vector<float> * mu_idsf;
+  std::vector<float> * mu_recosf;
   std::vector<float> * mu_ttvasf;
   std::vector<float> * mu_isosf;
   std::vector<float> * mu_trigsf;
@@ -58,8 +59,9 @@ class MiniTreeMakerCommon {
 
   //muon systematics
   std::vector< std::map<std::string, float> > * mu_syspt_vec;
+  std::vector< std::map<std::string, float> > * mu_sysidpt_vec;
   std::vector< std::map<std::string, float> > * mu_systtvasf_vec;
-  std::vector< std::map<std::string, float> > * mu_sysidsf_vec;
+  std::vector< std::map<std::string, float> > * mu_sysrecosf_vec;
   std::vector< std::map<std::string, float> > * mu_sysisosf_vec;
   std::vector< std::map<std::string, float> > * mu_systrigsf_vec;
 
@@ -158,6 +160,7 @@ class MiniTreeMakerCommon {
     t->Branch("passTrigger_mu",&passTrigger_mu);
 
     t->Branch("mu_pt",&mu_pt);
+    t->Branch("mu_idpt",&mu_idpt);
     t->Branch("mu_eta",&mu_eta);
     t->Branch("mu_phi",&mu_phi);
     t->Branch("mu_charge",&mu_charge);
@@ -165,7 +168,7 @@ class MiniTreeMakerCommon {
     t->Branch("mu_delta_z0",&mu_delta_z0);
     t->Branch("mu_ptvarcone30",&mu_ptvarcone30);
     t->Branch("mu_topoetcone20",&mu_topoetcone20);
-    t->Branch("mu_idsf",&mu_idsf);
+    t->Branch("mu_recosf",&mu_recosf);
     t->Branch("mu_ttvasf",&mu_ttvasf);
     t->Branch("mu_isosf",&mu_isosf);
     t->Branch("mu_trigsf",&mu_trigsf);
@@ -173,7 +176,8 @@ class MiniTreeMakerCommon {
     t->Branch("mu_trigMatch",&mu_trigMatch);
     t->Branch("mu_inrecoil",&mu_inrecoil);
     t->Branch("mu_syspt_vec",&mu_syspt_vec);
-    t->Branch("mu_sysidsf_vec",&mu_sysidsf_vec);
+    t->Branch("mu_sysidpt_vec",&mu_sysidpt_vec);
+    t->Branch("mu_sysrecosf_vec",&mu_sysrecosf_vec);
     t->Branch("mu_systtvasf_vec",&mu_systtvasf_vec);
     t->Branch("mu_sysisosf_vec",&mu_sysisosf_vec);
     t->Branch("mu_systrigsf_vec",&mu_systrigsf_vec);
@@ -269,6 +273,7 @@ class MiniTreeMakerCommon {
     jet_phi = new std::vector<float>();
 
     mu_pt = new std::vector<float>();
+    mu_idpt = new std::vector<float>();
     mu_eta = new std::vector<float>();
     mu_phi = new std::vector<float>();
     mu_charge = new std::vector<float>();
@@ -276,7 +281,7 @@ class MiniTreeMakerCommon {
     mu_delta_z0 = new std::vector<float>();
     mu_ptvarcone30 = new std::vector<float>();
     mu_topoetcone20 = new std::vector<float>();
-    mu_idsf = new std::vector<float>();
+    mu_recosf = new std::vector<float>();
     mu_ttvasf = new std::vector<float>();
     mu_isosf = new std::vector<float>();
     mu_trigsf = new std::vector<float>();
@@ -284,7 +289,8 @@ class MiniTreeMakerCommon {
     mu_trigMatch = new std::vector<bool>();
     mu_inrecoil = new std::vector<bool>();
     mu_syspt_vec = new std::vector< std::map<std::string, float> >();
-    mu_sysidsf_vec = new std::vector< std::map<std::string, float> >();
+    mu_sysidpt_vec = new std::vector< std::map<std::string, float> >();
+    mu_sysrecosf_vec = new std::vector< std::map<std::string, float> >();
     mu_systtvasf_vec = new std::vector< std::map<std::string, float> >();
     mu_sysisosf_vec = new std::vector< std::map<std::string, float> >();
     mu_systrigsf_vec = new std::vector< std::map<std::string, float> >();
@@ -354,6 +360,7 @@ class MiniTreeMakerCommon {
 
     EventWeight.clear();
     mu_pt->clear();
+    mu_idpt->clear();
     mu_eta->clear();
     mu_phi->clear();
     mu_charge->clear();
@@ -361,7 +368,7 @@ class MiniTreeMakerCommon {
     mu_delta_z0->clear();
     mu_ptvarcone30->clear();
     mu_topoetcone20->clear();
-    mu_idsf->clear();
+    mu_recosf->clear();
     mu_ttvasf->clear();
     mu_isosf->clear();
     mu_trigsf->clear();
@@ -369,7 +376,8 @@ class MiniTreeMakerCommon {
     mu_trigMatch->clear();
     mu_inrecoil->clear();
     mu_syspt_vec->clear();
-    mu_sysidsf_vec->clear();
+    mu_sysidpt_vec->clear();
+    mu_sysrecosf_vec->clear();
     mu_systtvasf_vec->clear();
     mu_sysisosf_vec->clear();
     mu_systrigsf_vec->clear();
