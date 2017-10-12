@@ -208,9 +208,9 @@ class MiniTreeMakerCommon {
     t->Branch("jet_phi",&jet_phi);
 
     if(m_isMC){
-      t->Branch("tu_pt",&u_pt);
-      t->Branch("tu_phi",&u_phi);
-      t->Branch("tu_sumet",&u_sumet);
+      t->Branch("tu_pt",&tu_pt);
+      t->Branch("tu_phi",&tu_phi);
+      t->Branch("tu_sumet",&tu_sumet);
 
       t->Branch("tjet_pt",&tjet_pt);
       t->Branch("tjet_eta",&tjet_eta);
@@ -430,6 +430,12 @@ class MiniTreeMakerCommon {
       tjet_e->clear();
       tparton_pdgId1 = -9999;
       tparton_pdgId2 = -9999;
+      tboson_pt = -9999;
+      tboson_eta = -9999;
+      tboson_phi = -9999;
+      tboson_e = -9999;
+      tboson_pdgId = -9999;
+
     }
   };
   public:
@@ -439,6 +445,7 @@ class MiniTreeMakerCommon {
     void initialise (bool isMC) {
       m_isMC = isMC;
       initVec();
+      clearVec();
       initialiseTree();
     };
     void finaliseEvent(){
