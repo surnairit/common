@@ -93,6 +93,7 @@ class MiniTreeMakerCommon {
   std::map<std::string, float> u_pt;
   std::map<std::string, float> u_phi;
   std::map<std::string, float> u_sumet;
+  int u_ncones_removed;
   std::vector<float> * incl_mu_pt;
   std::vector<float> * incl_mu_eta;
   std::vector<float> * incl_mu_phi;
@@ -206,6 +207,7 @@ class MiniTreeMakerCommon {
     t->Branch("u_pt",&u_pt);
     t->Branch("u_phi",&u_phi);
     t->Branch("u_sumet",&u_sumet);
+    t->Branch("u_ncones_removed",&u_ncones_removed);
     t->Branch("incl_mu_pt",&incl_mu_pt);
     t->Branch("incl_mu_eta",&incl_mu_eta);
     t->Branch("incl_mu_phi",&incl_mu_phi);
@@ -405,6 +407,7 @@ class MiniTreeMakerCommon {
     el_systrigsf_vec->clear();
 
     u_pt.clear();
+    u_ncones_removed = -1;
     u_phi.clear();
     u_sumet.clear();
     incl_mu_pt->clear();
