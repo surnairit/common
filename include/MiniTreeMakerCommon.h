@@ -48,6 +48,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_d0sig;
   std::vector<float> * mu_delta_z0;
   std::vector< std::map<std::string, float> > * mu_isolation; //string = e.g. ptvarcone30, topoetcone20 (13 TeV analysis)
+  std::vector<bool> * mu_isTight;
   std::vector<float> * mu_medium_recosf;
   std::vector<float> * mu_tight_recosf;
   std::vector<float> * mu_ttvasf;
@@ -179,6 +180,7 @@ class MiniTreeMakerCommon {
     t->Branch("mu_d0sig",&mu_d0sig);
     t->Branch("mu_delta_z0",&mu_delta_z0);
     t->Branch("mu_isolation",&mu_isolation);
+    t->Branch("mu_isTight",&mu_isTight);
     t->Branch("mu_medium_recosf",&mu_medium_recosf);
     t->Branch("mu_tight_recosf",&mu_tight_recosf);
     t->Branch("mu_ttvasf",&mu_ttvasf);
@@ -205,6 +207,7 @@ class MiniTreeMakerCommon {
     t->Branch("el_d0sig",&el_d0sig);
     t->Branch("el_delta_z0",&el_delta_z0);
     t->Branch("el_isolation",&el_isolation);
+    t->Branch("el_isTight",&el_isTight);
     t->Branch("el_recosf",&el_recosf);
     t->Branch("el_medium_idsf",&el_medium_idsf);
     t->Branch("el_medium_isosf",&el_medium_isosf);
@@ -304,6 +307,7 @@ class MiniTreeMakerCommon {
     mu_d0sig = new std::vector<float>();
     mu_delta_z0 = new std::vector<float>();
     mu_isolation = new std::vector< std::map<std::string, float> >();
+    mu_isTight = new std::vector<bool>();
     mu_medium_recosf = new std::vector<float>();
     mu_tight_recosf = new std::vector<float>();
     mu_ttvasf = new std::vector<float>();
@@ -330,6 +334,7 @@ class MiniTreeMakerCommon {
     el_d0sig = new std::vector<float>();
     el_delta_z0 = new std::vector<float>();
     el_isolation = new std::vector< std::map<std::string, float> >();
+    el_isTight = new std::vector<bool>();
     el_recosf = new std::vector<float>();
     el_medium_idsf = new std::vector<float>();
     el_medium_isosf = new std::vector<float>();
@@ -401,6 +406,7 @@ class MiniTreeMakerCommon {
     mu_d0sig->clear();
     mu_delta_z0->clear();
     mu_isolation->clear();
+    mu_isTight->clear();
     mu_medium_recosf->clear();
     mu_tight_recosf->clear();
     mu_ttvasf->clear();
@@ -427,6 +433,7 @@ class MiniTreeMakerCommon {
     el_d0sig->clear();
     el_delta_z0->clear();
     el_isolation->clear();
+    el_isTight->clear();
     el_recosf->clear();
     el_medium_idsf->clear();
     el_medium_isosf->clear();
