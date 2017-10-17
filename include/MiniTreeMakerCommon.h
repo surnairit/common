@@ -303,7 +303,7 @@ class MiniTreeMakerCommon {
     mu_charge = new std::vector<float>();
     mu_d0sig = new std::vector<float>();
     mu_delta_z0 = new std::vector<float>();
-    mu_isolation = std::vector< std::map<std::string, float> >();
+    mu_isolation = new std::vector< std::map<std::string, float> >();
     mu_medium_recosf = new std::vector<float>();
     mu_tight_recosf = new std::vector<float>();
     mu_ttvasf = new std::vector<float>();
@@ -329,7 +329,7 @@ class MiniTreeMakerCommon {
     el_charge = new std::vector<float>();
     el_d0sig = new std::vector<float>();
     el_delta_z0 = new std::vector<float>();
-    el_isolation = std::vector< std::map<std::string, float> >();
+    el_isolation = new std::vector< std::map<std::string, float> >();
     el_recosf = new std::vector<float>();
     el_medium_idsf = new std::vector<float>();
     el_medium_isosf = new std::vector<float>();
@@ -344,12 +344,12 @@ class MiniTreeMakerCommon {
 
     el_syspt_vec = new std::vector< std::map<std::string, float> >();
     el_sysrecosf_vec = new std::vector< std::map<std::string, float> >();
-    el_medium_sysidsf_vec = new std::vector< std::map<std::string, float> >();
-    el_medium_sysisosf_vec = new std::vector< std::map<std::string, float> >();
-    el_medium_systrigsf_vec = new std::vector< std::map<std::string, float> >();
-    el_tight_sysidsf_vec = new std::vector< std::map<std::string, float> >();
-    el_tight_sysisosf_vec = new std::vector< std::map<std::string, float> >();
-    el_tight_systrigsf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_medium_idsf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_medium_isosf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_medium_trigsf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_tight_idsf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_tight_isosf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_tight_trigsf_vec = new std::vector< std::map<std::string, float> >();
 
     incl_mu_pt = new std::vector<float>();
     incl_mu_eta = new std::vector<float>();
@@ -441,12 +441,12 @@ class MiniTreeMakerCommon {
 
     el_syspt_vec->clear();
     el_sysrecosf_vec->clear();
-    el_medium_sysidsf_vec->clear();
-    el_medium_sysisosf_vec->clear();
-    el_medium_systrigsf_vec->clear();
-    el_tight_sysidsf_vec->clear();
-    el_tight_sysisosf_vec->clear();
-    el_tight_systrigsf_vec->clear();
+    el_sys_medium_idsf_vec->clear();
+    el_sys_medium_isosf_vec->clear();
+    el_sys_medium_trigsf_vec->clear();
+    el_sys_tight_idsf_vec->clear();
+    el_sys_tight_isosf_vec->clear();
+    el_sys_tight_trigsf_vec->clear();
 
     u_pt.clear();
     u_ncones_removed = -1;
