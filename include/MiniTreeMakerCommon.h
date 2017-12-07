@@ -24,13 +24,14 @@ class MiniTreeMakerCommon {
   
   
   //eventwise variables
-  std::map<std::string, float> EventWeight;
+  std::map<std::string, float> *EventWeight;
   float    RunNumber;
   float    EvtNumber;
   float    vxp_z0;
   float    npv;
   float    nintime;
   float    bcid;
+  float    lbn;
   float  actual_mu;
   bool   passTrigger_el;
   bool   passTrigger_mu;
@@ -97,9 +98,9 @@ class MiniTreeMakerCommon {
   std::vector< std::map<std::string, float> > * el_sys_tight_isosf_vec;
 
   //recoil variables
-  std::map<std::string, float> u_pt;
-  std::map<std::string, float> u_phi;
-  std::map<std::string, float> u_sumet;
+  std::map<std::string, float> *u_pt;
+  std::map<std::string, float> *u_phi;
+  std::map<std::string, float> *u_sumet;
   int u_ncones_removed;
   std::vector<float> * incl_mu_pt;
   std::vector<float> * incl_mu_eta;
@@ -107,9 +108,9 @@ class MiniTreeMakerCommon {
 
   //truth variables
   //truth recoil
-  std::map<std::string, float> tu_pt;
-  std::map<std::string, float> tu_phi;
-  std::map<std::string, float> tu_sumet;
+  std::map<std::string, float> *tu_pt;
+  std::map<std::string, float> *tu_phi;
+  std::map<std::string, float> *tu_sumet;
   //truth leptons
   std::vector<float> * tlep_dressed_pt;
   std::vector<float> * tlep_dressed_eta;
@@ -163,6 +164,7 @@ class MiniTreeMakerCommon {
     t->Branch("npv",&npv);
     t->Branch("nintime",&nintime);
     t->Branch("bcid",&bcid);
+    t->Branch("lbn",&lbn);
     t->Branch("actual_mu",&actual_mu);
     t->Branch("passTrigger_el",&passTrigger_el);
     t->Branch("passTrigger_mu",&passTrigger_mu);
@@ -283,7 +285,12 @@ class MiniTreeMakerCommon {
   public:
 
   void initVec(){
-    
+    //map poitners
+    EventWeight = new std::map<std::string, float>();
+    u_pt = new std::map<std::string, float>();
+    u_phi = new std::map<std::string, float>();
+    u_sumet = new std::map<std::string, float>();
+  
     jet_pt = new std::vector<float>();
     jet_eta = new std::vector<float>();
     jet_phi = new std::vector<float>();
@@ -344,6 +351,10 @@ class MiniTreeMakerCommon {
     incl_mu_phi = new std::vector<float>();
 
     if(m_isMC){
+      tu_pt = new std::map<std::string, float>();
+      tu_phi = new std::map<std::string, float>();
+      tu_sumet = new std::map<std::string, float>();
+  
 
       tlep_dressed_pt = new std::vector<float>();
       tlep_dressed_eta = new std::vector<float>();
@@ -376,11 +387,12 @@ class MiniTreeMakerCommon {
     }
   };
   void clearVec(){
+    
     jet_pt->clear();
     jet_eta->clear();
     jet_phi->clear();
 
-    EventWeight.clear();
+    EventWeight->clear();
     mu_pt->clear();
     mu_idpt->clear();
     mu_eta->clear();
@@ -432,18 +444,18 @@ class MiniTreeMakerCommon {
     el_sys_tight_idsf_vec->clear();
     el_sys_tight_isosf_vec->clear();
 
-    u_pt.clear();
+    u_pt->clear();
     u_ncones_removed = -1;
-    u_phi.clear();
-    u_sumet.clear();
+    u_phi->clear();
+    u_sumet->clear();
     incl_mu_pt->clear();
     incl_mu_eta->clear();
     incl_mu_phi->clear();
 
     if(m_isMC){
-      tu_pt.clear();
-      tu_phi.clear();
-      tu_sumet.clear();
+      tu_pt->clear();
+      tu_phi->clear();
+      tu_sumet->clear();
 
       tlep_dressed_pt->clear();
       tlep_dressed_eta->clear();
