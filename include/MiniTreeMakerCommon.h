@@ -68,6 +68,7 @@ class MiniTreeMakerCommon {
   std::vector< std::map<std::string, float> > * mu_sys_tight_recosf_vec;
   std::vector< std::map<std::string, float> > * mu_sysisosf_vec;
   std::vector< std::map<std::string, float> > * mu_systrigsf_vec;
+  std::vector< std::map<std::string, float> > * mu_systrigmceff_vec;
 
   //electron kinematics and variables
   std::vector<float> * el_pt;
@@ -94,6 +95,7 @@ class MiniTreeMakerCommon {
   std::vector< std::map<std::string, float> > * el_sys_medium_idsf_vec;
   std::vector< std::map<std::string, float> > * el_sys_medium_isosf_vec;
   std::vector< std::map<std::string, float> > * el_systrigsf_vec;
+  std::vector< std::map<std::string, float> > * el_systrigmceff_vec;
   std::vector< std::map<std::string, float> > * el_sys_tight_idsf_vec;
   std::vector< std::map<std::string, float> > * el_sys_tight_isosf_vec;
 
@@ -193,6 +195,7 @@ class MiniTreeMakerCommon {
     t->Branch("mu_systtvasf_vec",&mu_systtvasf_vec);
     t->Branch("mu_sysisosf_vec",&mu_sysisosf_vec);
     t->Branch("mu_systrigsf_vec",&mu_systrigsf_vec);
+    t->Branch("mu_systrigmceff_vec",&mu_systrigmceff_vec);
 
     t->Branch("el_pt",&el_pt);
     t->Branch("el_eta",&el_eta);
@@ -216,6 +219,7 @@ class MiniTreeMakerCommon {
     t->Branch("el_sys_medium_idsf_vec",&el_sys_medium_idsf_vec);
     t->Branch("el_sys_medium_isosf_vec",&el_sys_medium_isosf_vec);
     t->Branch("el_systrigsf_vec",&el_systrigsf_vec);
+    t->Branch("el_systrigmceff_vec",&el_systrigmceff_vec);
     t->Branch("el_sys_tight_idsf_vec",&el_sys_tight_idsf_vec);
     t->Branch("el_sys_tight_isosf_vec",&el_sys_tight_isosf_vec);
 
@@ -319,6 +323,7 @@ class MiniTreeMakerCommon {
     mu_systtvasf_vec = new std::vector< std::map<std::string, float> >();
     mu_sysisosf_vec = new std::vector< std::map<std::string, float> >();
     mu_systrigsf_vec = new std::vector< std::map<std::string, float> >();
+    mu_systrigmceff_vec = new std::vector< std::map<std::string, float> >();
 
     el_pt = new std::vector<float>();
     el_eta = new std::vector<float>();
@@ -343,6 +348,7 @@ class MiniTreeMakerCommon {
     el_sys_medium_idsf_vec = new std::vector< std::map<std::string, float> >();
     el_sys_medium_isosf_vec = new std::vector< std::map<std::string, float> >();
     el_systrigsf_vec = new std::vector< std::map<std::string, float> >();
+    el_systrigmceff_vec = new std::vector< std::map<std::string, float> >();
     el_sys_tight_idsf_vec = new std::vector< std::map<std::string, float> >();
     el_sys_tight_isosf_vec = new std::vector< std::map<std::string, float> >();
 
@@ -417,6 +423,7 @@ class MiniTreeMakerCommon {
     mu_systtvasf_vec->clear();
     mu_sysisosf_vec->clear();
     mu_systrigsf_vec->clear();
+    mu_systrigmceff_vec->clear();
 
     el_pt->clear();
     el_eta->clear();
@@ -441,6 +448,7 @@ class MiniTreeMakerCommon {
     el_sys_medium_idsf_vec->clear();
     el_sys_medium_isosf_vec->clear();
     el_systrigsf_vec->clear();
+    el_systrigmceff_vec->clear();
     el_sys_tight_idsf_vec->clear();
     el_sys_tight_isosf_vec->clear();
 
