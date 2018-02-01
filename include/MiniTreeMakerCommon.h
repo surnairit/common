@@ -78,7 +78,8 @@ class MiniTreeMakerCommon {
   std::vector<float> * el_d0sig;
   std::vector<float> * el_delta_z0;
   std::vector< std::map<std::string, float> > * el_isolation; //string = e.g. ptvarcone20, topoetcone20 (13 TeV analysis)
-  std::vector<bool> * el_isTight;
+  std::vector<bool> * el_isTight;  
+  std::vector<bool> * el_isMedium;
   std::vector<float> * el_recosf;
   std::vector<float> * el_medium_idsf;
   std::vector<float> * el_tight_idsf;
@@ -107,6 +108,8 @@ class MiniTreeMakerCommon {
   std::vector<float> * incl_mu_pt;
   std::vector<float> * incl_mu_eta;
   std::vector<float> * incl_mu_phi;
+  std::vector<float> * incl_mu_d0sig;
+  std::vector<float> * incl_mu_delta_z0;
 
   //truth variables
   //truth recoil
@@ -205,6 +208,7 @@ class MiniTreeMakerCommon {
     t->Branch("el_delta_z0",&el_delta_z0);
     t->Branch("el_isolation",&el_isolation);
     t->Branch("el_isTight",&el_isTight);
+    t->Branch("el_isMedium",&el_isMedium);
     t->Branch("el_recosf",&el_recosf);
     t->Branch("el_medium_idsf",&el_medium_idsf);
     t->Branch("el_medium_isosf",&el_medium_isosf);
@@ -231,6 +235,8 @@ class MiniTreeMakerCommon {
     t->Branch("incl_mu_pt",&incl_mu_pt);
     t->Branch("incl_mu_eta",&incl_mu_eta);
     t->Branch("incl_mu_phi",&incl_mu_phi);
+    t->Branch("incl_mu_d0sig",&incl_mu_d0sig);
+    t->Branch("incl_mu_delta_z0",&incl_mu_delta_z0);
 
 
     t->Branch("jet_pt",&jet_pt);
@@ -333,6 +339,7 @@ class MiniTreeMakerCommon {
     el_delta_z0 = new std::vector<float>();
     el_isolation = new std::vector< std::map<std::string, float> >();
     el_isTight = new std::vector<bool>();
+    el_isMedium = new std::vector<bool>();
     el_recosf = new std::vector<float>();
     el_medium_idsf = new std::vector<float>();
     el_medium_isosf = new std::vector<float>();
@@ -355,6 +362,8 @@ class MiniTreeMakerCommon {
     incl_mu_pt = new std::vector<float>();
     incl_mu_eta = new std::vector<float>();
     incl_mu_phi = new std::vector<float>();
+    incl_mu_d0sig = new std::vector<float>();
+    incl_mu_delta_z0 = new std::vector<float>();
 
     if(m_isMC){
       tu_pt = new std::map<std::string, float>();
@@ -433,6 +442,7 @@ class MiniTreeMakerCommon {
     el_delta_z0->clear();
     el_isolation->clear();
     el_isTight->clear();
+    el_isMedium->clear();
     el_recosf->clear();
     el_medium_idsf->clear();
     el_medium_isosf->clear();
@@ -459,6 +469,8 @@ class MiniTreeMakerCommon {
     incl_mu_pt->clear();
     incl_mu_eta->clear();
     incl_mu_phi->clear();
+    incl_mu_d0sig->clear();
+    incl_mu_delta_z0->clear();
 
     if(m_isMC){
       tu_pt->clear();
