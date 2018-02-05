@@ -33,6 +33,7 @@ class MiniTreeMakerCommon {
   float    bcid;
   float    lbn;
   float  actual_mu;
+  unsigned int mcChannelNumber;
   bool   passTrigger_el;
   bool   passTrigger_mu;
 
@@ -171,6 +172,7 @@ class MiniTreeMakerCommon {
     t->Branch("bcid",&bcid);
     t->Branch("lbn",&lbn);
     t->Branch("actual_mu",&actual_mu);
+    t->Branch("mcChannelNumber",&mcChannelNumber);
     t->Branch("passTrigger_el",&passTrigger_el);
     t->Branch("passTrigger_mu",&passTrigger_mu);
 
@@ -406,7 +408,7 @@ class MiniTreeMakerCommon {
     jet_pt->clear();
     jet_eta->clear();
     jet_phi->clear();
-
+    mcChannelNumber = 0;
     EventWeight->clear();
     mu_pt->clear();
     mu_idpt->clear();
