@@ -37,9 +37,10 @@ class MiniTreeMakerCommon {
   float    nintime;
   float    bcid;
   float    lbn;
-  float    actual_mu;
-  bool     passTrigger_el;
-  bool     passTrigger_mu;
+  float  actual_mu;
+  unsigned int mcChannelNumber;
+  bool   passTrigger_el;
+  bool   passTrigger_mu;
 
   //jets "just for fun"
   std::vector<float> * jet_pt;
@@ -561,7 +562,7 @@ class MiniTreeMakerCommon {
     jet_pt->clear();
     jet_eta->clear();
     jet_phi->clear();
-
+    mcChannelNumber = 0;
     EventWeight->clear();
     mu_pt->clear();
     mu_idpt->clear();
@@ -679,7 +680,7 @@ class MiniTreeMakerCommon {
     return t;
   };
   
-  void initialise (bool isMC, TTree* tree=NULL) {
+  void initialise(bool isMC, TTree* tree=NULL) {
     m_isMC = isMC;
     initVec();
     clearVec();
