@@ -172,9 +172,12 @@ class MiniTreeMakerCommon {
 
   TTree *t;
 
-  void initialiseTree(){
-    t = new TTree("treeAnaWZ","Tree for W mass analysis");
+void initialiseTree(TTree* tree=NULL) {
 
+    if(tree==NULL) {
+      std::cout << "MiniTreeMakerCommon : creating tree for output" << std::endl;
+      t = new TTree("treeAnaWZ","Tree for W mass analysis");
+    }
     t->Branch("EventWeight",&EventWeight);
     t->Branch("RunNumber",&RunNumber);
     t->Branch("EvtNumber",&EvtNumber);
