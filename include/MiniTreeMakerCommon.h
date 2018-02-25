@@ -116,6 +116,8 @@ class MiniTreeMakerCommon {
   std::map<std::string, float> *u_phi;
   std::map<std::string, float> *u_sumet;
   int u_ncones_removed;
+  int u_nPFO_charged;
+  int u_nPFO_neutral;
   std::vector<float> * incl_mu_pt;
   std::vector<float> * incl_mu_idpt;
   std::vector<float> * incl_mu_ptloss;
@@ -252,7 +254,9 @@ void initialiseTree(TTree* tree=NULL) {
     t->Branch("u_pt",&u_pt);
     t->Branch("u_phi",&u_phi);
     t->Branch("u_sumet",&u_sumet);
-    t->Branch("u_ncones_removed",&u_ncones_removed);
+  t->Branch("u_ncones_removed",&u_ncones_removed);
+  t->Branch("u_nPFO_charged",&u_nPFO_charged);
+  t->Branch("u_nPFO_neutral",&u_nPFO_neutral);
     //all medium muons with pT > 5 GeV
     t->Branch("incl_mu_pt",&incl_mu_pt);
     t->Branch("incl_mu_ptloss",&incl_mu_ptloss);
@@ -505,6 +509,8 @@ void initialiseTree(TTree* tree=NULL) {
 
     u_pt->clear();
     u_ncones_removed = -1;
+    u_nPFO_charged = -1;
+    u_nPFO_neutral = -1;
     u_phi->clear();
     u_sumet->clear();
     incl_mu_pt->clear();
