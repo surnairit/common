@@ -81,6 +81,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * el_pt;
   std::vector<float> * el_eta;
   std::vector<float> * el_phi;
+  std::vector<float> * el_qOverP;
   std::vector<float> * el_charge;
   std::vector<float> * el_d0sig;
   std::vector<float> * el_delta_z0;
@@ -223,6 +224,7 @@ void initialiseTree(TTree* tree=NULL) {
     t->Branch("el_pt",&el_pt);
     t->Branch("el_eta",&el_eta);
     t->Branch("el_phi",&el_phi);
+    t->Branch("el_qOverP",&el_qOverP);
     t->Branch("el_charge",&el_charge);
     t->Branch("el_d0sig",&el_d0sig);
     t->Branch("el_delta_z0",&el_delta_z0);
@@ -365,6 +367,7 @@ void initialiseTree(TTree* tree=NULL) {
     el_pt = new std::vector<float>();
     el_eta = new std::vector<float>();
     el_phi = new std::vector<float>();
+    el_qOverP = new std::vector<float>();
     el_charge = new std::vector<float>();
     el_d0sig = new std::vector<float>();
     el_delta_z0 = new std::vector<float>();
@@ -478,6 +481,7 @@ void initialiseTree(TTree* tree=NULL) {
     el_pt->clear();
     el_eta->clear();
     el_phi->clear();
+    el_qOverP->clear();
     el_charge->clear();
     el_d0sig->clear();
     el_delta_z0->clear();
