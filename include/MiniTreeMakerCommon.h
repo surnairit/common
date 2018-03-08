@@ -99,6 +99,8 @@ class MiniTreeMakerCommon {
   std::vector<float> * el_tight_trigmceff;
   std::vector<bool> * el_trigMatch;
   std::vector<bool> * el_inrecoil;
+  std::vector<bool> * el_inrecoil_loose;
+  std::vector<bool> * el_inrecoil_medium;
 
   //electron systematics
   std::vector< std::map<std::string, float> > * el_syspt_vec;
@@ -241,7 +243,9 @@ void initialiseTree(TTree* tree=NULL) {
     t->Branch("el_tight_idsf",&el_tight_idsf);
     t->Branch("el_tight_isosf",&el_tight_isosf);
     t->Branch("el_trigMatch",&el_trigMatch);
-    t->Branch("el_inrecoil",&el_inrecoil);
+  t->Branch("el_inrecoil",&el_inrecoil);
+  t->Branch("el_inrecoil_loose",&el_inrecoil_loose);
+  t->Branch("el_inrecoil_medium",&el_inrecoil_medium);
     t->Branch("el_syspt_vec",&el_syspt_vec);
     t->Branch("el_sysrecosf_vec",&el_sysrecosf_vec);
     t->Branch("el_sys_medium_idsf_vec",&el_sys_medium_idsf_vec);
@@ -385,6 +389,8 @@ void initialiseTree(TTree* tree=NULL) {
     el_tight_isosf = new std::vector<float>();
     el_trigMatch = new std::vector<bool>();
     el_inrecoil = new std::vector<bool>();
+    el_inrecoil_loose = new std::vector<bool>();
+    el_inrecoil_medium = new std::vector<bool>();
 
     el_syspt_vec = new std::vector< std::map<std::string, float> >();
     el_sysrecosf_vec = new std::vector< std::map<std::string, float> >();
@@ -499,6 +505,8 @@ void initialiseTree(TTree* tree=NULL) {
     el_tight_isosf->clear();
     el_trigMatch->clear();
     el_inrecoil->clear();
+    el_inrecoil_loose->clear();
+    el_inrecoil_medium->clear();
 
     el_syspt_vec->clear();
     el_sysrecosf_vec->clear();
