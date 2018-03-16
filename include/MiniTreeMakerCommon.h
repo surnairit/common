@@ -59,8 +59,10 @@ class MiniTreeMakerCommon {
   std::vector< std::map<std::string, float> > * mu_isolation; //string = e.g. ptvarcone30, topoetcone20 (13 TeV analysis)
   std::vector<bool> * mu_isTight;
   std::vector<float> * mu_medium_recosf;
+  std::vector<float> * mu_medium_recoeff;
   std::vector<float> * mu_tight_recosf;
   std::vector<float> * mu_ttvasf;
+  std::vector<float> * mu_isoeff;
   std::vector<float> * mu_isosf;
   std::vector<float> * mu_trigsf;
   std::vector<float> * mu_trigmceff;
@@ -72,8 +74,10 @@ class MiniTreeMakerCommon {
   std::vector< std::map<std::string, float> > * mu_sysidpt_vec;
   std::vector< std::map<std::string, float> > * mu_systtvasf_vec;
   std::vector< std::map<std::string, float> > * mu_sys_medium_recosf_vec;
+  std::vector< std::map<std::string, float> > * mu_sys_medium_recoeff_vec;
   std::vector< std::map<std::string, float> > * mu_sys_tight_recosf_vec;
   std::vector< std::map<std::string, float> > * mu_sysisosf_vec;
+  std::vector< std::map<std::string, float> > * mu_sysisoeff_vec;
   std::vector< std::map<std::string, float> > * mu_systrigsf_vec;
   std::vector< std::map<std::string, float> > * mu_systrigmceff_vec;
 
@@ -89,10 +93,14 @@ class MiniTreeMakerCommon {
   std::vector<bool> * el_isTight;  
   std::vector<bool> * el_isMedium;
   std::vector<float> * el_recosf;
+  std::vector<float> * el_loose_idsf;
   std::vector<float> * el_medium_idsf;
   std::vector<float> * el_tight_idsf;
+  std::vector<float> * el_loose_isosf;
   std::vector<float> * el_medium_isosf;
   std::vector<float> * el_tight_isosf;
+  std::vector<float> * el_loose_trigsf;
+  std::vector<float> * el_loose_trigmceff;
   std::vector<float> * el_medium_trigsf;
   std::vector<float> * el_medium_trigmceff;
   std::vector<float> * el_tight_trigsf;
@@ -105,6 +113,10 @@ class MiniTreeMakerCommon {
   //electron systematics
   std::vector< std::map<std::string, float> > * el_syspt_vec;
   std::vector< std::map<std::string, float> > * el_sysrecosf_vec;
+  std::vector< std::map<std::string, float> > * el_sys_loose_idsf_vec;
+  std::vector< std::map<std::string, float> > * el_sys_loose_isosf_vec;
+  std::vector< std::map<std::string, float> > * el_sys_loose_trigsf_vec;
+  std::vector< std::map<std::string, float> > * el_sys_loose_trigmceff_vec;
   std::vector< std::map<std::string, float> > * el_sys_medium_idsf_vec;
   std::vector< std::map<std::string, float> > * el_sys_medium_isosf_vec;
   std::vector< std::map<std::string, float> > * el_sys_medium_trigsf_vec;
@@ -118,7 +130,8 @@ class MiniTreeMakerCommon {
   std::map<std::string, float> *u_pt;
   std::map<std::string, float> *u_phi;
   std::map<std::string, float> *u_sumet;
-  int u_ncones_removed;
+  int el_loose_u_ncones_removed;
+  int el_medium_u_ncones_removed;
   int u_nPFO_charged;
   int u_nPFO_neutral;
   std::vector<float> * incl_mu_pt;
@@ -207,9 +220,11 @@ class MiniTreeMakerCommon {
       t->Branch("mu_delta_z0",&mu_delta_z0);
       t->Branch("mu_isolation",&mu_isolation);
       t->Branch("mu_isTight",&mu_isTight);
+      t->Branch("mu_medium_recoeff",&mu_medium_recoeff);
       t->Branch("mu_medium_recosf",&mu_medium_recosf);
       t->Branch("mu_tight_recosf",&mu_tight_recosf);
       t->Branch("mu_ttvasf",&mu_ttvasf);
+      t->Branch("mu_isoeff",&mu_isoeff);
       t->Branch("mu_isosf",&mu_isosf);
       t->Branch("mu_trigsf",&mu_trigsf);
       t->Branch("mu_trigmceff",&mu_trigmceff);
@@ -218,8 +233,10 @@ class MiniTreeMakerCommon {
       t->Branch("mu_syspt_vec",&mu_syspt_vec);
       t->Branch("mu_sysidpt_vec",&mu_sysidpt_vec);
       t->Branch("mu_sys_medium_recosf_vec",&mu_sys_medium_recosf_vec);
+      t->Branch("mu_sys_medium_recoeff_vec",&mu_sys_medium_recoeff_vec);
       t->Branch("mu_sys_tight_recosf_vec",&mu_sys_tight_recosf_vec);
       t->Branch("mu_systtvasf_vec",&mu_systtvasf_vec);
+      t->Branch("mu_sysisoeff_vec",&mu_sysisoeff_vec);
       t->Branch("mu_sysisosf_vec",&mu_sysisosf_vec);
       t->Branch("mu_systrigsf_vec",&mu_systrigsf_vec);
       t->Branch("mu_systrigmceff_vec",&mu_systrigmceff_vec);
@@ -235,6 +252,10 @@ class MiniTreeMakerCommon {
       t->Branch("el_isTight",&el_isTight);
       t->Branch("el_isMedium",&el_isMedium);
       t->Branch("el_recosf",&el_recosf);
+      t->Branch("el_loose_idsf",&el_loose_idsf);
+      t->Branch("el_loose_isosf",&el_loose_isosf);
+      t->Branch("el_loose_trigsf",&el_loose_trigsf);
+      t->Branch("el_loose_trigmceff",&el_loose_trigmceff);
       t->Branch("el_medium_idsf",&el_medium_idsf);
       t->Branch("el_medium_isosf",&el_medium_isosf);
       t->Branch("el_medium_trigsf",&el_medium_trigsf);
@@ -249,6 +270,10 @@ class MiniTreeMakerCommon {
       t->Branch("el_inrecoil_medium",&el_inrecoil_medium);
       t->Branch("el_syspt_vec",&el_syspt_vec);
       t->Branch("el_sysrecosf_vec",&el_sysrecosf_vec);
+      t->Branch("el_sys_loose_idsf_vec",&el_sys_loose_idsf_vec);
+      t->Branch("el_sys_loose_isosf_vec",&el_sys_loose_isosf_vec);
+      t->Branch("el_sys_loose_trigsf_vec",&el_sys_loose_trigsf_vec);
+      t->Branch("el_sys_loose_trigmceff_vec",&el_sys_loose_trigmceff_vec);
       t->Branch("el_sys_medium_idsf_vec",&el_sys_medium_idsf_vec);
       t->Branch("el_sys_medium_isosf_vec",&el_sys_medium_isosf_vec);
       t->Branch("el_sys_medium_trigsf_vec",&el_sys_medium_trigsf_vec);
@@ -261,7 +286,8 @@ class MiniTreeMakerCommon {
       t->Branch("u_pt",&u_pt);
       t->Branch("u_phi",&u_phi);
       t->Branch("u_sumet",&u_sumet);
-      t->Branch("u_ncones_removed",&u_ncones_removed);
+      t->Branch("el_loose_u_ncones_removed",&el_loose_u_ncones_removed);
+      t->Branch("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->Branch("u_nPFO_charged",&u_nPFO_charged);
       t->Branch("u_nPFO_neutral",&u_nPFO_neutral);
       //all medium muons with pT > 5 GeV
@@ -367,10 +393,12 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_inrecoil",&mu_inrecoil);
       t->SetBranchAddress("mu_syspt_vec",&mu_syspt_vec);
       t->SetBranchAddress("mu_sysidpt_vec",&mu_sysidpt_vec);
+      t->SetBranchAddress("mu_sys_medium_recoeff_vec",&mu_sys_medium_recoeff_vec);
       t->SetBranchAddress("mu_sys_medium_recosf_vec",&mu_sys_medium_recosf_vec);
       t->SetBranchAddress("mu_sys_tight_recosf_vec",&mu_sys_tight_recosf_vec);
       t->SetBranchAddress("mu_systtvasf_vec",&mu_systtvasf_vec);
       t->SetBranchAddress("mu_sysisosf_vec",&mu_sysisosf_vec);
+      t->SetBranchAddress("mu_sysisoeff_vec",&mu_sysisoeff_vec);
       t->SetBranchAddress("mu_systrigsf_vec",&mu_systrigsf_vec);
       t->SetBranchAddress("mu_systrigmceff_vec",&mu_systrigmceff_vec);
       
@@ -385,6 +413,10 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_isTight",&el_isTight);
       t->SetBranchAddress("el_isMedium",&el_isMedium);
       t->SetBranchAddress("el_recosf",&el_recosf);
+      t->SetBranchAddress("el_loose_idsf",&el_loose_idsf);
+      t->SetBranchAddress("el_loose_isosf",&el_loose_isosf);
+      t->SetBranchAddress("el_loose_trigsf",&el_loose_trigsf);
+      t->SetBranchAddress("el_loose_trigmceff",&el_loose_trigmceff);
       t->SetBranchAddress("el_medium_idsf",&el_medium_idsf);
       t->SetBranchAddress("el_medium_isosf",&el_medium_isosf);
       t->SetBranchAddress("el_medium_trigsf",&el_medium_trigsf);
@@ -399,6 +431,10 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_inrecoil_medium",&el_inrecoil_medium);
       t->SetBranchAddress("el_syspt_vec",&el_syspt_vec);
       t->SetBranchAddress("el_sysrecosf_vec",&el_sysrecosf_vec);
+      t->SetBranchAddress("el_sys_loose_idsf_vec",&el_sys_loose_idsf_vec);
+      t->SetBranchAddress("el_sys_loose_isosf_vec",&el_sys_loose_isosf_vec);
+      t->SetBranchAddress("el_sys_loose_trigsf_vec",&el_sys_loose_trigsf_vec);
+      t->SetBranchAddress("el_sys_loose_trigmceff_vec",&el_sys_loose_trigmceff_vec);
       t->SetBranchAddress("el_sys_medium_idsf_vec",&el_sys_medium_idsf_vec);
       t->SetBranchAddress("el_sys_medium_isosf_vec",&el_sys_medium_isosf_vec);
       t->SetBranchAddress("el_sys_medium_trigsf_vec",&el_sys_medium_trigsf_vec);
@@ -411,7 +447,8 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("u_pt",&u_pt);
       t->SetBranchAddress("u_phi",&u_phi);
       t->SetBranchAddress("u_sumet",&u_sumet);
-      t->SetBranchAddress("u_ncones_removed",&u_ncones_removed);
+      t->SetBranchAddress("el_loose_u_ncones_removed",&el_loose_u_ncones_removed);
+      t->SetBranchAddress("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->SetBranchAddress("u_nPFO_charged",&u_nPFO_charged);
       t->SetBranchAddress("u_nPFO_neutral",&u_nPFO_neutral);
       //all medium muons with pT > 5 GeV
@@ -507,19 +544,23 @@ class MiniTreeMakerCommon {
     mu_isolation = new std::vector< std::map<std::string, float> >();
     mu_isTight = new std::vector<bool>();
     mu_medium_recosf = new std::vector<float>();
+    mu_medium_recoeff = new std::vector<float>();
     mu_tight_recosf = new std::vector<float>();
     mu_ttvasf = new std::vector<float>();
     mu_isosf = new std::vector<float>();
+    mu_isoeff = new std::vector<float>();
     mu_trigsf = new std::vector<float>();
     mu_trigmceff = new std::vector<float>();
     mu_trigMatch = new std::vector<bool>();
     mu_inrecoil = new std::vector<bool>();
     mu_syspt_vec = new std::vector< std::map<std::string, float> >();
     mu_sysidpt_vec = new std::vector< std::map<std::string, float> >();
+    mu_sys_medium_recoeff_vec = new std::vector< std::map<std::string, float> >();
     mu_sys_medium_recosf_vec = new std::vector< std::map<std::string, float> >();
     mu_sys_tight_recosf_vec = new std::vector< std::map<std::string, float> >();
     mu_systtvasf_vec = new std::vector< std::map<std::string, float> >();
     mu_sysisosf_vec = new std::vector< std::map<std::string, float> >();
+    mu_sysisoeff_vec = new std::vector< std::map<std::string, float> >();
     mu_systrigsf_vec = new std::vector< std::map<std::string, float> >();
     mu_systrigmceff_vec = new std::vector< std::map<std::string, float> >();
 
@@ -534,6 +575,10 @@ class MiniTreeMakerCommon {
     el_isTight = new std::vector<bool>();
     el_isMedium = new std::vector<bool>();
     el_recosf = new std::vector<float>();
+    el_loose_idsf = new std::vector<float>();
+    el_loose_isosf = new std::vector<float>();
+    el_loose_trigsf = new std::vector<float>();
+    el_loose_trigmceff = new std::vector<float>();
     el_medium_idsf = new std::vector<float>();
     el_medium_isosf = new std::vector<float>();
     el_medium_trigsf = new std::vector<float>();
@@ -549,6 +594,10 @@ class MiniTreeMakerCommon {
 
     el_syspt_vec = new std::vector< std::map<std::string, float> >();
     el_sysrecosf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_loose_idsf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_loose_isosf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_loose_trigsf_vec = new std::vector< std::map<std::string, float> >();
+    el_sys_loose_trigmceff_vec = new std::vector< std::map<std::string, float> >();
     el_sys_medium_idsf_vec = new std::vector< std::map<std::string, float> >();
     el_sys_medium_isosf_vec = new std::vector< std::map<std::string, float> >();
     el_sys_medium_trigsf_vec = new std::vector< std::map<std::string, float> >();
@@ -622,10 +671,12 @@ class MiniTreeMakerCommon {
     mu_delta_z0->clear();
     mu_isolation->clear();
     mu_isTight->clear();
+    mu_medium_recoeff->clear();
     mu_medium_recosf->clear();
     mu_tight_recosf->clear();
     mu_ttvasf->clear();
     mu_isosf->clear();
+    mu_isoeff->clear();
     mu_trigsf->clear();
     mu_trigmceff->clear();
     mu_trigMatch->clear();
@@ -633,9 +684,11 @@ class MiniTreeMakerCommon {
     mu_syspt_vec->clear();
     mu_sysidpt_vec->clear();
     mu_sys_medium_recosf_vec->clear();
+    mu_sys_medium_recoeff_vec->clear();
     mu_sys_tight_recosf_vec->clear();
     mu_systtvasf_vec->clear();
     mu_sysisosf_vec->clear();
+    mu_sysisoeff_vec->clear();
     mu_systrigsf_vec->clear();
     mu_systrigmceff_vec->clear();
 
@@ -650,6 +703,10 @@ class MiniTreeMakerCommon {
     el_isTight->clear();
     el_isMedium->clear();
     el_recosf->clear();
+    el_loose_idsf->clear();
+    el_loose_isosf->clear();
+    el_loose_trigsf->clear();
+    el_loose_trigmceff->clear();
     el_medium_idsf->clear();
     el_medium_isosf->clear();
     el_medium_trigsf->clear();
@@ -665,6 +722,10 @@ class MiniTreeMakerCommon {
 
     el_syspt_vec->clear();
     el_sysrecosf_vec->clear();
+    el_sys_loose_idsf_vec->clear();
+    el_sys_loose_isosf_vec->clear();
+    el_sys_loose_trigsf_vec->clear();
+    el_sys_loose_trigmceff_vec->clear();
     el_sys_medium_idsf_vec->clear();
     el_sys_medium_isosf_vec->clear();
     el_sys_medium_trigsf_vec->clear();
@@ -675,7 +736,8 @@ class MiniTreeMakerCommon {
     el_sys_tight_isosf_vec->clear();
 
     u_pt->clear();
-    u_ncones_removed = -1;
+    el_loose_u_ncones_removed = -1;
+    el_medium_u_ncones_removed = -1;
     u_nPFO_charged = -1;
     u_nPFO_neutral = -1;
     u_phi->clear();
