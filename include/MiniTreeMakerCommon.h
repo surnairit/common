@@ -59,10 +59,10 @@ class MiniTreeMakerCommon {
   std::vector< std::map<std::string, float> > * mu_isolation; //string = e.g. ptvarcone30, topoetcone20 (13 TeV analysis)
   std::vector<bool> * mu_isTight;
   std::vector<float> * mu_medium_recosf;
-  std::vector<float> * mu_medium_recoeff;
+  std::vector<float> * mu_medium_recodataeff;
   std::vector<float> * mu_tight_recosf;
   std::vector<float> * mu_ttvasf;
-  std::vector<float> * mu_isoeff;
+  std::vector<float> * mu_isodataeff;
   std::vector<float> * mu_isosf;
   std::vector<float> * mu_trigsf;
   std::vector<float> * mu_trigmceff;
@@ -74,10 +74,10 @@ class MiniTreeMakerCommon {
   std::vector< std::map<std::string, float> > * mu_sysidpt_vec;
   std::vector< std::map<std::string, float> > * mu_systtvasf_vec;
   std::vector< std::map<std::string, float> > * mu_sys_medium_recosf_vec;
-  std::vector< std::map<std::string, float> > * mu_sys_medium_recoeff_vec;
+  std::vector< std::map<std::string, float> > * mu_sys_medium_recodataeff_vec;
   std::vector< std::map<std::string, float> > * mu_sys_tight_recosf_vec;
   std::vector< std::map<std::string, float> > * mu_sysisosf_vec;
-  std::vector< std::map<std::string, float> > * mu_sysisoeff_vec;
+  std::vector< std::map<std::string, float> > * mu_sysisodataeff_vec;
   std::vector< std::map<std::string, float> > * mu_systrigsf_vec;
   std::vector< std::map<std::string, float> > * mu_systrigmceff_vec;
 
@@ -220,11 +220,11 @@ class MiniTreeMakerCommon {
       t->Branch("mu_delta_z0",&mu_delta_z0);
       t->Branch("mu_isolation",&mu_isolation);
       t->Branch("mu_isTight",&mu_isTight);
-      t->Branch("mu_medium_recoeff",&mu_medium_recoeff);
+      t->Branch("mu_medium_recodataeff",&mu_medium_recodataeff);
       t->Branch("mu_medium_recosf",&mu_medium_recosf);
       t->Branch("mu_tight_recosf",&mu_tight_recosf);
       t->Branch("mu_ttvasf",&mu_ttvasf);
-      t->Branch("mu_isoeff",&mu_isoeff);
+      t->Branch("mu_isodataeff",&mu_isodataeff);
       t->Branch("mu_isosf",&mu_isosf);
       t->Branch("mu_trigsf",&mu_trigsf);
       t->Branch("mu_trigmceff",&mu_trigmceff);
@@ -233,10 +233,10 @@ class MiniTreeMakerCommon {
       t->Branch("mu_syspt_vec",&mu_syspt_vec);
       t->Branch("mu_sysidpt_vec",&mu_sysidpt_vec);
       t->Branch("mu_sys_medium_recosf_vec",&mu_sys_medium_recosf_vec);
-      t->Branch("mu_sys_medium_recoeff_vec",&mu_sys_medium_recoeff_vec);
+      t->Branch("mu_sys_medium_recodataeff_vec",&mu_sys_medium_recodataeff_vec);
       t->Branch("mu_sys_tight_recosf_vec",&mu_sys_tight_recosf_vec);
       t->Branch("mu_systtvasf_vec",&mu_systtvasf_vec);
-      t->Branch("mu_sysisoeff_vec",&mu_sysisoeff_vec);
+      t->Branch("mu_sysisodataeff_vec",&mu_sysisodataeff_vec);
       t->Branch("mu_sysisosf_vec",&mu_sysisosf_vec);
       t->Branch("mu_systrigsf_vec",&mu_systrigsf_vec);
       t->Branch("mu_systrigmceff_vec",&mu_systrigmceff_vec);
@@ -393,12 +393,12 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_inrecoil",&mu_inrecoil);
       t->SetBranchAddress("mu_syspt_vec",&mu_syspt_vec);
       t->SetBranchAddress("mu_sysidpt_vec",&mu_sysidpt_vec);
-      t->SetBranchAddress("mu_sys_medium_recoeff_vec",&mu_sys_medium_recoeff_vec);
+      t->SetBranchAddress("mu_sys_medium_recodataeff_vec",&mu_sys_medium_recodataeff_vec);
       t->SetBranchAddress("mu_sys_medium_recosf_vec",&mu_sys_medium_recosf_vec);
       t->SetBranchAddress("mu_sys_tight_recosf_vec",&mu_sys_tight_recosf_vec);
       t->SetBranchAddress("mu_systtvasf_vec",&mu_systtvasf_vec);
       t->SetBranchAddress("mu_sysisosf_vec",&mu_sysisosf_vec);
-      t->SetBranchAddress("mu_sysisoeff_vec",&mu_sysisoeff_vec);
+      t->SetBranchAddress("mu_sysisodataeff_vec",&mu_sysisodataeff_vec);
       t->SetBranchAddress("mu_systrigsf_vec",&mu_systrigsf_vec);
       t->SetBranchAddress("mu_systrigmceff_vec",&mu_systrigmceff_vec);
       
@@ -544,23 +544,23 @@ class MiniTreeMakerCommon {
     mu_isolation = new std::vector< std::map<std::string, float> >();
     mu_isTight = new std::vector<bool>();
     mu_medium_recosf = new std::vector<float>();
-    mu_medium_recoeff = new std::vector<float>();
+    mu_medium_recodataeff = new std::vector<float>();
     mu_tight_recosf = new std::vector<float>();
     mu_ttvasf = new std::vector<float>();
     mu_isosf = new std::vector<float>();
-    mu_isoeff = new std::vector<float>();
+    mu_isodataeff = new std::vector<float>();
     mu_trigsf = new std::vector<float>();
     mu_trigmceff = new std::vector<float>();
     mu_trigMatch = new std::vector<bool>();
     mu_inrecoil = new std::vector<bool>();
     mu_syspt_vec = new std::vector< std::map<std::string, float> >();
     mu_sysidpt_vec = new std::vector< std::map<std::string, float> >();
-    mu_sys_medium_recoeff_vec = new std::vector< std::map<std::string, float> >();
+    mu_sys_medium_recodataeff_vec = new std::vector< std::map<std::string, float> >();
     mu_sys_medium_recosf_vec = new std::vector< std::map<std::string, float> >();
     mu_sys_tight_recosf_vec = new std::vector< std::map<std::string, float> >();
     mu_systtvasf_vec = new std::vector< std::map<std::string, float> >();
     mu_sysisosf_vec = new std::vector< std::map<std::string, float> >();
-    mu_sysisoeff_vec = new std::vector< std::map<std::string, float> >();
+    mu_sysisodataeff_vec = new std::vector< std::map<std::string, float> >();
     mu_systrigsf_vec = new std::vector< std::map<std::string, float> >();
     mu_systrigmceff_vec = new std::vector< std::map<std::string, float> >();
 
@@ -671,12 +671,12 @@ class MiniTreeMakerCommon {
     mu_delta_z0->clear();
     mu_isolation->clear();
     mu_isTight->clear();
-    mu_medium_recoeff->clear();
+    mu_medium_recodataeff->clear();
     mu_medium_recosf->clear();
     mu_tight_recosf->clear();
     mu_ttvasf->clear();
     mu_isosf->clear();
-    mu_isoeff->clear();
+    mu_isodataeff->clear();
     mu_trigsf->clear();
     mu_trigmceff->clear();
     mu_trigMatch->clear();
@@ -684,11 +684,11 @@ class MiniTreeMakerCommon {
     mu_syspt_vec->clear();
     mu_sysidpt_vec->clear();
     mu_sys_medium_recosf_vec->clear();
-    mu_sys_medium_recoeff_vec->clear();
+    mu_sys_medium_recodataeff_vec->clear();
     mu_sys_tight_recosf_vec->clear();
     mu_systtvasf_vec->clear();
     mu_sysisosf_vec->clear();
-    mu_sysisoeff_vec->clear();
+    mu_sysisodataeff_vec->clear();
     mu_systrigsf_vec->clear();
     mu_systrigmceff_vec->clear();
 
