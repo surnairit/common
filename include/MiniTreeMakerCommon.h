@@ -188,6 +188,39 @@ class MiniTreeMakerCommon {
   int tparton_pdgId1;
   int tparton_pdgId2;
 
+  // met variables
+  float softClusMet_met;
+  float softClusMet_sumet;
+  float softClusMet_phi;
+
+  // variables for compatison with the standard JET/MET method
+  float Upfo_corr_Pt;
+  float Upfo_corr_Phi;
+  float Upfo_nocorr_Pt;
+  float Upfo_nocorr_Phi;
+
+  float Upfoem_corr_Pt;
+  float Upfoem_corr_Phi;
+  float Upfoem_nocorr_Pt;
+  float Upfoem_nocorr_Phi;
+
+  float UpfoCharged_corr_Pt;
+  float UpfoCharged_corr_Phi;
+  float UpfoCharged_nocorr_Pt;
+  float UpfoCharged_nocorr_Phi;
+
+  float UpfoNeutral_corr_Pt;
+  float UpfoNeutral_corr_Phi;
+  float UpfoNeutral_nocorr_Pt;
+  float UpfoNeutral_nocorr_Phi;
+
+  // MET from our HR (U)
+  float METfromUpfo_nocorr;
+  float METfromUpfoem_nocorr;
+
+  float METfromUpfo_nocorr_v2;
+  float METfromUpfoem_nocorr_v2;
+
   TTree *t;
 
   void initialiseTree(TTree* tree=NULL) {
@@ -303,6 +336,41 @@ class MiniTreeMakerCommon {
       t->Branch("jet_pt",&jet_pt);
       t->Branch("jet_eta",&jet_eta);
       t->Branch("jet_phi",&jet_phi);
+
+
+      t->Branch("softClusMet_met",&softClusMet_met);
+      t->Branch("softClusMet_sumet",&softClusMet_sumet);
+      t->Branch("softClusMet_phi",&softClusMet_phi);
+
+      // variables for compatison with the standard JET/MET method
+      t->Branch("Upfo_corr_Pt",&Upfo_corr_Pt);
+      t->Branch("Upfo_corr_Phi",&Upfo_corr_Phi);
+      t->Branch("Upfo_nocorr_Pt",&Upfo_nocorr_Pt);
+      t->Branch("Upfo_nocorr_Phi",&Upfo_nocorr_Phi);
+
+      t->Branch("Upfoem_corr_Pt",&Upfoem_corr_Pt);
+      t->Branch("Upfoem_corr_Phi",&Upfoem_corr_Phi);
+      t->Branch("Upfoem_nocorr_Pt",&Upfoem_nocorr_Pt);
+      t->Branch("Upfoem_nocorr_Phi",&Upfoem_nocorr_Phi);
+
+      t->Branch("UpfoCharged_corr_Pt",&UpfoCharged_corr_Pt);
+      t->Branch("UpfoCharged_corr_Phi",&UpfoCharged_corr_Phi);
+      t->Branch("UpfoCharged_nocorr_Pt",&UpfoCharged_nocorr_Pt);
+      t->Branch("UpfoCharged_nocorr_Phi",&UpfoCharged_nocorr_Phi);
+
+      t->Branch("UpfoNeutral_corr_Pt",&UpfoNeutral_corr_Pt);
+      t->Branch("UpfoNeutral_corr_Phi",&UpfoNeutral_corr_Phi);
+      t->Branch("UpfoNeutral_nocorr_Pt",&UpfoNeutral_nocorr_Pt);
+      t->Branch("UpfoNeutral_nocorr_Phi",&UpfoNeutral_nocorr_Phi);
+
+      // MET from our HR (U)
+      t->Branch("METfromUpfo_nocorr",&METfromUpfo_nocorr);
+      t->Branch("METfromUpfoem_nocorr",&METfromUpfoem_nocorr);
+
+      t->Branch("METfromUpfo_nocorr_v2",&METfromUpfo_nocorr_v2);
+      t->Branch("METfromUpfoem_nocorr_v2",&METfromUpfoem_nocorr_v2);
+
+
       
       if(m_isMC) {
 	
@@ -459,8 +527,41 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("incl_mu_phi",&incl_mu_phi);
       t->SetBranchAddress("incl_mu_d0sig",&incl_mu_d0sig);
       t->SetBranchAddress("incl_mu_delta_z0",&incl_mu_delta_z0);
+
+
+      t->SetBranchAddress("softClusMet_met",&softClusMet_met);
+      t->SetBranchAddress("softClusMet_sumet",&softClusMet_sumet);     
+      t->SetBranchAddress("softClusMet_phi",&softClusMet_phi);
+
+      // variables for compatison with the standard JET/MET method
+      t->SetBranchAddress("Upfo_corr_Pt",&Upfo_corr_Pt);
+      t->SetBranchAddress("Upfo_corr_Phi",&Upfo_corr_Phi);
+      t->SetBranchAddress("Upfo_nocorr_Pt",&Upfo_nocorr_Pt);
+      t->SetBranchAddress("Upfo_nocorr_Phi",&Upfo_nocorr_Phi);
+
+      t->SetBranchAddress("Upfoem_corr_Pt",&Upfoem_corr_Pt);
+      t->SetBranchAddress("Upfoem_corr_Phi",&Upfoem_corr_Phi);
+      t->SetBranchAddress("Upfoem_nocorr_Pt",&Upfoem_nocorr_Pt);
+      t->SetBranchAddress("Upfoem_nocorr_Phi",&Upfoem_nocorr_Phi);
+
+      t->SetBranchAddress("UpfoCharged_corr_Pt",&UpfoCharged_corr_Pt);
+      t->SetBranchAddress("UpfoCharged_corr_Phi",&UpfoCharged_corr_Phi);
+      t->SetBranchAddress("UpfoCharged_nocorr_Pt",&UpfoCharged_nocorr_Pt);
+      t->SetBranchAddress("UpfoCharged_nocorr_Phi",&UpfoCharged_nocorr_Phi);
+
+      t->SetBranchAddress("UpfoNeutral_corr_Pt",&UpfoNeutral_corr_Pt);
+      t->SetBranchAddress("UpfoNeutral_corr_Phi",&UpfoNeutral_corr_Phi);
+      t->SetBranchAddress("UpfoNeutral_nocorr_Pt",&UpfoNeutral_nocorr_Pt);
+      t->SetBranchAddress("UpfoNeutral_nocorr_Phi",&UpfoNeutral_nocorr_Phi);
+
+
+      t->SetBranchAddress("METfromUpfo_nocorr",&METfromUpfo_nocorr);
+      t->SetBranchAddress("METfromUpfoem_nocorr",&METfromUpfoem_nocorr);
+
+      t->SetBranchAddress("METfromUpfo_nocorr_v2",&METfromUpfo_nocorr_v2);
+      t->SetBranchAddress("METfromUpfoem_nocorr_v2",&METfromUpfoem_nocorr_v2);
       
-      
+     
       t->SetBranchAddress("jet_pt",&jet_pt);
       t->SetBranchAddress("jet_eta",&jet_eta);
       t->SetBranchAddress("jet_phi",&jet_phi);
@@ -528,7 +629,7 @@ class MiniTreeMakerCommon {
     u_pt = new std::map<std::string, float>();
     u_phi = new std::map<std::string, float>();
     u_sumet = new std::map<std::string, float>();
-  
+
     jet_pt = new std::vector<float>();
     jet_eta = new std::vector<float>();
     jet_phi = new std::vector<float>();
@@ -749,6 +850,7 @@ class MiniTreeMakerCommon {
     incl_mu_phi->clear();
     incl_mu_d0sig->clear();
     incl_mu_delta_z0->clear();
+
 
     if(m_isMC) {
 
