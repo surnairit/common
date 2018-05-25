@@ -83,6 +83,7 @@ class MiniTreeMakerCommon {
 
   //electron kinematics and variables
   std::vector<float> * el_pt;
+  std::vector<float> * el_uncalib_pt;
   std::vector<float> * el_eta;
   std::vector<float> * el_phi;
   std::vector<float> * el_qOverP;
@@ -242,6 +243,7 @@ class MiniTreeMakerCommon {
       t->Branch("mu_systrigmceff_vec",&mu_systrigmceff_vec);
       
       t->Branch("el_pt",&el_pt);
+      t->Branch("el_uncalib_pt",&el_uncalib_pt);
       t->Branch("el_eta",&el_eta);
       t->Branch("el_phi",&el_phi);
       t->Branch("el_qOverP",&el_qOverP);
@@ -403,6 +405,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_systrigmceff_vec",&mu_systrigmceff_vec);
       
       t->SetBranchAddress("el_pt",&el_pt);
+      t->SetBranchAddress("el_uncalib_pt",&el_uncalib_pt);
       t->SetBranchAddress("el_eta",&el_eta);
       t->SetBranchAddress("el_phi",&el_phi);
       t->SetBranchAddress("el_qOverP",&el_qOverP);
@@ -565,6 +568,7 @@ class MiniTreeMakerCommon {
     mu_systrigmceff_vec = new std::vector< std::map<std::string, float> >();
 
     el_pt = new std::vector<float>();
+    el_uncalib_pt = new std::vector<float>();
     el_eta = new std::vector<float>();
     el_phi = new std::vector<float>();
     el_qOverP = new std::vector<float>();
@@ -693,6 +697,7 @@ class MiniTreeMakerCommon {
     mu_systrigmceff_vec->clear();
 
     el_pt->clear();
+    el_uncalib_pt->clear();
     el_eta->clear();
     el_phi->clear();
     el_qOverP->clear();
