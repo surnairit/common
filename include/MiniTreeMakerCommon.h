@@ -188,38 +188,73 @@ class MiniTreeMakerCommon {
   int tparton_pdgId1;
   int tparton_pdgId2;
 
-  // met variables
-  float softClusMet_met;
-  float softClusMet_sumet;
-  float softClusMet_phi;
+  // MET and HR from JET/MET 
+  float finalClusMet_met;
+  float finalClusMet_met_corr;
+  float finalClusMet_sumet;
+  float finalClusMet_phi;
 
-  // variables for compatison with the standard JET/MET method
-  float Upfo_corr_Pt;
-  float Upfo_corr_Phi;
-  float Upfo_nocorr_Pt;
-  float Upfo_nocorr_Phi;
+  float softClusMet_HR; 
+  float softClusMet_HR_x;  
+  float softClusMet_HR_y;  
+  float softClusMet_HR_SumEt; 
+  float softClusMet_HR_Phi;
 
-  float Upfoem_corr_Pt;
-  float Upfoem_corr_Phi;
-  float Upfoem_nocorr_Pt;
-  float Upfoem_nocorr_Phi;
+  float MET_Plus_HR_tranverse;
 
-  float UpfoCharged_corr_Pt;
-  float UpfoCharged_corr_Phi;
-  float UpfoCharged_nocorr_Pt;
-  float UpfoCharged_nocorr_Phi;
+  float Ut_from_MET;
+  float LeptonSumPt_fromMET_toMHR;
 
-  float UpfoNeutral_corr_Pt;
-  float UpfoNeutral_corr_Phi;
-  float UpfoNeutral_nocorr_Pt;
-  float UpfoNeutral_nocorr_Phi;
+  float elPt_LeptForMET;
+  float elEta_LeptForMET;
 
-  // MET from our HR (U)
-  float METfromUpfo_nocorr;
-  float METfromUpfoem_nocorr;
+  float muPt_LeptForMET;
+  float muEta_LeptForMET;
 
-  float METfromUpfo_nocorr_v2;
-  float METfromUpfoem_nocorr_v2;
+  int NgoodRecoilLeps_forMET;    
+  int NgoodRecoilLeps_el_forMET; 
+  int NgoodRecoilLeps_mu_forMET; 
+ 
+
+  // HR variables from MiniTreemaker
+  float Ut_pfo_corr_originalHR;
+  float Ut_pfo_nocorr_originalHR;
+
+  float Ut_pfoem_corr_originalHR;
+  float Ut_pfoem_nocorr_originalHR;
+ 
+  float MET_from_HR_PFO_corr;  
+  float MET_from_HR_PFO_nocorr;
+  float MET_from_HR_PFOem_corr;
+  float MET_from_HR_PFOem_nocorr;
+  float LeptonSumPt_fromHR_toMET;
+
+  float LepPt_forHR;
+  float LepEta_forHR;
+
+  float ElPt_forHR;
+  float ElEta_forHR;
+
+  float MuPt_forHR;
+  float MuEta_forHR;
+
+  int NgoodRecoilLeps_forHR;
+  int NgoodRecoilLeps_el_forHR;
+  int NgoodRecoilLeps_mu_forHR;
+
+
+
+  //float ue_correction_fromHR;
+  //float ue_correction_fromMETtool;
+
+  // -------
+
+
+
+
+
+
+
 
   TTree *t;
 
@@ -338,40 +373,62 @@ class MiniTreeMakerCommon {
       t->Branch("jet_phi",&jet_phi);
 
 
-      t->Branch("softClusMet_met",&softClusMet_met);
-      t->Branch("softClusMet_sumet",&softClusMet_sumet);
-      t->Branch("softClusMet_phi",&softClusMet_phi);
+      t->Branch("finalClusMet_met",&finalClusMet_met);
+      t->Branch("finalClusMet_met_corr",&finalClusMet_met_corr);      
+      t->Branch("finalClusMet_sumet",&finalClusMet_sumet);
+      t->Branch("finalClusMet_phi",&finalClusMet_phi);
+      t->Branch("Ut_from_MET",&Ut_from_MET);
+      t->Branch("LeptonSumPt_fromMET_toMHR",&LeptonSumPt_fromMET_toMHR);
 
-      // variables for compatison with the standard JET/MET method
-      t->Branch("Upfo_corr_Pt",&Upfo_corr_Pt);
-      t->Branch("Upfo_corr_Phi",&Upfo_corr_Phi);
-      t->Branch("Upfo_nocorr_Pt",&Upfo_nocorr_Pt);
-      t->Branch("Upfo_nocorr_Phi",&Upfo_nocorr_Phi);
+      t->Branch("softClusMet_HR",&softClusMet_HR);
+      t->Branch("softClusMet_HR_x",&softClusMet_HR_x);
+      t->Branch("softClusMet_HR_y",&softClusMet_HR_y);
+      t->Branch("softClusMet_HR_SumEt",&softClusMet_HR_SumEt);
+      t->Branch("softClusMet_HR_Phi",&softClusMet_HR_Phi);
 
-      t->Branch("Upfoem_corr_Pt",&Upfoem_corr_Pt);
-      t->Branch("Upfoem_corr_Phi",&Upfoem_corr_Phi);
-      t->Branch("Upfoem_nocorr_Pt",&Upfoem_nocorr_Pt);
-      t->Branch("Upfoem_nocorr_Phi",&Upfoem_nocorr_Phi);
+      t->Branch("MET_Plus_HR_tranverse",&MET_Plus_HR_tranverse);
+      
 
-      t->Branch("UpfoCharged_corr_Pt",&UpfoCharged_corr_Pt);
-      t->Branch("UpfoCharged_corr_Phi",&UpfoCharged_corr_Phi);
-      t->Branch("UpfoCharged_nocorr_Pt",&UpfoCharged_nocorr_Pt);
-      t->Branch("UpfoCharged_nocorr_Phi",&UpfoCharged_nocorr_Phi);
+      t->Branch("Ut_pfo_corr_originalHR",&Ut_pfo_corr_originalHR);
+      t->Branch("Ut_pfo_nocorr_originalHR",&Ut_pfo_nocorr_originalHR);
 
-      t->Branch("UpfoNeutral_corr_Pt",&UpfoNeutral_corr_Pt);
-      t->Branch("UpfoNeutral_corr_Phi",&UpfoNeutral_corr_Phi);
-      t->Branch("UpfoNeutral_nocorr_Pt",&UpfoNeutral_nocorr_Pt);
-      t->Branch("UpfoNeutral_nocorr_Phi",&UpfoNeutral_nocorr_Phi);
+      t->Branch("Ut_pfoem_corr_originalHR",&Ut_pfoem_corr_originalHR);
+      t->Branch("Ut_pfoem_nocorr_originalHR",&Ut_pfoem_nocorr_originalHR);
 
       // MET from our HR (U)
-      t->Branch("METfromUpfo_nocorr",&METfromUpfo_nocorr);
-      t->Branch("METfromUpfoem_nocorr",&METfromUpfoem_nocorr);
+      t->Branch("MET_from_HR_PFO_corr",&MET_from_HR_PFO_corr);
+      t->Branch("MET_from_HR_PFO_nocorr",&MET_from_HR_PFO_nocorr);
+      t->Branch("MET_from_HR_PFOem_corr",&MET_from_HR_PFOem_corr);
+      t->Branch("MET_from_HR_PFOem_nocorr",&MET_from_HR_PFOem_nocorr);
+      t->Branch("LeptonSumPt_fromHR_toMET",&LeptonSumPt_fromHR_toMET);
 
-      t->Branch("METfromUpfo_nocorr_v2",&METfromUpfo_nocorr_v2);
-      t->Branch("METfromUpfoem_nocorr_v2",&METfromUpfoem_nocorr_v2);
+     //t->Branch("ue_correction_fromHR",&ue_correction_fromHR);
+     //t->Branch("ue_correction_fromMETtool",&ue_correction_fromMETtool);
+
+      t->Branch("elPt_LeptForMET",&elPt_LeptForMET);
+      t->Branch("elEta_LeptForMET",&elEta_LeptForMET);
+
+      t->Branch("muPt_LeptForMET",&muPt_LeptForMET);
+      t->Branch("muEta_LeptForMET",&muEta_LeptForMET);
+
+      t->Branch("LepPt_forHR",&LepPt_forHR);
+      t->Branch("LepEta_forHR",&LepEta_forHR);
+
+      t->Branch("ElPt_forHR",&ElPt_forHR);
+      t->Branch("ElEta_forHR",&ElEta_forHR);
+      t->Branch("MuPt_forHR",&MuPt_forHR);
+      t->Branch("MuEta_forHR",&MuEta_forHR);
 
 
-      
+      t->Branch("NgoodRecoilLeps_forHR",&NgoodRecoilLeps_forHR);
+      t->Branch("NgoodRecoilLeps_el_forHR",&NgoodRecoilLeps_el_forHR);
+      t->Branch("NgoodRecoilLeps_mu_forHR",&NgoodRecoilLeps_mu_forHR);
+
+      t->Branch("NgoodRecoilLeps_forMET",&NgoodRecoilLeps_forMET);
+      t->Branch("NgoodRecoilLeps_el_forMET",&NgoodRecoilLeps_el_forMET);
+      t->Branch("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET);
+
+     
       if(m_isMC) {
 	
 	t->Branch("tu_pt",&tu_pt);
@@ -529,39 +586,61 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("incl_mu_delta_z0",&incl_mu_delta_z0);
 
 
-      t->SetBranchAddress("softClusMet_met",&softClusMet_met);
-      t->SetBranchAddress("softClusMet_sumet",&softClusMet_sumet);     
-      t->SetBranchAddress("softClusMet_phi",&softClusMet_phi);
-
-      // variables for compatison with the standard JET/MET method
-      t->SetBranchAddress("Upfo_corr_Pt",&Upfo_corr_Pt);
-      t->SetBranchAddress("Upfo_corr_Phi",&Upfo_corr_Phi);
-      t->SetBranchAddress("Upfo_nocorr_Pt",&Upfo_nocorr_Pt);
-      t->SetBranchAddress("Upfo_nocorr_Phi",&Upfo_nocorr_Phi);
-
-      t->SetBranchAddress("Upfoem_corr_Pt",&Upfoem_corr_Pt);
-      t->SetBranchAddress("Upfoem_corr_Phi",&Upfoem_corr_Phi);
-      t->SetBranchAddress("Upfoem_nocorr_Pt",&Upfoem_nocorr_Pt);
-      t->SetBranchAddress("Upfoem_nocorr_Phi",&Upfoem_nocorr_Phi);
-
-      t->SetBranchAddress("UpfoCharged_corr_Pt",&UpfoCharged_corr_Pt);
-      t->SetBranchAddress("UpfoCharged_corr_Phi",&UpfoCharged_corr_Phi);
-      t->SetBranchAddress("UpfoCharged_nocorr_Pt",&UpfoCharged_nocorr_Pt);
-      t->SetBranchAddress("UpfoCharged_nocorr_Phi",&UpfoCharged_nocorr_Phi);
-
-      t->SetBranchAddress("UpfoNeutral_corr_Pt",&UpfoNeutral_corr_Pt);
-      t->SetBranchAddress("UpfoNeutral_corr_Phi",&UpfoNeutral_corr_Phi);
-      t->SetBranchAddress("UpfoNeutral_nocorr_Pt",&UpfoNeutral_nocorr_Pt);
-      t->SetBranchAddress("UpfoNeutral_nocorr_Phi",&UpfoNeutral_nocorr_Phi);
+      t->SetBranchAddress("finalClusMet_met",&finalClusMet_met);
+      t->SetBranchAddress("finalClusMet_met_corr",&finalClusMet_met_corr);      
+      t->SetBranchAddress("finalClusMet_sumet",&finalClusMet_sumet);     
+      t->SetBranchAddress("finalClusMet_phi",&finalClusMet_phi);
+      t->SetBranchAddress("Ut_from_MET",&Ut_from_MET);
+      t->SetBranchAddress("LeptonSumPt_fromMET_toMHR",&LeptonSumPt_fromMET_toMHR);
 
 
-      t->SetBranchAddress("METfromUpfo_nocorr",&METfromUpfo_nocorr);
-      t->SetBranchAddress("METfromUpfoem_nocorr",&METfromUpfoem_nocorr);
+      t->SetBranchAddress("softClusMet_HR",&softClusMet_HR);
+      t->SetBranchAddress("softClusMet_HR_x",&softClusMet_HR_x);
+      t->SetBranchAddress("softClusMet_HR_y",&softClusMet_HR_y);
+      t->SetBranchAddress("softClusMet_HR_SumEt",&softClusMet_HR_SumEt);
+      t->SetBranchAddress("softClusMet_HR_Phi",&softClusMet_HR_Phi);
 
-      t->SetBranchAddress("METfromUpfo_nocorr_v2",&METfromUpfo_nocorr_v2);
-      t->SetBranchAddress("METfromUpfoem_nocorr_v2",&METfromUpfoem_nocorr_v2);
-      
-     
+      t->SetBranchAddress("MET_Plus_HR_tranverse",&MET_Plus_HR_tranverse);
+
+
+      t->SetBranchAddress("Ut_pfo_corr_originalHR",&Ut_pfo_corr_originalHR);
+      t->SetBranchAddress("Ut_pfo_nocorr_originalHR",&Ut_pfo_nocorr_originalHR);
+
+      t->SetBranchAddress("Ut_pfoem_corr_originalHR",&Ut_pfoem_corr_originalHR);
+      t->SetBranchAddress("Ut_pfoem_nocorr_originalHR",&Ut_pfoem_nocorr_originalHR);
+
+
+      t->SetBranchAddress("MET_from_HR_PFO_corr",&MET_from_HR_PFO_corr);
+      t->SetBranchAddress("MET_from_HR_PFO_nocorr",&MET_from_HR_PFO_nocorr);
+      t->SetBranchAddress("MET_from_HR_PFOem_corr",&MET_from_HR_PFOem_corr);
+      t->SetBranchAddress("MET_from_HR_PFOem_nocorr",&MET_from_HR_PFOem_nocorr);
+      t->SetBranchAddress("LeptonSumPt_fromHR_toMET",&LeptonSumPt_fromHR_toMET);
+
+      //t->SetBranchAddress("ue_correction_fromHR",&ue_correction_fromHR);
+      //t->SetBranchAddress("ue_correction_fromMETtool",&ue_correction_fromMETtool);
+
+      t->SetBranchAddress("elPt_LeptForMET",&elPt_LeptForMET);
+      t->SetBranchAddress("elEta_LeptForMET",&elEta_LeptForMET);      
+
+      t->SetBranchAddress("muPt_LeptForMET",&muPt_LeptForMET); 
+      t->SetBranchAddress("muEta_LeptForMET",&muEta_LeptForMET);
+
+      t->SetBranchAddress("LepPt_forHR",&LepPt_forHR);
+      t->SetBranchAddress("LepEta_forHR",&LepEta_forHR);
+
+      t->SetBranchAddress("ElPt_forHR",&ElPt_forHR);
+      t->SetBranchAddress("ElEta_forHR",&ElEta_forHR);
+      t->SetBranchAddress("MuPt_forHR",&MuPt_forHR);
+      t->SetBranchAddress("MuEta_forHR",&MuEta_forHR);     
+
+      t->SetBranchAddress("NgoodRecoilLeps_forHR",&NgoodRecoilLeps_forHR);
+      t->SetBranchAddress("NgoodRecoilLeps_el_forHR",&NgoodRecoilLeps_el_forHR);
+      t->SetBranchAddress("NgoodRecoilLeps_mu_forHR",&NgoodRecoilLeps_mu_forHR);
+
+      t->SetBranchAddress("NgoodRecoilLeps_forMET",&NgoodRecoilLeps_forMET);
+      t->SetBranchAddress("NgoodRecoilLeps_el_forMET",&NgoodRecoilLeps_el_forMET);
+      t->SetBranchAddress("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET);
+  
       t->SetBranchAddress("jet_pt",&jet_pt);
       t->SetBranchAddress("jet_eta",&jet_eta);
       t->SetBranchAddress("jet_phi",&jet_phi);
