@@ -189,6 +189,20 @@ class MiniTreeMakerCommon {
   int tparton_pdgId2;
 
   // MET and HR from JET/MET 
+  int NumOfChsPFOsAllInEvent;
+  int NumOfChsPFOsAllInEvent_neutralPFOsOnly;
+  int NumOfChsPFOsAllInEvent_chargedPFOsOnly;
+  float SumChsPFOsAllInEvent_Pt;
+  float SumChsPFOsAllInEvent_Pt_neutralPFOsOnly;
+  float SumChsPFOsAllInEvent_Pt_chargedPFOsOnly;
+                             
+  int NumOfChsPFOsInMaps;
+  int NumOfChsPFOsInMaps_neutralPFOsOnly;     
+  int NumOfChsPFOsInMaps_chargedPFOsOnly;
+  float SumOfChsPFOsInMap_Pt;
+  float SumOfChsPFOsInMap_Pt_neutralPFOsOnly;
+  float SumOfChsPFOsInMap_Pt_chargedPFOsOnly;
+
   float finalClusMet_met;
   float finalClusMet_met_corr;
   float finalClusMet_sumet;
@@ -217,6 +231,21 @@ class MiniTreeMakerCommon {
  
 
   // HR variables from MiniTreemaker
+  int NofPFOemAll_CharPlusNeutr;        
+  int NofPFOemAll_NeutralOnly;          
+  int NofPFOemAll_ChargedOnly;                               
+  float SumofPtPFOemAll_CharPlusNeutr;   
+  float SumofPtPFOemAll_NeutralOnly;    
+  float SumofPtPFOemAll_ChargedOnly;
+
+  int NofPFOemInMaps_CharPlusNeutr;       
+  int NofPFOemInMaps_NeutralOnly;       
+  int NofPFOemInMaps_ChargedOnly;
+  float SumofPtPFOemInMaps_CharPlusNeutr;
+  float SumofPtPFOemInMaps_NeutralOnly; 
+  float SumofPtPFOemInMaps_ChargedOnly;
+
+
   float Ut_pfo_corr_originalHR;
   float Ut_pfo_nocorr_originalHR;
 
@@ -242,17 +271,14 @@ class MiniTreeMakerCommon {
   int NgoodRecoilLeps_el_forHR;
   int NgoodRecoilLeps_mu_forHR;
 
+  float UparNoCorr_plus_PZinTranPlane_Athena;
+  float UpfoemNocorPar_plus_PZinTranPlane_HRsoftware;
 
 
   //float ue_correction_fromHR;
   //float ue_correction_fromMETtool;
 
   // -------
-
-
-
-
-
 
 
 
@@ -367,10 +393,25 @@ class MiniTreeMakerCommon {
       t->Branch("incl_mu_d0sig",&incl_mu_d0sig);
       t->Branch("incl_mu_delta_z0",&incl_mu_delta_z0);
       
-      
       t->Branch("jet_pt",&jet_pt);
       t->Branch("jet_eta",&jet_eta);
       t->Branch("jet_phi",&jet_phi);
+
+
+      t->Branch("NumOfChsPFOsAllInEvent",&NumOfChsPFOsAllInEvent);
+      t->Branch("NumOfChsPFOsAllInEvent_neutralPFOsOnly",&NumOfChsPFOsAllInEvent_neutralPFOsOnly);
+      t->Branch("NumOfChsPFOsAllInEvent_chargedPFOsOnly",&NumOfChsPFOsAllInEvent_chargedPFOsOnly);
+      t->Branch("SumChsPFOsAllInEvent_Pt",&SumChsPFOsAllInEvent_Pt);
+      t->Branch("SumChsPFOsAllInEvent_Pt_neutralPFOsOnly",&SumChsPFOsAllInEvent_Pt_neutralPFOsOnly);
+      t->Branch("SumChsPFOsAllInEvent_Pt_chargedPFOsOnly",&SumChsPFOsAllInEvent_Pt_chargedPFOsOnly); 
+
+      t->Branch("NumOfChsPFOsInMaps",&NumOfChsPFOsInMaps); 
+      t->Branch("NumOfChsPFOsInMaps_neutralPFOsOnly",&NumOfChsPFOsInMaps_neutralPFOsOnly); 
+      t->Branch("NumOfChsPFOsInMaps_chargedPFOsOnly",&NumOfChsPFOsInMaps_chargedPFOsOnly); 
+      t->Branch("SumOfChsPFOsInMap_Pt",&SumOfChsPFOsInMap_Pt);                         
+      t->Branch("SumOfChsPFOsInMap_Pt_neutralPFOsOnly",&SumOfChsPFOsInMap_Pt_neutralPFOsOnly); 
+      t->Branch("SumOfChsPFOsInMap_Pt_chargedPFOsOnly",&SumOfChsPFOsInMap_Pt_chargedPFOsOnly); 
+
 
 
       t->Branch("finalClusMet_met",&finalClusMet_met);
@@ -387,7 +428,23 @@ class MiniTreeMakerCommon {
       t->Branch("softClusMet_HR_Phi",&softClusMet_HR_Phi);
 
       t->Branch("MET_Plus_HR_tranverse",&MET_Plus_HR_tranverse);
-      
+
+
+      t->Branch("NofPFOemAll_CharPlusNeutr",&NofPFOemAll_CharPlusNeutr);
+      t->Branch("NofPFOemAll_NeutralOnly",&NofPFOemAll_NeutralOnly);
+      t->Branch("NofPFOemAll_ChargedOnly",&NofPFOemAll_ChargedOnly);
+      t->Branch("SumofPtPFOemAll_CharPlusNeutr",&SumofPtPFOemAll_CharPlusNeutr);
+      t->Branch("SumofPtPFOemAll_NeutralOnly",&SumofPtPFOemAll_NeutralOnly);
+      t->Branch("SumofPtPFOemAll_ChargedOnly",&SumofPtPFOemAll_ChargedOnly);
+
+      t->Branch("NofPFOemInMaps_CharPlusNeutr",&NofPFOemInMaps_CharPlusNeutr);
+      t->Branch("NofPFOemInMaps_NeutralOnly",&NofPFOemInMaps_NeutralOnly);
+      t->Branch("NofPFOemInMaps_ChargedOnly",&NofPFOemInMaps_ChargedOnly);
+      t->Branch("SumofPtPFOemInMaps_CharPlusNeutr",&SumofPtPFOemInMaps_CharPlusNeutr);
+      t->Branch("SumofPtPFOemInMaps_NeutralOnly",&SumofPtPFOemInMaps_NeutralOnly);
+      t->Branch("SumofPtPFOemInMaps_ChargedOnly",&SumofPtPFOemInMaps_ChargedOnly);
+
+     
 
       t->Branch("Ut_pfo_corr_originalHR",&Ut_pfo_corr_originalHR);
       t->Branch("Ut_pfo_nocorr_originalHR",&Ut_pfo_nocorr_originalHR);
@@ -419,14 +476,18 @@ class MiniTreeMakerCommon {
       t->Branch("MuPt_forHR",&MuPt_forHR);
       t->Branch("MuEta_forHR",&MuEta_forHR);
 
+      t->Branch("NgoodRecoilLeps_forMET",&NgoodRecoilLeps_forMET);
+      t->Branch("NgoodRecoilLeps_el_forMET",&NgoodRecoilLeps_el_forMET);
+      t->Branch("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET);
 
       t->Branch("NgoodRecoilLeps_forHR",&NgoodRecoilLeps_forHR);
       t->Branch("NgoodRecoilLeps_el_forHR",&NgoodRecoilLeps_el_forHR);
       t->Branch("NgoodRecoilLeps_mu_forHR",&NgoodRecoilLeps_mu_forHR);
+  
+      t->Branch("UparNoCorr_plus_PZinTranPlane_Athena",&UparNoCorr_plus_PZinTranPlane_Athena);
+      t->Branch("UpfoemNocorPar_plus_PZinTranPlane_HRsoftware",&UpfoemNocorPar_plus_PZinTranPlane_HRsoftware);
 
-      t->Branch("NgoodRecoilLeps_forMET",&NgoodRecoilLeps_forMET);
-      t->Branch("NgoodRecoilLeps_el_forMET",&NgoodRecoilLeps_el_forMET);
-      t->Branch("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET);
+      
 
      
       if(m_isMC) {
@@ -586,6 +647,21 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("incl_mu_delta_z0",&incl_mu_delta_z0);
 
 
+      t->SetBranchAddress("NumOfChsPFOsAllInEvent",&NumOfChsPFOsAllInEvent);
+      t->SetBranchAddress("NumOfChsPFOsAllInEvent_neutralPFOsOnly",&NumOfChsPFOsAllInEvent_neutralPFOsOnly);
+      t->SetBranchAddress("NumOfChsPFOsAllInEvent_chargedPFOsOnly",&NumOfChsPFOsAllInEvent_chargedPFOsOnly);
+      t->SetBranchAddress("SumChsPFOsAllInEvent_Pt",&SumChsPFOsAllInEvent_Pt);
+      t->SetBranchAddress("SumChsPFOsAllInEvent_Pt_neutralPFOsOnly",&SumChsPFOsAllInEvent_Pt_neutralPFOsOnly);
+      t->SetBranchAddress("SumChsPFOsAllInEvent_Pt_chargedPFOsOnly",&SumChsPFOsAllInEvent_Pt_chargedPFOsOnly);
+
+      t->SetBranchAddress("NumOfChsPFOsInMaps",&NumOfChsPFOsInMaps);
+      t->SetBranchAddress("NumOfChsPFOsInMaps_neutralPFOsOnly",&NumOfChsPFOsInMaps_neutralPFOsOnly);
+      t->SetBranchAddress("NumOfChsPFOsInMaps_chargedPFOsOnly",&NumOfChsPFOsInMaps_chargedPFOsOnly);
+      t->SetBranchAddress("SumOfChsPFOsInMap_Pt",&SumOfChsPFOsInMap_Pt);
+      t->SetBranchAddress("SumOfChsPFOsInMap_Pt_neutralPFOsOnly",&SumOfChsPFOsInMap_Pt_neutralPFOsOnly);
+      t->SetBranchAddress("SumOfChsPFOsInMap_Pt_chargedPFOsOnly",&SumOfChsPFOsInMap_Pt_chargedPFOsOnly);
+
+
       t->SetBranchAddress("finalClusMet_met",&finalClusMet_met);
       t->SetBranchAddress("finalClusMet_met_corr",&finalClusMet_met_corr);      
       t->SetBranchAddress("finalClusMet_sumet",&finalClusMet_sumet);     
@@ -601,6 +677,21 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("softClusMet_HR_Phi",&softClusMet_HR_Phi);
 
       t->SetBranchAddress("MET_Plus_HR_tranverse",&MET_Plus_HR_tranverse);
+
+
+      t->SetBranchAddress("NofPFOemAll_CharPlusNeutr",&NofPFOemAll_CharPlusNeutr);
+      t->SetBranchAddress("NofPFOemAll_NeutralOnly",&NofPFOemAll_NeutralOnly);
+      t->SetBranchAddress("NofPFOemAll_ChargedOnly",&NofPFOemAll_ChargedOnly);
+      t->SetBranchAddress("SumofPtPFOemAll_CharPlusNeutr",&SumofPtPFOemAll_CharPlusNeutr);
+      t->SetBranchAddress("SumofPtPFOemAll_NeutralOnly",&SumofPtPFOemAll_NeutralOnly);
+      t->SetBranchAddress("SumofPtPFOemAll_ChargedOnly",&SumofPtPFOemAll_ChargedOnly);
+
+      t->SetBranchAddress("NofPFOemInMaps_CharPlusNeutr",&NofPFOemInMaps_CharPlusNeutr);
+      t->SetBranchAddress("NofPFOemInMaps_NeutralOnly",&NofPFOemInMaps_NeutralOnly);
+      t->SetBranchAddress("NofPFOemInMaps_ChargedOnly",&NofPFOemInMaps_ChargedOnly);
+      t->SetBranchAddress("SumofPtPFOemInMaps_CharPlusNeutr",&SumofPtPFOemInMaps_CharPlusNeutr);
+      t->SetBranchAddress("SumofPtPFOemInMaps_NeutralOnly",&SumofPtPFOemInMaps_NeutralOnly);
+      t->SetBranchAddress("SumofPtPFOemInMaps_ChargedOnly",&SumofPtPFOemInMaps_ChargedOnly);
 
 
       t->SetBranchAddress("Ut_pfo_corr_originalHR",&Ut_pfo_corr_originalHR);
@@ -631,15 +722,18 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("ElPt_forHR",&ElPt_forHR);
       t->SetBranchAddress("ElEta_forHR",&ElEta_forHR);
       t->SetBranchAddress("MuPt_forHR",&MuPt_forHR);
-      t->SetBranchAddress("MuEta_forHR",&MuEta_forHR);     
-
-      t->SetBranchAddress("NgoodRecoilLeps_forHR",&NgoodRecoilLeps_forHR);
-      t->SetBranchAddress("NgoodRecoilLeps_el_forHR",&NgoodRecoilLeps_el_forHR);
-      t->SetBranchAddress("NgoodRecoilLeps_mu_forHR",&NgoodRecoilLeps_mu_forHR);
+      t->SetBranchAddress("MuEta_forHR",&MuEta_forHR); 
 
       t->SetBranchAddress("NgoodRecoilLeps_forMET",&NgoodRecoilLeps_forMET);
       t->SetBranchAddress("NgoodRecoilLeps_el_forMET",&NgoodRecoilLeps_el_forMET);
-      t->SetBranchAddress("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET);
+      t->SetBranchAddress("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET);    
+
+      t->SetBranchAddress("NgoodRecoilLeps_forHR",&NgoodRecoilLeps_forHR);
+      t->SetBranchAddress("NgoodRecoilLeps_el_forHR",&NgoodRecoilLeps_el_forHR);
+      t->SetBranchAddress("NgoodRecoilLeps_mu_forHR",&NgoodRecoilLeps_mu_forHR);      
+
+      t->SetBranchAddress("UparNoCorr_plus_PZinTranPlane_Athena",&UparNoCorr_plus_PZinTranPlane_Athena);
+      t->SetBranchAddress("UpfoemNocorPar_plus_PZinTranPlane_HRsoftware",&UpfoemNocorPar_plus_PZinTranPlane_HRsoftware);      
   
       t->SetBranchAddress("jet_pt",&jet_pt);
       t->SetBranchAddress("jet_eta",&jet_eta);
