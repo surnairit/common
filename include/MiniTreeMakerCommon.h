@@ -34,6 +34,7 @@ class MiniTreeMakerCommon {
   float    EvtNumber;
   float    vxp_z0;
   float    npv;
+  float    nTracksPV;
   float    nintime;
   float    bcid;
   float    lbn;
@@ -211,6 +212,7 @@ class MiniTreeMakerCommon {
       t->Branch("EvtNumber",&EvtNumber);
       t->Branch("vxp_z0",&vxp_z0);
       t->Branch("npv",&npv);
+      t->Branch("nTracksPV",&nTracksPV);
       t->Branch("nintime",&nintime);
       t->Branch("bcid",&bcid);
       t->Branch("lbn",&lbn);
@@ -383,6 +385,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("EvtNumber",&EvtNumber);
       t->SetBranchAddress("vxp_z0",&vxp_z0);
       t->SetBranchAddress("npv",&npv);
+      t->SetBranchAddress("nTracksPV",&nTracksPV);
       t->SetBranchAddress("nintime",&nintime);
       t->SetBranchAddress("bcid",&bcid);
       t->SetBranchAddress("lbn",&lbn);
