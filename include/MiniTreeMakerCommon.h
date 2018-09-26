@@ -49,7 +49,14 @@ class MiniTreeMakerCommon {
 
   //muon kinematics and variables
   std::vector<float> * mu_pt;
+  std::vector<float> * mu_uncalib_pt;
   std::vector<float> * mu_idpt;
+  std::vector<float> * mu_uncalib_idpt;
+  std::vector<float> * mu_mspt;
+  std::vector<float> * mu_uncalib_mspt;
+  std::vector<float> * mu_resolCB;
+  std::vector<float> * mu_resolID;
+  std::vector<float> * mu_resolMS;
   std::vector<float> * mu_ptloss;
   std::vector<float> * mu_eta;
   std::vector<float> * mu_phi;
@@ -84,6 +91,7 @@ class MiniTreeMakerCommon {
   //electron kinematics and variables
   std::vector<float> * el_pt;
   std::vector<float> * el_uncalib_pt;
+  std::vector<float> * el_resol;
   std::vector<float> * el_eta;
   std::vector<float> * el_phi;
   std::vector<float> * el_qOverP;
@@ -212,7 +220,14 @@ class MiniTreeMakerCommon {
       t->Branch("passTrigger_mu",&passTrigger_mu);
       
       t->Branch("mu_pt",&mu_pt);
+      t->Branch("mu_uncalib_pt",&mu_uncalib_pt);
       t->Branch("mu_idpt",&mu_idpt);
+      t->Branch("mu_uncalib_idpt",&mu_uncalib_idpt);
+      t->Branch("mu_mspt",&mu_mspt);
+      t->Branch("mu_uncalib_mspt",&mu_uncalib_mspt);
+      t->Branch("mu_resolCB",&mu_resolCB);
+      t->Branch("mu_resolID",&mu_resolID);
+      t->Branch("mu_resolMS",&mu_resolMS);
       t->Branch("mu_ptloss",&mu_ptloss);
       t->Branch("mu_eta",&mu_eta);
       t->Branch("mu_phi",&mu_phi);
@@ -244,6 +259,7 @@ class MiniTreeMakerCommon {
       
       t->Branch("el_pt",&el_pt);
       t->Branch("el_uncalib_pt",&el_uncalib_pt);
+      t->Branch("el_resol",&el_resol);
       t->Branch("el_eta",&el_eta);
       t->Branch("el_phi",&el_phi);
       t->Branch("el_qOverP",&el_qOverP);
@@ -376,7 +392,14 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("passTrigger_mu",&passTrigger_mu);
       
       t->SetBranchAddress("mu_pt",&mu_pt);
+      t->SetBranchAddress("mu_uncalib_pt",&mu_uncalib_pt);
       t->SetBranchAddress("mu_idpt",&mu_idpt);
+      t->SetBranchAddress("mu_uncalib_idpt",&mu_uncalib_idpt);
+      t->SetBranchAddress("mu_mspt",&mu_mspt);
+      t->SetBranchAddress("mu_uncalib_mspt",&mu_uncalib_mspt);
+      t->SetBranchAddress("mu_resolCB",&mu_resolCB);
+      t->SetBranchAddress("mu_resolID",&mu_resolID);
+      t->SetBranchAddress("mu_resolMS",&mu_resolMS);
       t->SetBranchAddress("mu_ptloss",&mu_ptloss);
       t->SetBranchAddress("mu_eta",&mu_eta);
       t->SetBranchAddress("mu_phi",&mu_phi);
@@ -406,6 +429,7 @@ class MiniTreeMakerCommon {
       
       t->SetBranchAddress("el_pt",&el_pt);
       t->SetBranchAddress("el_uncalib_pt",&el_uncalib_pt);
+      t->SetBranchAddress("el_resol",&el_resol);
       t->SetBranchAddress("el_eta",&el_eta);
       t->SetBranchAddress("el_phi",&el_phi);
       t->SetBranchAddress("el_qOverP",&el_qOverP);
@@ -537,7 +561,14 @@ class MiniTreeMakerCommon {
     jet_phi = new std::vector<float>();
 
     mu_pt = new std::vector<float>();
+    mu_uncalib_pt = new std::vector<float>();
     mu_idpt = new std::vector<float>();
+    mu_uncalib_idpt = new std::vector<float>();
+    mu_mspt = new std::vector<float>();
+    mu_uncalib_mspt = new std::vector<float>();
+    mu_resolCB = new std::vector<float>();
+    mu_resolID = new std::vector<float>();
+    mu_resolMS = new std::vector<float>();
     mu_ptloss = new std::vector<float>();
     mu_eta = new std::vector<float>();
     mu_phi = new std::vector<float>();
@@ -569,6 +600,7 @@ class MiniTreeMakerCommon {
 
     el_pt = new std::vector<float>();
     el_uncalib_pt = new std::vector<float>();
+    el_resol = new std::vector<float>();
     el_eta = new std::vector<float>();
     el_phi = new std::vector<float>();
     el_qOverP = new std::vector<float>();
@@ -666,7 +698,14 @@ class MiniTreeMakerCommon {
     mcChannelNumber = 0;
     EventWeight->clear();
     mu_pt->clear();
+    mu_uncalib_pt->clear();
     mu_idpt->clear();
+    mu_uncalib_idpt->clear();
+    mu_mspt->clear();
+    mu_uncalib_mspt->clear();
+    mu_resolCB->clear();
+    mu_resolID->clear();
+    mu_resolMS->clear();
     mu_ptloss->clear();
     mu_eta->clear();
     mu_phi->clear();
@@ -698,6 +737,7 @@ class MiniTreeMakerCommon {
 
     el_pt->clear();
     el_uncalib_pt->clear();
+    el_resol->clear();
     el_eta->clear();
     el_phi->clear();
     el_qOverP->clear();
