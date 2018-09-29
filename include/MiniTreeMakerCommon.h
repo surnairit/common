@@ -240,6 +240,13 @@ class MiniTreeMakerCommon {
   int NgoodRecoilLeps_forMET;    
   int NgoodRecoilLeps_el_forMET; 
   int NgoodRecoilLeps_mu_forMET; 
+
+  float mT_VB_square_jetmet; 
+  float mT_VB_jetmet;
+
+  float sum_leps_phi_jetmet;
+  float MET_phi_jetmet;
+  float cos_dphi_jetmet;
  
 
   // HR variables from MiniTreemaker
@@ -331,14 +338,27 @@ class MiniTreeMakerCommon {
   int NgoodRecoilLeps_el_forHR;
   int NgoodRecoilLeps_mu_forHR;
 
-  float Ut_parallel_athena_abs; 
-  float Ut_par_minus_Pt_VB_athena; 
+  float Ut_parallel_athena_abs;  
   float Ut_perp_athena_abs;
+  float Bias_athena_abs;
+  float Bias_athena_x;
+  float Bias_athena_y;
+
 
   float UpfoemNocorPar_plus_PZinTranPlane_HRsoftware;
   float Ut_pfoem_nocorr_parallel_abs;
-  float Ut_pfoem_nocorr_par_minus_Pt_VB;
   float Ut_pfoem_nocorr_perp_abs;
+  float Bias_MiniTreeM_abs;
+  float Bias_MiniTreeM_x;
+  float Bias_MiniTreeM_y;
+  float ScalSumEt_pfoem_all;
+
+  float mT_VB_square_minitreem;
+  float mT_VB_minitreem;
+
+  float sum_leps_phi_minitreem;
+  float MET_pfoem_nocorr_phi_minitreem;
+  float cos_dphi_minitreem;
 
 
   //float ue_correction_fromHR;
@@ -605,19 +625,43 @@ class MiniTreeMakerCommon {
       t->Branch("NgoodRecoilLeps_el_forMET",&NgoodRecoilLeps_el_forMET);
       t->Branch("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET);
 
+      t->Branch("mT_VB_square_jetmet",&mT_VB_square_jetmet);
+      t->Branch("mT_VB_jetmet",&mT_VB_jetmet); 
+
+      t->Branch("sum_leps_phi_jetmet",&sum_leps_phi_jetmet);
+      t->Branch("MET_phi_jetmet",&MET_phi_jetmet); 
+      t->Branch("cos_dphi_jetmet",&cos_dphi_jetmet);
+           
+
+      
       t->Branch("NgoodRecoilLeps_forHR",&NgoodRecoilLeps_forHR);
       t->Branch("NgoodRecoilLeps_el_forHR",&NgoodRecoilLeps_el_forHR);
       t->Branch("NgoodRecoilLeps_mu_forHR",&NgoodRecoilLeps_mu_forHR);
   
       t->Branch("Ut_parallel_athena_abs",&Ut_parallel_athena_abs);
-      t->Branch("Ut_par_minus_Pt_VB_athena",&Ut_par_minus_Pt_VB_athena);
       t->Branch("Ut_perp_athena_abs",&Ut_perp_athena_abs);
-  
+
+      t->Branch("Bias_athena_abs",&Bias_athena_abs);
+      t->Branch("Bias_athena_x",&Bias_athena_x);
+      t->Branch("Bias_athena_y",&Bias_athena_y);
+ 
       t->Branch("Ut_pfoem_nocorr_parallel_abs",&Ut_pfoem_nocorr_parallel_abs);
-      t->Branch("Ut_pfoem_nocorr_par_minus_Pt_VB",&Ut_pfoem_nocorr_par_minus_Pt_VB);
       t->Branch("Ut_pfoem_nocorr_perp_abs",&Ut_pfoem_nocorr_perp_abs);
 
+      t->Branch("Bias_MiniTreeM_abs",&Bias_MiniTreeM_abs);
+      t->Branch("Bias_MiniTreeM_x",&Bias_MiniTreeM_x);
+      t->Branch("Bias_MiniTreeM_y",&Bias_MiniTreeM_y);
+      t->Branch("ScalSumEt_pfoem_all",&ScalSumEt_pfoem_all);      
 
+      t->Branch("mT_VB_square_minitreem",&mT_VB_square_minitreem);
+      t->Branch("mT_VB_minitreem",&mT_VB_minitreem);
+
+      t->Branch("sum_leps_phi_minitreem",&sum_leps_phi_minitreem);
+      t->Branch("MET_pfoem_nocorr_phi_minitreem",&MET_pfoem_nocorr_phi_minitreem);
+      t->Branch("cos_dphi_minitreem",&cos_dphi_minitreem);
+
+
+      
 
      
       if(m_isMC) {
@@ -915,22 +959,44 @@ class MiniTreeMakerCommon {
 
       t->SetBranchAddress("NgoodRecoilLeps_forMET",&NgoodRecoilLeps_forMET);
       t->SetBranchAddress("NgoodRecoilLeps_el_forMET",&NgoodRecoilLeps_el_forMET);
-      t->SetBranchAddress("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET);    
+      t->SetBranchAddress("NgoodRecoilLeps_mu_forMET",&NgoodRecoilLeps_mu_forMET); 
+
+      t->SetBranchAddress("mT_VB_square_jetmet",&mT_VB_square_jetmet);
+      t->SetBranchAddress("mT_VB_jetmet",&mT_VB_jetmet);
+
+      t->SetBranchAddress("sum_leps_phi_jetmet",&sum_leps_phi_jetmet);
+      t->SetBranchAddress("MET_phi_jetmet",&MET_phi_jetmet);
+      t->SetBranchAddress("cos_dphi_jetmet",&cos_dphi_jetmet);
+         
 
       t->SetBranchAddress("NgoodRecoilLeps_forHR",&NgoodRecoilLeps_forHR);
       t->SetBranchAddress("NgoodRecoilLeps_el_forHR",&NgoodRecoilLeps_el_forHR);
       t->SetBranchAddress("NgoodRecoilLeps_mu_forHR",&NgoodRecoilLeps_mu_forHR);      
 
       t->SetBranchAddress("Ut_parallel_athena_abs",&Ut_parallel_athena_abs);
-      t->SetBranchAddress("Ut_par_minus_Pt_VB_athena",&Ut_par_minus_Pt_VB_athena);
       t->SetBranchAddress("Ut_perp_athena_abs",&Ut_perp_athena_abs);
 
+      t->SetBranchAddress("Bias_athena_abs",&Bias_athena_abs);
+      t->SetBranchAddress("Bias_athena_x",&Bias_athena_x);
+      t->SetBranchAddress("Bias_athena_y",&Bias_athena_y);
+
       t->SetBranchAddress("Ut_pfoem_nocorr_parallel_abs",&Ut_pfoem_nocorr_parallel_abs); 
-      t->SetBranchAddress("Ut_pfoem_nocorr_par_minus_Pt_VB",&Ut_pfoem_nocorr_par_minus_Pt_VB);
       t->SetBranchAddress("Ut_pfoem_nocorr_perp_abs",&Ut_pfoem_nocorr_perp_abs);
 
-    
-  
+      t->SetBranchAddress("Bias_MiniTreeM_abs",&Bias_MiniTreeM_abs);
+      t->SetBranchAddress("Bias_MiniTreeM_x",&Bias_MiniTreeM_x);
+      t->SetBranchAddress("Bias_MiniTreeM_y",&Bias_MiniTreeM_y);
+      t->SetBranchAddress("ScalSumEt_pfoem_all",&ScalSumEt_pfoem_all); 
+
+      t->SetBranchAddress("mT_VB_square_minitreem",&mT_VB_square_minitreem); 
+      t->SetBranchAddress("mT_VB_minitreem",&mT_VB_minitreem);
+
+      t->SetBranchAddress("sum_leps_phi_minitreem",&sum_leps_phi_minitreem);
+      t->SetBranchAddress("MET_pfoem_nocorr_phi_minitreem",&MET_pfoem_nocorr_phi_minitreem);
+      t->SetBranchAddress("cos_dphi_minitreem",&cos_dphi_minitreem);
+      
+
+
       t->SetBranchAddress("jet_pt",&jet_pt);
       t->SetBranchAddress("jet_eta",&jet_eta);
       t->SetBranchAddress("jet_phi",&jet_phi);
