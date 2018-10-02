@@ -119,6 +119,9 @@ class MiniTreeMakerCommon {
   std::vector<bool> * el_inrecoil;
   std::vector<bool> * el_inrecoil_loose;
   std::vector<bool> * el_inrecoil_medium;
+  std::vector<float> * fwdel_pt;
+  std::vector<float> * fwdel_eta;
+  std::vector<float> * fwdel_phi;
 
   //electron systematics
   std::vector< std::map<std::string, float> > * el_syspt_vec;
@@ -302,6 +305,9 @@ class MiniTreeMakerCommon {
       t->Branch("el_sys_tight_trigmceff_vec",&el_sys_tight_trigmceff_vec);
       t->Branch("el_sys_tight_idsf_vec",&el_sys_tight_idsf_vec);
       t->Branch("el_sys_tight_isosf_vec",&el_sys_tight_isosf_vec);
+      t->Branch("fwdel_pt",&fwdel_pt);
+      t->Branch("fwdel_eta",&fwdel_eta);
+      t->Branch("fwdel_phi",&fwdel_phi);
       
       t->Branch("u_pt",&u_pt);
       t->Branch("u_phi",&u_phi);
@@ -473,6 +479,9 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_sys_tight_trigmceff_vec",&el_sys_tight_trigmceff_vec);
       t->SetBranchAddress("el_sys_tight_idsf_vec",&el_sys_tight_idsf_vec);
       t->SetBranchAddress("el_sys_tight_isosf_vec",&el_sys_tight_isosf_vec);
+      t->SetBranchAddress("fwdel_pt",&fwdel_pt);
+      t->SetBranchAddress("fwdel_eta",&fwdel_eta);
+      t->SetBranchAddress("fwdel_phi",&fwdel_phi);
       
       t->SetBranchAddress("u_pt",&u_pt);
       t->SetBranchAddress("u_phi",&u_phi);
@@ -630,6 +639,12 @@ class MiniTreeMakerCommon {
     el_inrecoil = new std::vector<bool>();
     el_inrecoil_loose = new std::vector<bool>();
     el_inrecoil_medium = new std::vector<bool>();
+    
+    
+    fwdel_pt = new std::vector<float>();
+    fwdel_eta = new std::vector<float>();
+    fwdel_phi = new std::vector<float>();
+
 
     el_syspt_vec = new std::vector< std::map<std::string, float> >();
     el_sysrecosf_vec = new std::vector< std::map<std::string, float> >();
@@ -767,6 +782,9 @@ class MiniTreeMakerCommon {
     el_inrecoil->clear();
     el_inrecoil_loose->clear();
     el_inrecoil_medium->clear();
+    fwdel_pt->clear();
+    fwdel_eta->clear();
+    fwdel_phi->clear();
 
     el_syspt_vec->clear();
     el_sysrecosf_vec->clear();
