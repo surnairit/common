@@ -34,12 +34,16 @@ class MiniTreeMakerCommon {
   float    EvtNumber;
   float    vxp_z0;
   float    npv;
-  float    nTracksPV;
+  unsigned int nTracksPV;
   float    nintime;
   float    bcid;
   float    lbn;
   float  actual_mu;
   unsigned int mcChannelNumber;
+  unsigned int nHadPart;
+  unsigned int nHadChargedPart;
+  float sumPtHadPart;
+  float sumPtChargedPart;
   bool   passTrigger_el;
   bool   passTrigger_mu;
 
@@ -221,6 +225,10 @@ class MiniTreeMakerCommon {
       t->Branch("lbn",&lbn);
       t->Branch("actual_mu",&actual_mu);
       t->Branch("mcChannelNumber",&mcChannelNumber);
+      t->Branch("nHadPart", &nHadPart);
+      t->Branch("nHadChargedPart", &nHadChargedPart);
+      t->Branch("sumPtHadPart", &sumPtHadPart);
+      t->Branch("sumPtChargedPart", &sumPtChargedPart);
       t->Branch("passTrigger_el",&passTrigger_el);
       t->Branch("passTrigger_mu",&passTrigger_mu);
       
@@ -397,6 +405,10 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("lbn",&lbn);
       t->SetBranchAddress("actual_mu",&actual_mu);
       t->SetBranchAddress("mcChannelNumber",&mcChannelNumber);
+      t->SetBranchAddress("nHadPart", &nHadPart);
+      t->SetBranchAddress("nHadChargedPart", &nHadChargedPart);
+      t->SetBranchAddress("sumPtHadPart", &sumPtHadPart);
+      t->SetBranchAddress("sumPtChargedPart", &sumPtChargedPart);
       t->SetBranchAddress("passTrigger_el",&passTrigger_el);
       t->SetBranchAddress("passTrigger_mu",&passTrigger_mu);
       
