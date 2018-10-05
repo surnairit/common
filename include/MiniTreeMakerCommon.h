@@ -327,6 +327,7 @@ class MiniTreeMakerCommon {
 
   float LepPt_forHR;
   float LepEta_forHR;
+  float LepPhi_forHR;
 
   float ElPt_forHR;
   float ElEta_forHR;
@@ -615,6 +616,7 @@ class MiniTreeMakerCommon {
 
       t->Branch("LepPt_forHR",&LepPt_forHR);
       t->Branch("LepEta_forHR",&LepEta_forHR);
+      t->Branch("LepPhi_forHR",&LepPhi_forHR);
 
       t->Branch("ElPt_forHR",&ElPt_forHR);
       t->Branch("ElEta_forHR",&ElEta_forHR);
@@ -951,6 +953,7 @@ class MiniTreeMakerCommon {
 
       t->SetBranchAddress("LepPt_forHR",&LepPt_forHR);
       t->SetBranchAddress("LepEta_forHR",&LepEta_forHR);
+      t->SetBranchAddress("LepPhi_forHR",&LepPhi_forHR);
 
       t->SetBranchAddress("ElPt_forHR",&ElPt_forHR);
       t->SetBranchAddress("ElEta_forHR",&ElEta_forHR);
