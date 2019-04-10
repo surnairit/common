@@ -191,6 +191,11 @@ class MiniTreeMakerCommon {
   std::vector<float> * tneutrino_phi;
   std::vector<float> * tneutrino_e;
   std::vector<int> * tneutrino_pdgId;
+  std::vector<float> * tbornneutrino_pt;
+  std::vector<float> * tbornneutrino_eta;
+  std::vector<float> * tbornneutrino_phi;
+  std::vector<float> * tbornneutrino_e;
+  std::vector<int> * tbornneutrino_pdgId;
   //truth photons
   std::vector<float> * tphoton_pt;
   std::vector<float> * tphoton_eta;
@@ -396,6 +401,12 @@ class MiniTreeMakerCommon {
 	t->Branch("tneutrino_e",&tneutrino_e);
 	t->Branch("tneutrino_pdgId",&tneutrino_pdgId);
 	
+	t->Branch("tbornneutrino_pt",&tbornneutrino_pt);
+	t->Branch("tbornneutrino_eta",&tbornneutrino_eta);
+	t->Branch("tbornneutrino_phi",&tbornneutrino_phi);
+	t->Branch("tbornneutrino_e",&tbornneutrino_e);
+	t->Branch("tbornneutrino_pdgId",&tbornneutrino_pdgId);
+	
 	t->Branch("tparton_pdgId1",&tparton_pdgId1);
 	t->Branch("tparton_pdgId2",&tparton_pdgId2);
 	
@@ -580,6 +591,12 @@ class MiniTreeMakerCommon {
 	t->SetBranchAddress("tneutrino_e",&tneutrino_e);
 	t->SetBranchAddress("tneutrino_pdgId",&tneutrino_pdgId);
 	
+	t->SetBranchAddress("tbornneutrino_pt",&tbornneutrino_pt);
+	t->SetBranchAddress("tbornneutrino_eta",&tbornneutrino_eta);
+	t->SetBranchAddress("tbornneutrino_phi",&tbornneutrino_phi);
+	t->SetBranchAddress("tbornneutrino_e",&tbornneutrino_e);
+	t->SetBranchAddress("tbornneutrino_pdgId",&tbornneutrino_pdgId);
+	
 	t->SetBranchAddress("tparton_pdgId1",&tparton_pdgId1);
 	t->SetBranchAddress("tparton_pdgId2",&tparton_pdgId2);
 	
@@ -731,6 +748,11 @@ class MiniTreeMakerCommon {
       tneutrino_phi = new std::vector<float>();
       tneutrino_e = new std::vector<float>();
       tneutrino_pdgId = new std::vector<int>();
+      tbornneutrino_pt = new std::vector<float>();
+      tbornneutrino_eta = new std::vector<float>();
+      tbornneutrino_phi = new std::vector<float>();
+      tbornneutrino_e = new std::vector<float>();
+      tbornneutrino_pdgId = new std::vector<int>();
       tphoton_pt = new std::vector<float>();
       tphoton_eta = new std::vector<float>();
       tphoton_phi = new std::vector<float>();
@@ -884,6 +906,11 @@ class MiniTreeMakerCommon {
       tneutrino_phi->clear();
       tneutrino_e->clear();
       tneutrino_pdgId->clear();
+      tbornneutrino_pt->clear();
+      tbornneutrino_eta->clear();
+      tbornneutrino_phi->clear();
+      tbornneutrino_e->clear();
+      tbornneutrino_pdgId->clear();
       tphoton_pt->clear();
       tphoton_eta->clear();
       tphoton_phi->clear();
