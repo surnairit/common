@@ -19,12 +19,24 @@ class MiniTreeMakerCommon {
   friend class TruthSelector;
   friend class EventLoop;
 
+ private:
+  bool m_doRecoil = true;
+  bool m_doElectrons = true;
+  
  public: 
 
   MiniTreeMakerCommon(){};
   virtual ~MiniTreeMakerCommon(){};
   
  public:
+  void setDoRecoil(bool b){
+    m_doRecoil = b;
+    return;
+  }
+  void setDoElectrons(bool b){
+    m_doElectrons = b;
+    return;
+  }
   
   bool m_isMC;
   
@@ -286,7 +298,7 @@ class MiniTreeMakerCommon {
       t->Branch("mu_sysisosf_vec",&mu_sysisosf_vec);
       t->Branch("mu_systrigsf_vec",&mu_systrigsf_vec);
       t->Branch("mu_systrigmceff_vec",&mu_systrigmceff_vec);
-      
+      if(m_doElectrons){
       t->Branch("el_pt",&el_pt);
       t->Branch("el_uncalib_pt",&el_uncalib_pt);
       t->Branch("el_resol",&el_resol);
@@ -333,7 +345,8 @@ class MiniTreeMakerCommon {
       t->Branch("fwdel_pt",&fwdel_pt);
       t->Branch("fwdel_eta",&fwdel_eta);
       t->Branch("fwdel_phi",&fwdel_phi);
-      
+      }
+      if(m_doRecoil){
       t->Branch("u_pt",&u_pt);
       t->Branch("u_phi",&u_phi);
       t->Branch("u_sumet",&u_sumet);
@@ -341,6 +354,7 @@ class MiniTreeMakerCommon {
       t->Branch("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->Branch("u_nPFO_charged",&u_nPFO_charged);
       t->Branch("u_nPFO_neutral",&u_nPFO_neutral);
+      }
       //all medium muons with pT > 5 GeV
       t->Branch("incl_mu_pt",&incl_mu_pt);
       t->Branch("incl_mu_ptloss",&incl_mu_ptloss);
@@ -476,7 +490,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_sysisodataeff_vec",&mu_sysisodataeff_vec);
       t->SetBranchAddress("mu_systrigsf_vec",&mu_systrigsf_vec);
       t->SetBranchAddress("mu_systrigmceff_vec",&mu_systrigmceff_vec);
-      
+      if(m_doElectrons){
       t->SetBranchAddress("el_pt",&el_pt);
       t->SetBranchAddress("el_uncalib_pt",&el_uncalib_pt);
       t->SetBranchAddress("el_resol",&el_resol);
@@ -523,7 +537,8 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("fwdel_pt",&fwdel_pt);
       t->SetBranchAddress("fwdel_eta",&fwdel_eta);
       t->SetBranchAddress("fwdel_phi",&fwdel_phi);
-      
+      }
+      if(m_doRecoil){
       t->SetBranchAddress("u_pt",&u_pt);
       t->SetBranchAddress("u_phi",&u_phi);
       t->SetBranchAddress("u_sumet",&u_sumet);
@@ -531,6 +546,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->SetBranchAddress("u_nPFO_charged",&u_nPFO_charged);
       t->SetBranchAddress("u_nPFO_neutral",&u_nPFO_neutral);
+      }
       //all medium muons with pT > 5 GeV
       t->SetBranchAddress("incl_mu_pt",&incl_mu_pt);
       t->SetBranchAddress("incl_mu_ptloss",&incl_mu_ptloss);
