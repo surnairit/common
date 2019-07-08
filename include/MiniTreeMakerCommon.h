@@ -87,6 +87,8 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_d0sig;
   std::vector<float> * mu_delta_z0;
   std::vector< std::map<std::string, float> > * mu_isolation; //string = e.g. ptvarcone30, topoetcone20 (13 TeV analysis)
+  std::vector<int> * mu_author;
+  std::vector<int> * mu_type;
   std::vector<bool> * mu_isTight;
   std::vector<float> * mu_medium_recosf;
   std::vector<float> * mu_medium_recodataeff;
@@ -277,6 +279,8 @@ class MiniTreeMakerCommon {
       t->Branch("mu_d0sig",&mu_d0sig);
       t->Branch("mu_delta_z0",&mu_delta_z0);
       t->Branch("mu_isolation",&mu_isolation);
+      t->Branch("mu_author",&mu_author);
+      t->Branch("mu_type",&mu_type);
       t->Branch("mu_isTight",&mu_isTight);
       t->Branch("mu_medium_recodataeff",&mu_medium_recodataeff);
       t->Branch("mu_medium_recosf",&mu_medium_recosf);
@@ -471,6 +475,8 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_d0sig",&mu_d0sig);
       t->SetBranchAddress("mu_delta_z0",&mu_delta_z0);
       t->SetBranchAddress("mu_isolation",&mu_isolation);
+      t->SetBranchAddress("mu_author",&mu_author);
+      t->SetBranchAddress("mu_type",&mu_type);
       t->SetBranchAddress("mu_isTight",&mu_isTight);
       t->SetBranchAddress("mu_medium_recosf",&mu_medium_recosf);
       t->SetBranchAddress("mu_tight_recosf",&mu_tight_recosf);
@@ -657,6 +663,8 @@ class MiniTreeMakerCommon {
     mu_d0sig = new std::vector<float>();
     mu_delta_z0 = new std::vector<float>();
     mu_isolation = new std::vector< std::map<std::string, float> >();
+    mu_author = new std::vector<int>();
+    mu_type = new std::vector<int>();
     mu_isTight = new std::vector<bool>();
     mu_medium_recosf = new std::vector<float>();
     mu_medium_recodataeff = new std::vector<float>();
@@ -811,6 +819,8 @@ class MiniTreeMakerCommon {
     mu_d0sig->clear();
     mu_delta_z0->clear();
     mu_isolation->clear();
+    mu_author->clear();
+    mu_type->clear();
     mu_isTight->clear();
     mu_medium_recodataeff->clear();
     mu_medium_recosf->clear();
