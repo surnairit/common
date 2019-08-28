@@ -178,6 +178,11 @@ class MiniTreeMakerCommon {
   std::vector<float> * incl_mu_phi;
   std::vector<float> * incl_mu_d0sig;
   std::vector<float> * incl_mu_delta_z0;
+  //leading charged and neutral PFOs 2-vectors
+  std::vector<float> * cPfos_px;
+  std::vector<float> * cPfos_py;
+  std::vector<float> * nPfos_px;
+  std::vector<float> * nPfos_py;
 
   //truth variables
   //truth recoil
@@ -358,6 +363,10 @@ class MiniTreeMakerCommon {
       t->Branch("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->Branch("u_nPFO_charged",&u_nPFO_charged);
       t->Branch("u_nPFO_neutral",&u_nPFO_neutral);
+      t->Branch("cPfos_px",&cPfos_px);
+      t->Branch("cPfos_py",&cPfos_py);
+      t->Branch("nPfos_px",&nPfos_px);
+      t->Branch("nPfos_py",&nPfos_py);
       }
       //all medium muons with pT > 5 GeV
       t->Branch("incl_mu_pt",&incl_mu_pt);
@@ -552,6 +561,10 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->SetBranchAddress("u_nPFO_charged",&u_nPFO_charged);
       t->SetBranchAddress("u_nPFO_neutral",&u_nPFO_neutral);
+      t->SetBranchAddress("cPfos_px",&cPfos_px);
+      t->SetBranchAddress("cPfos_py",&cPfos_py);
+      t->SetBranchAddress("nPfos_px",&nPfos_px);
+      t->SetBranchAddress("nPfos_py",&nPfos_py);
       }
       //all medium muons with pT > 5 GeV
       t->SetBranchAddress("incl_mu_pt",&incl_mu_pt);
@@ -636,6 +649,10 @@ class MiniTreeMakerCommon {
     u_pt = new std::map<std::string, float>();
     u_phi = new std::map<std::string, float>();
     u_sumet = new std::map<std::string, float>();
+    cPfos_px = new std::vector<float>();
+    cPfos_py = new std::vector<float>();
+    nPfos_px = new std::vector<float>();
+    nPfos_py = new std::vector<float>();
   
     jet_pt = new std::vector<float>();
     jet_eta = new std::vector<float>();
@@ -898,6 +915,10 @@ class MiniTreeMakerCommon {
     u_nPFO_neutral = -1;
     u_phi->clear();
     u_sumet->clear();
+    cPfos_px -> clear();
+    cPfos_py -> clear();
+    nPfos_px -> clear();
+    nPfos_py -> clear();
     incl_mu_pt->clear();
     incl_mu_idpt->clear();
     incl_mu_ptloss->clear();
