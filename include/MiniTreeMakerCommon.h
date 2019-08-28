@@ -166,6 +166,7 @@ class MiniTreeMakerCommon {
   //recoil variables
   std::map<std::string, float> *u_pt;
   std::map<std::string, float> *u_phi;
+  std::map<std::string, float> *u_y;
   std::map<std::string, float> *u_sumet;
   int el_loose_u_ncones_removed;
   int el_medium_u_ncones_removed;
@@ -352,7 +353,8 @@ class MiniTreeMakerCommon {
       }
       if(m_doRecoil){
       t->Branch("u_pt",&u_pt);
-      t->Branch("u_phi",&u_phi);
+        t->Branch("u_phi",&u_phi);
+        t->Branch("u_y",&u_y);
       t->Branch("u_sumet",&u_sumet);
       t->Branch("el_loose_u_ncones_removed",&el_loose_u_ncones_removed);
       t->Branch("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
@@ -546,7 +548,8 @@ class MiniTreeMakerCommon {
       }
       if(m_doRecoil){
       t->SetBranchAddress("u_pt",&u_pt);
-      t->SetBranchAddress("u_phi",&u_phi);
+        t->SetBranchAddress("u_phi",&u_phi);
+        t->SetBranchAddress("u_y",&u_y);
       t->SetBranchAddress("u_sumet",&u_sumet);
       t->SetBranchAddress("el_loose_u_ncones_removed",&el_loose_u_ncones_removed);
       t->SetBranchAddress("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
@@ -635,6 +638,7 @@ class MiniTreeMakerCommon {
     EventWeight = new std::map<std::string, float>();
     u_pt = new std::map<std::string, float>();
     u_phi = new std::map<std::string, float>();
+    u_y = new std::map<std::string, float>();
     u_sumet = new std::map<std::string, float>();
   
     jet_pt = new std::vector<float>();
@@ -897,6 +901,7 @@ class MiniTreeMakerCommon {
     u_nPFO_charged = -1;
     u_nPFO_neutral = -1;
     u_phi->clear();
+    u_y->clear();
     u_sumet->clear();
     incl_mu_pt->clear();
     incl_mu_idpt->clear();
