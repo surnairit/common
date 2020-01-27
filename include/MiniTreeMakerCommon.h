@@ -19,24 +19,12 @@ class MiniTreeMakerCommon {
   friend class TruthSelector;
   friend class EventLoop;
 
- private:
-  bool m_doRecoil = true;
-  bool m_doElectrons = true;
-  
  public: 
 
   MiniTreeMakerCommon(){};
   virtual ~MiniTreeMakerCommon(){};
   
  public:
-  void setDoRecoil(bool b){
-    m_doRecoil = b;
-    return;
-  }
-  void setDoElectrons(bool b){
-    m_doElectrons = b;
-    return;
-  }
   
   bool m_isMC;
   
@@ -46,16 +34,11 @@ class MiniTreeMakerCommon {
   float    EvtNumber;
   float    vxp_z0;
   float    npv;
-  unsigned int nTracksPV;
   float    nintime;
   float    bcid;
   float    lbn;
   float  actual_mu;
   unsigned int mcChannelNumber;
-  unsigned int nHadPart;
-  unsigned int nHadChargedPart;
-  float sumPtHadPart;
-  float sumPtChargedPart;
   bool   passTrigger_el;
   bool   passTrigger_mu;
 
@@ -66,20 +49,7 @@ class MiniTreeMakerCommon {
 
   //muon kinematics and variables
   std::vector<float> * mu_pt;
-  std::vector<float> * mu_uncalib_pt;
   std::vector<float> * mu_idpt;
-  std::vector<float> * mu_uncalib_idpt;
-  std::vector<float> * mu_mspt;
-  std::vector<float> * mu_uncalib_mspt;
-  std::vector<float> * mu_resolCB;
-  std::vector<float> * mu_resolID;
-  std::vector<float> * mu_resolMS;
-  std::vector<float> * mu_scaleCB;
-  std::vector<float> * mu_scaleID;
-  std::vector<float> * mu_scaleMS;
-  std::vector<float> * mu_elossMS;
-  std::vector<float> * mu_weightID;
-  std::vector<float> * mu_weightMS;
   std::vector<float> * mu_ptloss;
   std::vector<float> * mu_eta;
   std::vector<float> * mu_phi;
@@ -87,8 +57,6 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_d0sig;
   std::vector<float> * mu_delta_z0;
   std::vector< std::map<std::string, float> > * mu_isolation; //string = e.g. ptvarcone30, topoetcone20 (13 TeV analysis)
-  std::vector<int> * mu_author;
-  std::vector<int> * mu_type;
   std::vector<bool> * mu_isTight;
   std::vector<float> * mu_medium_recosf;
   std::vector<float> * mu_medium_recodataeff;
@@ -116,7 +84,6 @@ class MiniTreeMakerCommon {
   //electron kinematics and variables
   std::vector<float> * el_pt;
   std::vector<float> * el_uncalib_pt;
-  std::vector<float> * el_resol;
   std::vector<float> * el_eta;
   std::vector<float> * el_phi;
   std::vector<float> * el_qOverP;
@@ -143,9 +110,6 @@ class MiniTreeMakerCommon {
   std::vector<bool> * el_inrecoil;
   std::vector<bool> * el_inrecoil_loose;
   std::vector<bool> * el_inrecoil_medium;
-  std::vector<float> * fwdel_pt;
-  std::vector<float> * fwdel_eta;
-  std::vector<float> * fwdel_phi;
 
   //electron systematics
   std::vector< std::map<std::string, float> > * el_syspt_vec;
@@ -179,6 +143,12 @@ class MiniTreeMakerCommon {
   std::vector<float> * incl_mu_d0sig;
   std::vector<float> * incl_mu_delta_z0;
 
+  std::vector<float> * cPfos_px;
+  std::vector<float> * cPfos_py;
+  std::vector<float> * nPfos_px;
+  std::vector<float> * nPfos_py;
+
+
   //truth variables
   //truth recoil
   std::map<std::string, float> *tu_pt;
@@ -205,11 +175,6 @@ class MiniTreeMakerCommon {
   std::vector<float> * tneutrino_phi;
   std::vector<float> * tneutrino_e;
   std::vector<int> * tneutrino_pdgId;
-  std::vector<float> * tbornneutrino_pt;
-  std::vector<float> * tbornneutrino_eta;
-  std::vector<float> * tbornneutrino_phi;
-  std::vector<float> * tbornneutrino_e;
-  std::vector<int> * tbornneutrino_pdgId;
   //truth photons
   std::vector<float> * tphoton_pt;
   std::vector<float> * tphoton_eta;
@@ -244,34 +209,16 @@ class MiniTreeMakerCommon {
       t->Branch("EvtNumber",&EvtNumber);
       t->Branch("vxp_z0",&vxp_z0);
       t->Branch("npv",&npv);
-      t->Branch("nTracksPV",&nTracksPV);
       t->Branch("nintime",&nintime);
       t->Branch("bcid",&bcid);
       t->Branch("lbn",&lbn);
       t->Branch("actual_mu",&actual_mu);
       t->Branch("mcChannelNumber",&mcChannelNumber);
-      t->Branch("nHadPart", &nHadPart);
-      t->Branch("nHadChargedPart", &nHadChargedPart);
-      t->Branch("sumPtHadPart", &sumPtHadPart);
-      t->Branch("sumPtChargedPart", &sumPtChargedPart);
       t->Branch("passTrigger_el",&passTrigger_el);
       t->Branch("passTrigger_mu",&passTrigger_mu);
       
       t->Branch("mu_pt",&mu_pt);
-      t->Branch("mu_uncalib_pt",&mu_uncalib_pt);
       t->Branch("mu_idpt",&mu_idpt);
-      t->Branch("mu_uncalib_idpt",&mu_uncalib_idpt);
-      t->Branch("mu_mspt",&mu_mspt);
-      t->Branch("mu_uncalib_mspt",&mu_uncalib_mspt);
-      t->Branch("mu_resolCB",&mu_resolCB);
-      t->Branch("mu_resolID",&mu_resolID);
-      t->Branch("mu_resolMS",&mu_resolMS);
-      t->Branch("mu_scaleCB",&mu_scaleCB);
-      t->Branch("mu_scaleID",&mu_scaleID);
-      t->Branch("mu_scaleMS",&mu_scaleMS);
-      t->Branch("mu_elossMS",&mu_elossMS);
-      t->Branch("mu_weightID",&mu_weightID);
-      t->Branch("mu_weightMS",&mu_weightMS);
       t->Branch("mu_ptloss",&mu_ptloss);
       t->Branch("mu_eta",&mu_eta);
       t->Branch("mu_phi",&mu_phi);
@@ -279,8 +226,6 @@ class MiniTreeMakerCommon {
       t->Branch("mu_d0sig",&mu_d0sig);
       t->Branch("mu_delta_z0",&mu_delta_z0);
       t->Branch("mu_isolation",&mu_isolation);
-      t->Branch("mu_author",&mu_author);
-      t->Branch("mu_type",&mu_type);
       t->Branch("mu_isTight",&mu_isTight);
       t->Branch("mu_medium_recodataeff",&mu_medium_recodataeff);
       t->Branch("mu_medium_recosf",&mu_medium_recosf);
@@ -302,10 +247,9 @@ class MiniTreeMakerCommon {
       t->Branch("mu_sysisosf_vec",&mu_sysisosf_vec);
       t->Branch("mu_systrigsf_vec",&mu_systrigsf_vec);
       t->Branch("mu_systrigmceff_vec",&mu_systrigmceff_vec);
-      if(m_doElectrons){
+      
       t->Branch("el_pt",&el_pt);
       t->Branch("el_uncalib_pt",&el_uncalib_pt);
-      t->Branch("el_resol",&el_resol);
       t->Branch("el_eta",&el_eta);
       t->Branch("el_phi",&el_phi);
       t->Branch("el_qOverP",&el_qOverP);
@@ -346,11 +290,7 @@ class MiniTreeMakerCommon {
       t->Branch("el_sys_tight_trigmceff_vec",&el_sys_tight_trigmceff_vec);
       t->Branch("el_sys_tight_idsf_vec",&el_sys_tight_idsf_vec);
       t->Branch("el_sys_tight_isosf_vec",&el_sys_tight_isosf_vec);
-      t->Branch("fwdel_pt",&fwdel_pt);
-      t->Branch("fwdel_eta",&fwdel_eta);
-      t->Branch("fwdel_phi",&fwdel_phi);
-      }
-      if(m_doRecoil){
+      
       t->Branch("u_pt",&u_pt);
       t->Branch("u_phi",&u_phi);
       t->Branch("u_sumet",&u_sumet);
@@ -358,7 +298,6 @@ class MiniTreeMakerCommon {
       t->Branch("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->Branch("u_nPFO_charged",&u_nPFO_charged);
       t->Branch("u_nPFO_neutral",&u_nPFO_neutral);
-      }
       //all medium muons with pT > 5 GeV
       t->Branch("incl_mu_pt",&incl_mu_pt);
       t->Branch("incl_mu_ptloss",&incl_mu_ptloss);
@@ -419,12 +358,6 @@ class MiniTreeMakerCommon {
 	t->Branch("tneutrino_e",&tneutrino_e);
 	t->Branch("tneutrino_pdgId",&tneutrino_pdgId);
 	
-	t->Branch("tbornneutrino_pt",&tbornneutrino_pt);
-	t->Branch("tbornneutrino_eta",&tbornneutrino_eta);
-	t->Branch("tbornneutrino_phi",&tbornneutrino_phi);
-	t->Branch("tbornneutrino_e",&tbornneutrino_e);
-	t->Branch("tbornneutrino_pdgId",&tbornneutrino_pdgId);
-	
 	t->Branch("tparton_pdgId1",&tparton_pdgId1);
 	t->Branch("tparton_pdgId2",&tparton_pdgId2);
 	
@@ -440,34 +373,16 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("EvtNumber",&EvtNumber);
       t->SetBranchAddress("vxp_z0",&vxp_z0);
       t->SetBranchAddress("npv",&npv);
-      t->SetBranchAddress("nTracksPV",&nTracksPV);
       t->SetBranchAddress("nintime",&nintime);
       t->SetBranchAddress("bcid",&bcid);
       t->SetBranchAddress("lbn",&lbn);
       t->SetBranchAddress("actual_mu",&actual_mu);
       t->SetBranchAddress("mcChannelNumber",&mcChannelNumber);
-      t->SetBranchAddress("nHadPart", &nHadPart);
-      t->SetBranchAddress("nHadChargedPart", &nHadChargedPart);
-      t->SetBranchAddress("sumPtHadPart", &sumPtHadPart);
-      t->SetBranchAddress("sumPtChargedPart", &sumPtChargedPart);
       t->SetBranchAddress("passTrigger_el",&passTrigger_el);
       t->SetBranchAddress("passTrigger_mu",&passTrigger_mu);
       
       t->SetBranchAddress("mu_pt",&mu_pt);
-      t->SetBranchAddress("mu_uncalib_pt",&mu_uncalib_pt);
       t->SetBranchAddress("mu_idpt",&mu_idpt);
-      t->SetBranchAddress("mu_uncalib_idpt",&mu_uncalib_idpt);
-      t->SetBranchAddress("mu_mspt",&mu_mspt);
-      t->SetBranchAddress("mu_uncalib_mspt",&mu_uncalib_mspt);
-      t->SetBranchAddress("mu_resolCB",&mu_resolCB);
-      t->SetBranchAddress("mu_resolID",&mu_resolID);
-      t->SetBranchAddress("mu_resolMS",&mu_resolMS);
-      t->SetBranchAddress("mu_scaleCB",&mu_scaleCB);
-      t->SetBranchAddress("mu_scaleID",&mu_scaleID);
-      t->SetBranchAddress("mu_scaleMS",&mu_scaleMS);
-      t->SetBranchAddress("mu_elossMS",&mu_elossMS);
-      t->SetBranchAddress("mu_weightID",&mu_weightID);
-      t->SetBranchAddress("mu_weightMS",&mu_weightMS);
       t->SetBranchAddress("mu_ptloss",&mu_ptloss);
       t->SetBranchAddress("mu_eta",&mu_eta);
       t->SetBranchAddress("mu_phi",&mu_phi);
@@ -475,8 +390,6 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_d0sig",&mu_d0sig);
       t->SetBranchAddress("mu_delta_z0",&mu_delta_z0);
       t->SetBranchAddress("mu_isolation",&mu_isolation);
-      t->SetBranchAddress("mu_author",&mu_author);
-      t->SetBranchAddress("mu_type",&mu_type);
       t->SetBranchAddress("mu_isTight",&mu_isTight);
       t->SetBranchAddress("mu_medium_recosf",&mu_medium_recosf);
       t->SetBranchAddress("mu_tight_recosf",&mu_tight_recosf);
@@ -496,10 +409,9 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_sysisodataeff_vec",&mu_sysisodataeff_vec);
       t->SetBranchAddress("mu_systrigsf_vec",&mu_systrigsf_vec);
       t->SetBranchAddress("mu_systrigmceff_vec",&mu_systrigmceff_vec);
-      if(m_doElectrons){
+      
       t->SetBranchAddress("el_pt",&el_pt);
       t->SetBranchAddress("el_uncalib_pt",&el_uncalib_pt);
-      t->SetBranchAddress("el_resol",&el_resol);
       t->SetBranchAddress("el_eta",&el_eta);
       t->SetBranchAddress("el_phi",&el_phi);
       t->SetBranchAddress("el_qOverP",&el_qOverP);
@@ -540,11 +452,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_sys_tight_trigmceff_vec",&el_sys_tight_trigmceff_vec);
       t->SetBranchAddress("el_sys_tight_idsf_vec",&el_sys_tight_idsf_vec);
       t->SetBranchAddress("el_sys_tight_isosf_vec",&el_sys_tight_isosf_vec);
-      t->SetBranchAddress("fwdel_pt",&fwdel_pt);
-      t->SetBranchAddress("fwdel_eta",&fwdel_eta);
-      t->SetBranchAddress("fwdel_phi",&fwdel_phi);
-      }
-      if(m_doRecoil){
+      
       t->SetBranchAddress("u_pt",&u_pt);
       t->SetBranchAddress("u_phi",&u_phi);
       t->SetBranchAddress("u_sumet",&u_sumet);
@@ -552,7 +460,6 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->SetBranchAddress("u_nPFO_charged",&u_nPFO_charged);
       t->SetBranchAddress("u_nPFO_neutral",&u_nPFO_neutral);
-      }
       //all medium muons with pT > 5 GeV
       t->SetBranchAddress("incl_mu_pt",&incl_mu_pt);
       t->SetBranchAddress("incl_mu_ptloss",&incl_mu_ptloss);
@@ -562,7 +469,12 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("incl_mu_d0sig",&incl_mu_d0sig);
       t->SetBranchAddress("incl_mu_delta_z0",&incl_mu_delta_z0);
       
-      
+      t->SetBranchAddress("cPfos_px",&cPfos_px);
+      t->SetBranchAddress("cPfos_py",&cPfos_py);
+      t->SetBranchAddress("nPfos_px",&nPfos_px);
+      t->SetBranchAddress("nPfos_py",&nPfos_py);
+
+
       t->SetBranchAddress("jet_pt",&jet_pt);
       t->SetBranchAddress("jet_eta",&jet_eta);
       t->SetBranchAddress("jet_phi",&jet_phi);
@@ -613,12 +525,6 @@ class MiniTreeMakerCommon {
 	t->SetBranchAddress("tneutrino_e",&tneutrino_e);
 	t->SetBranchAddress("tneutrino_pdgId",&tneutrino_pdgId);
 	
-	t->SetBranchAddress("tbornneutrino_pt",&tbornneutrino_pt);
-	t->SetBranchAddress("tbornneutrino_eta",&tbornneutrino_eta);
-	t->SetBranchAddress("tbornneutrino_phi",&tbornneutrino_phi);
-	t->SetBranchAddress("tbornneutrino_e",&tbornneutrino_e);
-	t->SetBranchAddress("tbornneutrino_pdgId",&tbornneutrino_pdgId);
-	
 	t->SetBranchAddress("tparton_pdgId1",&tparton_pdgId1);
 	t->SetBranchAddress("tparton_pdgId2",&tparton_pdgId2);
 	
@@ -641,21 +547,13 @@ class MiniTreeMakerCommon {
     jet_eta = new std::vector<float>();
     jet_phi = new std::vector<float>();
 
+    cPfos_px = new std::vector<float>();
+    cPfos_py = new std::vector<float>();
+    nPfos_px = new std::vector<float>();
+    nPfos_py = new std::vector<float>();
+
     mu_pt = new std::vector<float>();
-    mu_uncalib_pt = new std::vector<float>();
     mu_idpt = new std::vector<float>();
-    mu_uncalib_idpt = new std::vector<float>();
-    mu_mspt = new std::vector<float>();
-    mu_uncalib_mspt = new std::vector<float>();
-    mu_resolCB = new std::vector<float>();
-    mu_resolID = new std::vector<float>();
-    mu_resolMS = new std::vector<float>();
-    mu_scaleCB = new std::vector<float>();
-    mu_scaleID = new std::vector<float>();
-    mu_scaleMS = new std::vector<float>();
-    mu_elossMS = new std::vector<float>();
-    mu_weightID = new std::vector<float>();
-    mu_weightMS = new std::vector<float>();
     mu_ptloss = new std::vector<float>();
     mu_eta = new std::vector<float>();
     mu_phi = new std::vector<float>();
@@ -663,8 +561,6 @@ class MiniTreeMakerCommon {
     mu_d0sig = new std::vector<float>();
     mu_delta_z0 = new std::vector<float>();
     mu_isolation = new std::vector< std::map<std::string, float> >();
-    mu_author = new std::vector<int>();
-    mu_type = new std::vector<int>();
     mu_isTight = new std::vector<bool>();
     mu_medium_recosf = new std::vector<float>();
     mu_medium_recodataeff = new std::vector<float>();
@@ -689,7 +585,6 @@ class MiniTreeMakerCommon {
 
     el_pt = new std::vector<float>();
     el_uncalib_pt = new std::vector<float>();
-    el_resol = new std::vector<float>();
     el_eta = new std::vector<float>();
     el_phi = new std::vector<float>();
     el_qOverP = new std::vector<float>();
@@ -716,12 +611,6 @@ class MiniTreeMakerCommon {
     el_inrecoil = new std::vector<bool>();
     el_inrecoil_loose = new std::vector<bool>();
     el_inrecoil_medium = new std::vector<bool>();
-    
-    
-    fwdel_pt = new std::vector<float>();
-    fwdel_eta = new std::vector<float>();
-    fwdel_phi = new std::vector<float>();
-
 
     el_syspt_vec = new std::vector< std::map<std::string, float> >();
     el_sysrecosf_vec = new std::vector< std::map<std::string, float> >();
@@ -772,11 +661,6 @@ class MiniTreeMakerCommon {
       tneutrino_phi = new std::vector<float>();
       tneutrino_e = new std::vector<float>();
       tneutrino_pdgId = new std::vector<int>();
-      tbornneutrino_pt = new std::vector<float>();
-      tbornneutrino_eta = new std::vector<float>();
-      tbornneutrino_phi = new std::vector<float>();
-      tbornneutrino_e = new std::vector<float>();
-      tbornneutrino_pdgId = new std::vector<int>();
       tphoton_pt = new std::vector<float>();
       tphoton_eta = new std::vector<float>();
       tphoton_phi = new std::vector<float>();
@@ -795,23 +679,17 @@ class MiniTreeMakerCommon {
     jet_pt->clear();
     jet_eta->clear();
     jet_phi->clear();
+
+    cPfos_px->clear();
+    cPfos_py->clear();
+    nPfos_px->clear();
+    nPfos_py->clear();
+
+
     mcChannelNumber = 0;
     EventWeight->clear();
     mu_pt->clear();
-    mu_uncalib_pt->clear();
     mu_idpt->clear();
-    mu_uncalib_idpt->clear();
-    mu_mspt->clear();
-    mu_uncalib_mspt->clear();
-    mu_resolCB->clear();
-    mu_resolID->clear();
-    mu_resolMS->clear();
-    mu_scaleCB->clear();
-    mu_scaleID->clear();
-    mu_scaleMS->clear();
-    mu_elossMS->clear();
-    mu_weightID->clear();
-    mu_weightMS->clear();
     mu_ptloss->clear();
     mu_eta->clear();
     mu_phi->clear();
@@ -819,8 +697,6 @@ class MiniTreeMakerCommon {
     mu_d0sig->clear();
     mu_delta_z0->clear();
     mu_isolation->clear();
-    mu_author->clear();
-    mu_type->clear();
     mu_isTight->clear();
     mu_medium_recodataeff->clear();
     mu_medium_recosf->clear();
@@ -845,7 +721,6 @@ class MiniTreeMakerCommon {
 
     el_pt->clear();
     el_uncalib_pt->clear();
-    el_resol->clear();
     el_eta->clear();
     el_phi->clear();
     el_qOverP->clear();
@@ -872,9 +747,6 @@ class MiniTreeMakerCommon {
     el_inrecoil->clear();
     el_inrecoil_loose->clear();
     el_inrecoil_medium->clear();
-    fwdel_pt->clear();
-    fwdel_eta->clear();
-    fwdel_phi->clear();
 
     el_syspt_vec->clear();
     el_sysrecosf_vec->clear();
@@ -932,11 +804,6 @@ class MiniTreeMakerCommon {
       tneutrino_phi->clear();
       tneutrino_e->clear();
       tneutrino_pdgId->clear();
-      tbornneutrino_pt->clear();
-      tbornneutrino_eta->clear();
-      tbornneutrino_phi->clear();
-      tbornneutrino_e->clear();
-      tbornneutrino_pdgId->clear();
       tphoton_pt->clear();
       tphoton_eta->clear();
       tphoton_phi->clear();
