@@ -85,6 +85,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_phi;
   std::vector<float> * mu_charge;
   std::vector<float> * mu_d0sig;
+  std::vector<float> * mu_d0;
   std::vector<float> * mu_delta_z0;
   std::vector< std::map<std::string, float> > * mu_isolation; //string = e.g. ptvarcone30, topoetcone20 (13 TeV analysis)
   std::vector<int> * mu_author;
@@ -122,6 +123,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * el_qOverP;
   std::vector<float> * el_charge;
   std::vector<float> * el_d0sig;
+  std::vector<float> * el_d0;
   std::vector<float> * el_delta_z0;
   std::vector< std::map<std::string, float> > * el_isolation; //string = e.g. ptvarcone20, topoetcone20 (13 TeV analysis)
   std::vector<bool> * el_isTight;  
@@ -177,6 +179,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * incl_mu_eta;
   std::vector<float> * incl_mu_phi;
   std::vector<float> * incl_mu_d0sig;
+  std::vector<float> * incl_mu_d0;
   std::vector<float> * incl_mu_delta_z0;
 
   //truth variables
@@ -277,6 +280,7 @@ class MiniTreeMakerCommon {
       t->Branch("mu_phi",&mu_phi);
       t->Branch("mu_charge",&mu_charge);
       t->Branch("mu_d0sig",&mu_d0sig);
+      t->Branch("mu_d0",&mu_d0);
       t->Branch("mu_delta_z0",&mu_delta_z0);
       t->Branch("mu_isolation",&mu_isolation);
       t->Branch("mu_author",&mu_author);
@@ -311,6 +315,7 @@ class MiniTreeMakerCommon {
       t->Branch("el_qOverP",&el_qOverP);
       t->Branch("el_charge",&el_charge);
       t->Branch("el_d0sig",&el_d0sig);
+      t->Branch("el_d0",&el_d0);
       t->Branch("el_delta_z0",&el_delta_z0);
       t->Branch("el_isolation",&el_isolation);
       t->Branch("el_isTight",&el_isTight);
@@ -366,6 +371,7 @@ class MiniTreeMakerCommon {
       t->Branch("incl_mu_eta",&incl_mu_eta);
       t->Branch("incl_mu_phi",&incl_mu_phi);
       t->Branch("incl_mu_d0sig",&incl_mu_d0sig);
+      t->Branch("incl_mu_d0",&incl_mu_d0);
       t->Branch("incl_mu_delta_z0",&incl_mu_delta_z0);
       
       
@@ -473,6 +479,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_phi",&mu_phi);
       t->SetBranchAddress("mu_charge",&mu_charge);
       t->SetBranchAddress("mu_d0sig",&mu_d0sig);
+      t->SetBranchAddress("mu_d0",&mu_d0);
       t->SetBranchAddress("mu_delta_z0",&mu_delta_z0);
       t->SetBranchAddress("mu_isolation",&mu_isolation);
       t->SetBranchAddress("mu_author",&mu_author);
@@ -505,6 +512,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_qOverP",&el_qOverP);
       t->SetBranchAddress("el_charge",&el_charge);
       t->SetBranchAddress("el_d0sig",&el_d0sig);
+      t->SetBranchAddress("el_d0",&el_d0);
       t->SetBranchAddress("el_delta_z0",&el_delta_z0);
       t->SetBranchAddress("el_isolation",&el_isolation);
       t->SetBranchAddress("el_isTight",&el_isTight);
@@ -560,6 +568,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("incl_mu_eta",&incl_mu_eta);
       t->SetBranchAddress("incl_mu_phi",&incl_mu_phi);
       t->SetBranchAddress("incl_mu_d0sig",&incl_mu_d0sig);
+      t->SetBranchAddress("incl_mu_d0",&incl_mu_d0);
       t->SetBranchAddress("incl_mu_delta_z0",&incl_mu_delta_z0);
       
       
@@ -661,6 +670,7 @@ class MiniTreeMakerCommon {
     mu_phi = new std::vector<float>();
     mu_charge = new std::vector<float>();
     mu_d0sig = new std::vector<float>();
+    mu_d0 = new std::vector<float>();
     mu_delta_z0 = new std::vector<float>();
     mu_isolation = new std::vector< std::map<std::string, float> >();
     mu_author = new std::vector<int>();
@@ -695,6 +705,7 @@ class MiniTreeMakerCommon {
     el_qOverP = new std::vector<float>();
     el_charge = new std::vector<float>();
     el_d0sig = new std::vector<float>();
+    el_d0 = new std::vector<float>();
     el_delta_z0 = new std::vector<float>();
     el_isolation = new std::vector< std::map<std::string, float> >();
     el_isTight = new std::vector<bool>();
@@ -744,6 +755,7 @@ class MiniTreeMakerCommon {
     incl_mu_eta = new std::vector<float>();
     incl_mu_phi = new std::vector<float>();
     incl_mu_d0sig = new std::vector<float>();
+    incl_mu_d0 = new std::vector<float>();
     incl_mu_delta_z0 = new std::vector<float>();
 
     if(m_isMC) {
@@ -817,6 +829,7 @@ class MiniTreeMakerCommon {
     mu_phi->clear();
     mu_charge->clear();
     mu_d0sig->clear();
+    mu_d0->clear();
     mu_delta_z0->clear();
     mu_isolation->clear();
     mu_author->clear();
@@ -851,6 +864,7 @@ class MiniTreeMakerCommon {
     el_qOverP->clear();
     el_charge->clear();
     el_d0sig->clear();
+    el_d0->clear();
     el_delta_z0->clear();
     el_isolation->clear();
     el_isTight->clear();
@@ -904,6 +918,7 @@ class MiniTreeMakerCommon {
     incl_mu_eta->clear();
     incl_mu_phi->clear();
     incl_mu_d0sig->clear();
+    incl_mu_d0->clear();
     incl_mu_delta_z0->clear();
 
     if(m_isMC) {
