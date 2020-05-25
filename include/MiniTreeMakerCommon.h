@@ -803,7 +803,22 @@ class MiniTreeMakerCommon {
   };
 
   void clearVec() {
-    
+    RunNumber = -1;
+    EvtNumber = -1;
+    vxp_z0 = -9999;
+    npv = 0;
+    nTracksPV = 0;
+    nintime = 0;
+    bcid = 0;
+    lbn = 0;
+    actual_mu = -1;
+    nHadPart = 0;
+    nHadChargedPart = 0;
+    sumPtHadPart = 0;
+   sumPtChargedPart = 0;
+   passTrigger_el = false;
+   passTrigger_mu = false;
+
     jet_pt->clear();
     jet_eta->clear();
     jet_phi->clear();
