@@ -69,21 +69,18 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_uncalib_pt;
   std::vector<float> * mu_idpt;
   std::vector<float> * mu_uncalib_idpt;
-  std::vector<float> * mu_uncalib_ideta;
-  std::vector<float> * mu_uncalib_idphi;
   std::vector<float> * mu_mspt;
   std::vector<float> * mu_uncalib_mspt;
-  std::vector<float> * mu_uncalib_mseta;
-  std::vector<float> * mu_uncalib_msphi;
-  std::vector<float> * mu_resolCB;
-  std::vector<float> * mu_resolID;
-  std::vector<float> * mu_resolMS;
-  std::vector<float> * mu_scaleCB;
-  std::vector<float> * mu_scaleID;
-  std::vector<float> * mu_scaleMS;
-  std::vector<float> * mu_elossMS;
-  std::vector<float> * mu_weightID;
-  std::vector<float> * mu_weightMS;
+  // MB -- remove
+  /* std::vector<float> * mu_resolCB; */
+  /* std::vector<float> * mu_resolID; */
+  /* std::vector<float> * mu_resolMS; */
+  /* std::vector<float> * mu_scaleCB; */
+  /* std::vector<float> * mu_scaleID; */
+  /* std::vector<float> * mu_scaleMS; */
+  /* std::vector<float> * mu_elossMS; */
+  /* std::vector<float> * mu_weightID; */
+  /* std::vector<float> * mu_weightMS; */
   std::vector<float> * mu_ptloss;
   std::vector<float> * mu_eta;
   std::vector<float> * mu_phi;
@@ -91,6 +88,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_d0sig;
   std::vector<float> * mu_d0;
   std::vector<float> * mu_delta_z0;
+  std::vector<float> * mu_delta_z0sinth;
   std::vector< std::map<std::string, float> > * mu_isolation; //string = e.g. ptvarcone30, topoetcone20 (13 TeV analysis)
   std::vector<int> * mu_author;
   std::vector<int> * mu_type;
@@ -121,7 +119,8 @@ class MiniTreeMakerCommon {
   //electron kinematics and variables
   std::vector<float> * el_pt;
   std::vector<float> * el_uncalib_pt;
-  std::vector<float> * el_resol;
+  // MB -- remove
+  /* std::vector<float> * el_resol; */
   std::vector<float> * el_eta;
   std::vector<float> * el_phi;
   std::vector<float> * el_qOverP;
@@ -129,6 +128,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * el_d0sig;
   std::vector<float> * el_d0;
   std::vector<float> * el_delta_z0;
+  std::vector<float> * el_delta_z0sinth;
   std::vector< std::map<std::string, float> > * el_isolation; //string = e.g. ptvarcone20, topoetcone20 (13 TeV analysis)
   std::vector<bool> * el_isTight;  
   std::vector<bool> * el_isMedium;
@@ -185,6 +185,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * incl_mu_d0sig;
   std::vector<float> * incl_mu_d0;
   std::vector<float> * incl_mu_delta_z0;
+  std::vector<float> * incl_mu_delta_z0sinth;
 
   //truth variables
   //truth recoil
@@ -268,21 +269,18 @@ class MiniTreeMakerCommon {
       t->Branch("mu_uncalib_pt",&mu_uncalib_pt);
       t->Branch("mu_idpt",&mu_idpt);
       t->Branch("mu_uncalib_idpt",&mu_uncalib_idpt);
-      t->Branch("mu_uncalib_ideta",&mu_uncalib_ideta);
-      t->Branch("mu_uncalib_idphi",&mu_uncalib_idphi);
       t->Branch("mu_mspt",&mu_mspt);
       t->Branch("mu_uncalib_mspt",&mu_uncalib_mspt);
-      t->Branch("mu_uncalib_mseta",&mu_uncalib_mseta);
-      t->Branch("mu_uncalib_msphi",&mu_uncalib_msphi);
-      t->Branch("mu_resolCB",&mu_resolCB);
-      t->Branch("mu_resolID",&mu_resolID);
-      t->Branch("mu_resolMS",&mu_resolMS);
-      t->Branch("mu_scaleCB",&mu_scaleCB);
-      t->Branch("mu_scaleID",&mu_scaleID);
-      t->Branch("mu_scaleMS",&mu_scaleMS);
-      t->Branch("mu_elossMS",&mu_elossMS);
-      t->Branch("mu_weightID",&mu_weightID);
-      t->Branch("mu_weightMS",&mu_weightMS);
+      // MB -- remove
+      /* t->Branch("mu_resolCB",&mu_resolCB); */
+      /* t->Branch("mu_resolID",&mu_resolID); */
+      /* t->Branch("mu_resolMS",&mu_resolMS); */
+      /* t->Branch("mu_scaleCB",&mu_scaleCB); */
+      /* t->Branch("mu_scaleID",&mu_scaleID); */
+      /* t->Branch("mu_scaleMS",&mu_scaleMS); */
+      /* t->Branch("mu_elossMS",&mu_elossMS); */
+      /* t->Branch("mu_weightID",&mu_weightID); */
+      /* t->Branch("mu_weightMS",&mu_weightMS); */
       t->Branch("mu_ptloss",&mu_ptloss);
       t->Branch("mu_eta",&mu_eta);
       t->Branch("mu_phi",&mu_phi);
@@ -290,6 +288,7 @@ class MiniTreeMakerCommon {
       t->Branch("mu_d0sig",&mu_d0sig);
       t->Branch("mu_d0",&mu_d0);
       t->Branch("mu_delta_z0",&mu_delta_z0);
+      t->Branch("mu_delta_z0sinth",&mu_delta_z0sinth);
       t->Branch("mu_isolation",&mu_isolation);
       t->Branch("mu_author",&mu_author);
       t->Branch("mu_type",&mu_type);
@@ -317,7 +316,8 @@ class MiniTreeMakerCommon {
       if(m_doElectrons){
       t->Branch("el_pt",&el_pt);
       t->Branch("el_uncalib_pt",&el_uncalib_pt);
-      t->Branch("el_resol",&el_resol);
+      // MB -- remove
+      // t->Branch("el_resol",&el_resol);
       t->Branch("el_eta",&el_eta);
       t->Branch("el_phi",&el_phi);
       t->Branch("el_qOverP",&el_qOverP);
@@ -325,6 +325,7 @@ class MiniTreeMakerCommon {
       t->Branch("el_d0sig",&el_d0sig);
       t->Branch("el_d0",&el_d0);
       t->Branch("el_delta_z0",&el_delta_z0);
+      t->Branch("el_delta_z0sinth",&el_delta_z0sinth);
       t->Branch("el_isolation",&el_isolation);
       t->Branch("el_isTight",&el_isTight);
       t->Branch("el_isMedium",&el_isMedium);
@@ -381,6 +382,7 @@ class MiniTreeMakerCommon {
       t->Branch("incl_mu_d0sig",&incl_mu_d0sig);
       t->Branch("incl_mu_d0",&incl_mu_d0);
       t->Branch("incl_mu_delta_z0",&incl_mu_delta_z0);
+      t->Branch("incl_mu_delta_z0sinth",&incl_mu_delta_z0sinth);
       
       
       t->Branch("jet_pt",&jet_pt);
@@ -471,21 +473,18 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_uncalib_pt",&mu_uncalib_pt);
       t->SetBranchAddress("mu_idpt",&mu_idpt);
       t->SetBranchAddress("mu_uncalib_idpt",&mu_uncalib_idpt);
-      t->SetBranchAddress("mu_uncalib_ideta",&mu_uncalib_ideta);
-      t->SetBranchAddress("mu_uncalib_idphi",&mu_uncalib_idphi);
       t->SetBranchAddress("mu_mspt",&mu_mspt);
       t->SetBranchAddress("mu_uncalib_mspt",&mu_uncalib_mspt);
-      t->SetBranchAddress("mu_uncalib_mseta",&mu_uncalib_mseta);
-      t->SetBranchAddress("mu_uncalib_msphi",&mu_uncalib_msphi);
-      t->SetBranchAddress("mu_resolCB",&mu_resolCB);
-      t->SetBranchAddress("mu_resolID",&mu_resolID);
-      t->SetBranchAddress("mu_resolMS",&mu_resolMS);
-      t->SetBranchAddress("mu_scaleCB",&mu_scaleCB);
-      t->SetBranchAddress("mu_scaleID",&mu_scaleID);
-      t->SetBranchAddress("mu_scaleMS",&mu_scaleMS);
-      t->SetBranchAddress("mu_elossMS",&mu_elossMS);
-      t->SetBranchAddress("mu_weightID",&mu_weightID);
-      t->SetBranchAddress("mu_weightMS",&mu_weightMS);
+      // MB -- remove
+      /* t->SetBranchAddress("mu_resolCB",&mu_resolCB); */
+      /* t->SetBranchAddress("mu_resolID",&mu_resolID); */
+      /* t->SetBranchAddress("mu_resolMS",&mu_resolMS); */
+      /* t->SetBranchAddress("mu_scaleCB",&mu_scaleCB); */
+      /* t->SetBranchAddress("mu_scaleID",&mu_scaleID); */
+      /* t->SetBranchAddress("mu_scaleMS",&mu_scaleMS); */
+      /* t->SetBranchAddress("mu_elossMS",&mu_elossMS); */
+      /* t->SetBranchAddress("mu_weightID",&mu_weightID); */
+      /* t->SetBranchAddress("mu_weightMS",&mu_weightMS); */
       t->SetBranchAddress("mu_ptloss",&mu_ptloss);
       t->SetBranchAddress("mu_eta",&mu_eta);
       t->SetBranchAddress("mu_phi",&mu_phi);
@@ -493,6 +492,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_d0sig",&mu_d0sig);
       t->SetBranchAddress("mu_d0",&mu_d0);
       t->SetBranchAddress("mu_delta_z0",&mu_delta_z0);
+      t->SetBranchAddress("mu_delta_z0sinth",&mu_delta_z0sinth);
       t->SetBranchAddress("mu_isolation",&mu_isolation);
       t->SetBranchAddress("mu_author",&mu_author);
       t->SetBranchAddress("mu_type",&mu_type);
@@ -518,7 +518,8 @@ class MiniTreeMakerCommon {
       if(m_doElectrons){
       t->SetBranchAddress("el_pt",&el_pt);
       t->SetBranchAddress("el_uncalib_pt",&el_uncalib_pt);
-      t->SetBranchAddress("el_resol",&el_resol);
+      // MB -- remove
+      // t->SetBranchAddress("el_resol",&el_resol);
       t->SetBranchAddress("el_eta",&el_eta);
       t->SetBranchAddress("el_phi",&el_phi);
       t->SetBranchAddress("el_qOverP",&el_qOverP);
@@ -526,6 +527,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_d0sig",&el_d0sig);
       t->SetBranchAddress("el_d0",&el_d0);
       t->SetBranchAddress("el_delta_z0",&el_delta_z0);
+      t->SetBranchAddress("el_delta_z0sinth",&el_delta_z0sinth);
       t->SetBranchAddress("el_isolation",&el_isolation);
       t->SetBranchAddress("el_isTight",&el_isTight);
       t->SetBranchAddress("el_isMedium",&el_isMedium);
@@ -582,6 +584,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("incl_mu_d0sig",&incl_mu_d0sig);
       t->SetBranchAddress("incl_mu_d0",&incl_mu_d0);
       t->SetBranchAddress("incl_mu_delta_z0",&incl_mu_delta_z0);
+      t->SetBranchAddress("incl_mu_delta_z0sinth",&incl_mu_delta_z0sinth);
       
       
       t->SetBranchAddress("jet_pt",&jet_pt);
@@ -666,21 +669,18 @@ class MiniTreeMakerCommon {
     mu_uncalib_pt = new std::vector<float>();
     mu_idpt = new std::vector<float>();
     mu_uncalib_idpt = new std::vector<float>();
-    mu_uncalib_ideta = new std::vector<float>();
-    mu_uncalib_idphi = new std::vector<float>();
     mu_mspt = new std::vector<float>();
     mu_uncalib_mspt = new std::vector<float>();
-    mu_uncalib_mseta = new std::vector<float>();
-    mu_uncalib_msphi = new std::vector<float>();
-    mu_resolCB = new std::vector<float>();
-    mu_resolID = new std::vector<float>();
-    mu_resolMS = new std::vector<float>();
-    mu_scaleCB = new std::vector<float>();
-    mu_scaleID = new std::vector<float>();
-    mu_scaleMS = new std::vector<float>();
-    mu_elossMS = new std::vector<float>();
-    mu_weightID = new std::vector<float>();
-    mu_weightMS = new std::vector<float>();
+    // MB -- remove
+    /* mu_resolCB = new std::vector<float>(); */
+    /* mu_resolID = new std::vector<float>(); */
+    /* mu_resolMS = new std::vector<float>(); */
+    /* mu_scaleCB = new std::vector<float>(); */
+    /* mu_scaleID = new std::vector<float>(); */
+    /* mu_scaleMS = new std::vector<float>(); */
+    /* mu_elossMS = new std::vector<float>(); */
+    /* mu_weightID = new std::vector<float>(); */
+    /* mu_weightMS = new std::vector<float>(); */
     mu_ptloss = new std::vector<float>();
     mu_eta = new std::vector<float>();
     mu_phi = new std::vector<float>();
@@ -688,6 +688,7 @@ class MiniTreeMakerCommon {
     mu_d0sig = new std::vector<float>();
     mu_d0 = new std::vector<float>();
     mu_delta_z0 = new std::vector<float>();
+    mu_delta_z0sinth = new std::vector<float>();
     mu_isolation = new std::vector< std::map<std::string, float> >();
     mu_author = new std::vector<int>();
     mu_type = new std::vector<int>();
@@ -715,7 +716,8 @@ class MiniTreeMakerCommon {
 
     el_pt = new std::vector<float>();
     el_uncalib_pt = new std::vector<float>();
-    el_resol = new std::vector<float>();
+    // MB -- remove
+    // el_resol = new std::vector<float>();
     el_eta = new std::vector<float>();
     el_phi = new std::vector<float>();
     el_qOverP = new std::vector<float>();
@@ -723,6 +725,7 @@ class MiniTreeMakerCommon {
     el_d0sig = new std::vector<float>();
     el_d0 = new std::vector<float>();
     el_delta_z0 = new std::vector<float>();
+    el_delta_z0sinth = new std::vector<float>();
     el_isolation = new std::vector< std::map<std::string, float> >();
     el_isTight = new std::vector<bool>();
     el_isMedium = new std::vector<bool>();
@@ -773,6 +776,7 @@ class MiniTreeMakerCommon {
     incl_mu_d0sig = new std::vector<float>();
     incl_mu_d0 = new std::vector<float>();
     incl_mu_delta_z0 = new std::vector<float>();
+    incl_mu_delta_z0sinth = new std::vector<float>();
 
     if(m_isMC) {
 
@@ -844,21 +848,18 @@ class MiniTreeMakerCommon {
     mu_uncalib_pt->clear();
     mu_idpt->clear();
     mu_uncalib_idpt->clear();
-    mu_uncalib_ideta->clear();
-    mu_uncalib_idphi->clear();
     mu_mspt->clear();
     mu_uncalib_mspt->clear();
-    mu_uncalib_mseta->clear();
-    mu_uncalib_msphi->clear();
-    mu_resolCB->clear();
-    mu_resolID->clear();
-    mu_resolMS->clear();
-    mu_scaleCB->clear();
-    mu_scaleID->clear();
-    mu_scaleMS->clear();
-    mu_elossMS->clear();
-    mu_weightID->clear();
-    mu_weightMS->clear();
+    // MB -- remove
+    /* mu_resolCB->clear(); */
+    /* mu_resolID->clear(); */
+    /* mu_resolMS->clear(); */
+    /* mu_scaleCB->clear(); */
+    /* mu_scaleID->clear(); */
+    /* mu_scaleMS->clear(); */
+    /* mu_elossMS->clear(); */
+    /* mu_weightID->clear(); */
+    /* mu_weightMS->clear(); */
     mu_ptloss->clear();
     mu_eta->clear();
     mu_phi->clear();
@@ -866,6 +867,7 @@ class MiniTreeMakerCommon {
     mu_d0sig->clear();
     mu_d0->clear();
     mu_delta_z0->clear();
+    mu_delta_z0sinth->clear();
     mu_isolation->clear();
     mu_author->clear();
     mu_type->clear();
@@ -893,7 +895,8 @@ class MiniTreeMakerCommon {
 
     el_pt->clear();
     el_uncalib_pt->clear();
-    el_resol->clear();
+    // MB -- remove
+    /* el_resol->clear(); */
     el_eta->clear();
     el_phi->clear();
     el_qOverP->clear();
@@ -901,6 +904,7 @@ class MiniTreeMakerCommon {
     el_d0sig->clear();
     el_d0->clear();
     el_delta_z0->clear();
+    el_delta_z0sinth->clear();
     el_isolation->clear();
     el_isTight->clear();
     el_isMedium->clear();
@@ -955,6 +959,7 @@ class MiniTreeMakerCommon {
     incl_mu_d0sig->clear();
     incl_mu_d0->clear();
     incl_mu_delta_z0->clear();
+    incl_mu_delta_z0sinth->clear();
 
     if(m_isMC) {
 
