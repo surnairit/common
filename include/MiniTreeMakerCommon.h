@@ -69,8 +69,12 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_uncalib_pt;
   std::vector<float> * mu_idpt;
   std::vector<float> * mu_uncalib_idpt;
+  std::vector<float> * mu_uncalib_ideta;
+  std::vector<float> * mu_uncalib_idphi;
   std::vector<float> * mu_mspt;
   std::vector<float> * mu_uncalib_mspt;
+  std::vector<float> * mu_uncalib_mseta;
+  std::vector<float> * mu_uncalib_msphi;
   // MB -- remove
   /* std::vector<float> * mu_resolCB; */
   /* std::vector<float> * mu_resolID; */
@@ -269,8 +273,12 @@ class MiniTreeMakerCommon {
       t->Branch("mu_uncalib_pt",&mu_uncalib_pt);
       t->Branch("mu_idpt",&mu_idpt);
       t->Branch("mu_uncalib_idpt",&mu_uncalib_idpt);
+      t->Branch("mu_uncalib_ideta",&mu_uncalib_ideta);
+      t->Branch("mu_uncalib_idphi",&mu_uncalib_idphi);
       t->Branch("mu_mspt",&mu_mspt);
       t->Branch("mu_uncalib_mspt",&mu_uncalib_mspt);
+      t->Branch("mu_uncalib_mseta",&mu_uncalib_mseta);
+      t->Branch("mu_uncalib_msphi",&mu_uncalib_msphi);
       // MB -- remove
       /* t->Branch("mu_resolCB",&mu_resolCB); */
       /* t->Branch("mu_resolID",&mu_resolID); */
@@ -473,8 +481,12 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_uncalib_pt",&mu_uncalib_pt);
       t->SetBranchAddress("mu_idpt",&mu_idpt);
       t->SetBranchAddress("mu_uncalib_idpt",&mu_uncalib_idpt);
+      t->SetBranchAddress("mu_uncalib_ideta",&mu_uncalib_ideta);
+      t->SetBranchAddress("mu_uncalib_idphi",&mu_uncalib_idphi);
       t->SetBranchAddress("mu_mspt",&mu_mspt);
       t->SetBranchAddress("mu_uncalib_mspt",&mu_uncalib_mspt);
+      t->SetBranchAddress("mu_uncalib_mseta",&mu_uncalib_mseta);
+      t->SetBranchAddress("mu_uncalib_msphi",&mu_uncalib_msphi);
       // MB -- remove
       /* t->SetBranchAddress("mu_resolCB",&mu_resolCB); */
       /* t->SetBranchAddress("mu_resolID",&mu_resolID); */
@@ -669,8 +681,12 @@ class MiniTreeMakerCommon {
     mu_uncalib_pt = new std::vector<float>();
     mu_idpt = new std::vector<float>();
     mu_uncalib_idpt = new std::vector<float>();
+    mu_uncalib_ideta = new std::vector<float>();
+    mu_uncalib_idphi = new std::vector<float>();
     mu_mspt = new std::vector<float>();
     mu_uncalib_mspt = new std::vector<float>();
+    mu_uncalib_mseta = new std::vector<float>();
+    mu_uncalib_msphi = new std::vector<float>();
     // MB -- remove
     /* mu_resolCB = new std::vector<float>(); */
     /* mu_resolID = new std::vector<float>(); */
@@ -848,8 +864,12 @@ class MiniTreeMakerCommon {
     mu_uncalib_pt->clear();
     mu_idpt->clear();
     mu_uncalib_idpt->clear();
+    mu_uncalib_ideta->clear();
+    mu_uncalib_idphi->clear();
     mu_mspt->clear();
     mu_uncalib_mspt->clear();
+    mu_uncalib_mseta->clear();
+    mu_uncalib_msphi->clear();
     // MB -- remove
     /* mu_resolCB->clear(); */
     /* mu_resolID->clear(); */
