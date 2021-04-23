@@ -42,8 +42,8 @@ class MiniTreeMakerCommon {
   
   //eventwise variables
   std::map<std::string, float> * EventWeight;
-  float    RunNumber;
-  float    EvtNumber;
+  unsigned long long    RunNumber;
+  unsigned long long    EvtNumber;
   float    vxp_z0;
   float    npv;
   unsigned int nTracksPV;
@@ -839,8 +839,8 @@ class MiniTreeMakerCommon {
   };
 
   void clearVec() {
-    RunNumber = -1;
-    EvtNumber = -1;
+    RunNumber = 0;
+    EvtNumber = 0;
     vxp_z0 = -9999;
     npv = 0;
     nTracksPV = 0;
