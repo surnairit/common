@@ -58,6 +58,7 @@ class MiniTreeMakerCommon {
   float sumPtChargedPart;
   bool   passTrigger_el;
   bool   passTrigger_mu;
+    bool WZtop;
 
   //jets "just for fun"
   std::vector<float> * jet_pt;
@@ -284,6 +285,7 @@ class MiniTreeMakerCommon {
       t->Branch("sumPtChargedPart", &sumPtChargedPart);
       t->Branch("passTrigger_el",&passTrigger_el);
       t->Branch("passTrigger_mu",&passTrigger_mu);
+      t->Branch("WZtop",&WZtop);
       
       t->Branch("mu_pt",&mu_pt);
       t->Branch("mu_uncalib_pt",&mu_uncalib_pt);
@@ -508,6 +510,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("sumPtChargedPart", &sumPtChargedPart);
       t->SetBranchAddress("passTrigger_el",&passTrigger_el);
       t->SetBranchAddress("passTrigger_mu",&passTrigger_mu);
+      t->SetBranchAddress("WZtop",&WZtop);
       
       t->SetBranchAddress("mu_pt",&mu_pt);
       t->SetBranchAddress("mu_uncalib_pt",&mu_uncalib_pt);
@@ -918,7 +921,7 @@ class MiniTreeMakerCommon {
    sumPtChargedPart = 0;
    passTrigger_el = false;
    passTrigger_mu = false;
-
+      WZtop = false;
     jet_pt->clear();
     jet_eta->clear();
     jet_phi->clear();
