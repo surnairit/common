@@ -58,6 +58,7 @@ class MiniTreeMakerCommon {
   float sumPtChargedPart;
   bool   passTrigger_el;
   bool   passTrigger_mu;
+    bool WZtop;
 
   //jets "just for fun"
   std::vector<float> * jet_pt;
@@ -65,6 +66,8 @@ class MiniTreeMakerCommon {
   std::vector<float> * jet_phi;
 
   //muon kinematics and variables
+  std::vector< std::vector<int> > * mu_trkSummType;
+  std::vector< std::vector<int> > * mu_trkMuonSummType;
   std::vector<float> * mu_pt;
   std::vector<float> * mu_uncalib_pt;
   std::vector<float> * mu_idpt;
@@ -292,7 +295,10 @@ class MiniTreeMakerCommon {
       t->Branch("sumPtChargedPart", &sumPtChargedPart);
       t->Branch("passTrigger_el",&passTrigger_el);
       t->Branch("passTrigger_mu",&passTrigger_mu);
+      t->Branch("WZtop",&WZtop);
       
+      t->Branch("mu_trkSummType",&mu_trkSummType);
+      t->Branch("mu_trkMuonSummType",&mu_trkMuonSummType);
       t->Branch("mu_pt",&mu_pt);
       t->Branch("mu_uncalib_pt",&mu_uncalib_pt);
       t->Branch("mu_idpt",&mu_idpt);
@@ -524,7 +530,10 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("sumPtChargedPart", &sumPtChargedPart);
       t->SetBranchAddress("passTrigger_el",&passTrigger_el);
       t->SetBranchAddress("passTrigger_mu",&passTrigger_mu);
+      t->SetBranchAddress("WZtop",&WZtop);
       
+      t->SetBranchAddress("mu_trkSummType",&mu_trkSummType);
+      t->SetBranchAddress("mu_trkMuonSummType",&mu_trkMuonSummType);
       t->SetBranchAddress("mu_pt",&mu_pt);
       t->SetBranchAddress("mu_uncalib_pt",&mu_uncalib_pt);
       t->SetBranchAddress("mu_idpt",&mu_idpt);
@@ -749,6 +758,8 @@ class MiniTreeMakerCommon {
     jet_eta = new std::vector<float>();
     jet_phi = new std::vector<float>();
 
+    mu_trkSummType = new std::vector< std::vector<int> >();
+    mu_trkMuonSummType = new std::vector< std::vector<int> >();
     mu_pt = new std::vector<float>();
     mu_uncalib_pt = new std::vector<float>();
     mu_idpt = new std::vector<float>();
@@ -950,12 +961,15 @@ class MiniTreeMakerCommon {
    sumPtChargedPart = 0;
    passTrigger_el = false;
    passTrigger_mu = false;
-
+      WZtop = false;
     jet_pt->clear();
     jet_eta->clear();
     jet_phi->clear();
     mcChannelNumber = 0;
     EventWeight->clear();
+
+    mu_trkSummType->clear();
+    mu_trkMuonSummType->clear();
     mu_pt->clear();
     mu_uncalib_pt->clear();
     mu_idpt->clear();
