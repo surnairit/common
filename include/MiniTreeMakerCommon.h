@@ -123,6 +123,10 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_trigmceff;
   std::vector<bool> * mu_trigMatch;
   std::vector<bool> * mu_inrecoil;
+  std::vector<float> * mu_UECorr_pt;
+  std::vector<float> * mu_UECorr_eta;
+  std::vector<float> * mu_UECorr_phi;
+  std::vector<float> * mu_UECorr_m;
 
   //muon systematics
   std::vector< std::map<std::string, float> > * mu_syspt_vec;
@@ -167,6 +171,10 @@ class MiniTreeMakerCommon {
   std::vector<float> * el_tight_trigmceff;
   std::vector<bool> * el_trigMatch;
   std::vector<bool> * el_inrecoil;
+  std::vector<float> * el_UECorr_pt;
+  std::vector<float> * el_UECorr_eta;
+  std::vector<float> * el_UECorr_phi;
+  std::vector<float> * el_UECorr_m;
   std::vector<bool> * el_inrecoil_loose;
   std::vector<bool> * el_inrecoil_medium;
   std::vector<float> * fwdel_pt;
@@ -343,6 +351,10 @@ class MiniTreeMakerCommon {
       t->Branch("mu_trigmceff",&mu_trigmceff);
       t->Branch("mu_trigMatch",&mu_trigMatch);
       t->Branch("mu_inrecoil",&mu_inrecoil);
+      t->Branch("mu_UECorr_pt",&mu_UECorr_pt);
+      t->Branch("mu_UECorr_eta",&mu_UECorr_eta);
+      t->Branch("mu_UECorr_phi",&mu_UECorr_phi);
+      t->Branch("mu_UECorr_m",&mu_UECorr_m);
       t->Branch("mu_syspt_vec",&mu_syspt_vec);
       t->Branch("mu_sysidpt_vec",&mu_sysidpt_vec);
       t->Branch("mu_sys_medium_recosf_vec",&mu_sys_medium_recosf_vec);
@@ -384,6 +396,10 @@ class MiniTreeMakerCommon {
       t->Branch("el_tight_isosf",&el_tight_isosf);
       t->Branch("el_trigMatch",&el_trigMatch);
       t->Branch("el_inrecoil",&el_inrecoil);
+      t->Branch("el_UECorr_pt",&el_UECorr_pt);
+      t->Branch("el_UECorr_eta",&el_UECorr_eta);
+      t->Branch("el_UECorr_phi",&el_UECorr_phi);
+      t->Branch("el_UECorr_m",&el_UECorr_m);
       t->Branch("el_inrecoil_loose",&el_inrecoil_loose);
       t->Branch("el_inrecoil_medium",&el_inrecoil_medium);
       t->Branch("el_syspt_vec",&el_syspt_vec);
@@ -565,6 +581,10 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_trigmceff",&mu_trigmceff);
       t->SetBranchAddress("mu_trigMatch",&mu_trigMatch);
       t->SetBranchAddress("mu_inrecoil",&mu_inrecoil);
+      t->SetBranchAddress("mu_UECorr_pt",&mu_UECorr_pt);
+      t->SetBranchAddress("mu_UECorr_eta",&mu_UECorr_eta);
+      t->SetBranchAddress("mu_UECorr_phi",&mu_UECorr_phi);
+      t->SetBranchAddress("mu_UECorr_m",&mu_UECorr_m);
       t->SetBranchAddress("mu_syspt_vec",&mu_syspt_vec);
       t->SetBranchAddress("mu_sysidpt_vec",&mu_sysidpt_vec);
       t->SetBranchAddress("mu_sys_medium_recodataeff_vec",&mu_sys_medium_recodataeff_vec);
@@ -606,6 +626,10 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("el_tight_isosf",&el_tight_isosf);
       t->SetBranchAddress("el_trigMatch",&el_trigMatch);
       t->SetBranchAddress("el_inrecoil",&el_inrecoil);
+      t->SetBranchAddress("el_UECorr_pt",&el_UECorr_pt);
+      t->SetBranchAddress("el_UECorr_eta",&el_UECorr_eta);
+      t->SetBranchAddress("el_UECorr_phi",&el_UECorr_phi);
+      t->SetBranchAddress("el_UECorr_m",&el_UECorr_m);
       t->SetBranchAddress("el_inrecoil_loose",&el_inrecoil_loose);
       t->SetBranchAddress("el_inrecoil_medium",&el_inrecoil_medium);
       t->SetBranchAddress("el_syspt_vec",&el_syspt_vec);
@@ -783,6 +807,10 @@ class MiniTreeMakerCommon {
     mu_trigmceff = new std::vector<float>();
     mu_trigMatch = new std::vector<bool>();
     mu_inrecoil = new std::vector<bool>();
+    mu_UECorr_pt = new std::vector<float>();
+    mu_UECorr_eta = new std::vector<float>();
+    mu_UECorr_phi = new std::vector<float>();
+    mu_UECorr_m = new std::vector<float>();
     mu_syspt_vec = new std::vector< std::map<std::string, float> >();
     mu_sysidpt_vec = new std::vector< std::map<std::string, float> >();
     mu_sys_medium_recodataeff_vec = new std::vector< std::map<std::string, float> >();
@@ -824,6 +852,10 @@ class MiniTreeMakerCommon {
     el_tight_isosf = new std::vector<float>();
     el_trigMatch = new std::vector<bool>();
     el_inrecoil = new std::vector<bool>();
+    el_UECorr_pt = new std::vector<float>();
+    el_UECorr_eta = new std::vector<float>();
+    el_UECorr_phi = new std::vector<float>();
+    el_UECorr_m = new std::vector<float>();
     el_inrecoil_loose = new std::vector<bool>();
     el_inrecoil_medium = new std::vector<bool>();
     
@@ -982,6 +1014,10 @@ class MiniTreeMakerCommon {
     mu_trigmceff->clear();
     mu_trigMatch->clear();
     mu_inrecoil->clear();
+    mu_UECorr_pt->clear();
+    mu_UECorr_eta->clear();
+    mu_UECorr_phi->clear();
+    mu_UECorr_m->clear();
     mu_syspt_vec->clear();
     mu_sysidpt_vec->clear();
     mu_sys_medium_recosf_vec->clear();
@@ -1023,6 +1059,10 @@ class MiniTreeMakerCommon {
     el_tight_isosf->clear();
     el_trigMatch->clear();
     el_inrecoil->clear();
+    el_UECorr_pt->clear();
+    el_UECorr_eta->clear();
+    el_UECorr_phi->clear();
+    el_UECorr_m->clear();
     el_inrecoil_loose->clear();
     el_inrecoil_medium->clear();
     fwdel_pt->clear();
