@@ -58,7 +58,7 @@ class MiniTreeMakerCommon {
   float sumPtChargedPart;
   bool   passTrigger_el;
   bool   passTrigger_mu;
-    bool WZtop;
+    bool tWZtop;
 
   //jets "just for fun"
   std::vector<float> * jet_pt;
