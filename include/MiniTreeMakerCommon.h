@@ -295,7 +295,6 @@ class MiniTreeMakerCommon {
       t->Branch("sumPtChargedPart", &sumPtChargedPart);
       t->Branch("passTrigger_el",&passTrigger_el);
       t->Branch("passTrigger_mu",&passTrigger_mu);
-      t->Branch("WZtop",&WZtop);
       
       t->Branch("mu_trkSummType",&mu_trkSummType);
       t->Branch("mu_trkMuonSummType",&mu_trkMuonSummType);
@@ -474,6 +473,7 @@ class MiniTreeMakerCommon {
 	t->Branch("tphoton_e",&tphoton_e);
 	
 	t->Branch("tlep_dressed_pt",&tlep_dressed_pt);
+      t->Branch("tWZtop",&tWZtop);
 	t->Branch("tlep_dressed_eta",&tlep_dressed_eta);
 	t->Branch("tlep_dressed_phi",&tlep_dressed_phi);
 	t->Branch("tlep_dressed_e",&tlep_dressed_e);
@@ -505,6 +505,7 @@ class MiniTreeMakerCommon {
 	
 	t->Branch("tparton_pdgId1",&tparton_pdgId1);
 	t->Branch("tparton_pdgId2",&tparton_pdgId2);
+        t->Branch("tWZtop",&tWZtop);
 	
       } // isMC
       
@@ -530,7 +531,6 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("sumPtChargedPart", &sumPtChargedPart);
       t->SetBranchAddress("passTrigger_el",&passTrigger_el);
       t->SetBranchAddress("passTrigger_mu",&passTrigger_mu);
-      t->SetBranchAddress("WZtop",&WZtop);
       
       t->SetBranchAddress("mu_trkSummType",&mu_trkSummType);
       t->SetBranchAddress("mu_trkMuonSummType",&mu_trkMuonSummType);
@@ -738,6 +738,7 @@ class MiniTreeMakerCommon {
 	
 	t->SetBranchAddress("tparton_pdgId1",&tparton_pdgId1);
 	t->SetBranchAddress("tparton_pdgId2",&tparton_pdgId2);
+        t->SetBranchAddress("tWZtop",&tWZtop);
 	
       } // isMC
 
@@ -961,7 +962,6 @@ class MiniTreeMakerCommon {
    sumPtChargedPart = 0;
    passTrigger_el = false;
    passTrigger_mu = false;
-      WZtop = false;
     jet_pt->clear();
     jet_eta->clear();
     jet_phi->clear();
@@ -1161,6 +1161,7 @@ class MiniTreeMakerCommon {
       tboson_phi = -9999;
       tboson_e = -9999;
       tboson_pdgId = -9999;
+      tWZtop = false;
 
     }
 
