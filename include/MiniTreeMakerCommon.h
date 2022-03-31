@@ -15,6 +15,7 @@ class MiniTreeMakerCommon {
   friend class Anahelp;
   friend class ElectronSelector;
   friend class MuonSelector;
+  friend class JetSelector;
   friend class EventSelector;
   friend class TruthSelector;
   friend class EventLoop;
