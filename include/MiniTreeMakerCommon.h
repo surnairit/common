@@ -268,6 +268,9 @@ class MiniTreeMakerCommon {
   //incoming partons
   int tparton_pdgId1;
   int tparton_pdgId2;
+  float tparton_x1;
+  float tparton_x2;
+  float tparton_q;
 
   TTree *t;
 
@@ -505,6 +508,9 @@ class MiniTreeMakerCommon {
 	
 	t->Branch("tparton_pdgId1",&tparton_pdgId1);
 	t->Branch("tparton_pdgId2",&tparton_pdgId2);
+	t->Branch("tparton_x1",&tparton_x1);
+	t->Branch("tparton_x2",&tparton_x2);
+	t->Branch("tparton_q",&tparton_q);
         t->Branch("tWZtop",&tWZtop);
 	
       } // isMC
@@ -738,6 +744,9 @@ class MiniTreeMakerCommon {
 	
 	t->SetBranchAddress("tparton_pdgId1",&tparton_pdgId1);
 	t->SetBranchAddress("tparton_pdgId2",&tparton_pdgId2);
+	t->SetBranchAddress("tparton_x1",&tparton_x1);
+	t->SetBranchAddress("tparton_x2",&tparton_x2);
+	t->SetBranchAddress("tparton_q",&tparton_q);
         t->SetBranchAddress("tWZtop",&tWZtop);
 	
       } // isMC
@@ -1156,6 +1165,9 @@ class MiniTreeMakerCommon {
       tjet_e->clear();
       tparton_pdgId1 = -9999;
       tparton_pdgId2 = -9999;
+      tparton_x1 = -9999;
+      tparton_x2 = -9999;
+      tparton_q = -9999;
       tboson_pt = -9999;
       tboson_eta = -9999;
       tboson_phi = -9999;
