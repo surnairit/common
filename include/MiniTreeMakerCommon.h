@@ -98,6 +98,7 @@ class MiniTreeMakerCommon {
   std::vector<float> * mu_delta_z0;
   std::vector<float> * mu_delta_z0sinth;
   std::vector<float> * mu_id_d0;
+  std::vector<float> * mu_id_d0sig;
   std::vector<float> * mu_id_z0;
   std::vector<float> * mu_id_phi;
   std::vector<float> * mu_id_theta;
@@ -331,6 +332,7 @@ class MiniTreeMakerCommon {
       t->Branch("mu_delta_z0",&mu_delta_z0);
       t->Branch("mu_delta_z0sinth",&mu_delta_z0sinth);
       t->Branch("mu_id_d0",&mu_id_d0);
+      t->Branch("mu_id_d0sig",&mu_id_d0sig);
       t->Branch("mu_id_z0",&mu_id_z0);
       t->Branch("mu_id_phi",&mu_id_phi);
       t->Branch("mu_id_theta",&mu_id_theta);
@@ -570,6 +572,7 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("mu_delta_z0",&mu_delta_z0);
       t->SetBranchAddress("mu_delta_z0sinth",&mu_delta_z0sinth);
       t->SetBranchAddress("mu_id_d0",&mu_id_d0);
+      t->SetBranchAddress("mu_id_d0sig",&mu_id_d0sig);
       t->SetBranchAddress("mu_id_z0",&mu_id_z0);
       t->SetBranchAddress("mu_id_phi",&mu_id_phi);
       t->SetBranchAddress("mu_id_theta",&mu_id_theta);
@@ -800,6 +803,7 @@ class MiniTreeMakerCommon {
     mu_delta_z0 = new std::vector<float>();
     mu_delta_z0sinth = new std::vector<float>();
     mu_id_d0 = new std::vector<float>();
+    mu_id_d0sig = new std::vector<float>();
     mu_id_z0 = new std::vector<float>();
     mu_id_phi = new std::vector<float>();
     mu_id_theta = new std::vector<float>();
@@ -1009,6 +1013,7 @@ class MiniTreeMakerCommon {
     mu_delta_z0->clear();
     mu_delta_z0sinth->clear();
     mu_id_d0->clear();
+    mu_id_d0sig->clear();
     mu_id_z0->clear();
     mu_id_phi->clear();
     mu_id_theta->clear();
