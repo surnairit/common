@@ -65,8 +65,10 @@ class MiniTreeMakerCommon {
 
   //jets "just for fun"
   std::vector<float> * jet_pt;
+  std::vector<float> * jet_pt_raw; //before TileCorrection
   std::vector<float> * jet_eta;
   std::vector<float> * jet_phi;
+  std::vector<unsigned int> * jet_status; // Tile Correction status
   std::vector< std::map<std::string, float> > * jet_syspt_vec;
 
   //muon kinematics and variables
@@ -455,9 +457,11 @@ class MiniTreeMakerCommon {
       
       
       t->Branch("jet_pt",&jet_pt);
+      t->Branch("jet_pt_raw",&jet_pt_raw);
       t->Branch("jet_syspt_vec",&jet_syspt_vec);
       t->Branch("jet_eta",&jet_eta);
       t->Branch("jet_phi",&jet_phi);
+      t->Branch("jet_status",&jet_status);
       
       if(m_isMC) {
 	
@@ -694,8 +698,10 @@ class MiniTreeMakerCommon {
       
       
       t->SetBranchAddress("jet_pt",&jet_pt);
+      t->SetBranchAddress("jet_pt_raw",&jet_pt_raw);
       t->SetBranchAddress("jet_eta",&jet_eta);
       t->SetBranchAddress("jet_phi",&jet_phi);
+      t->SetBranchAddress("jet_status",&jet_status);
       t->SetBranchAddress("jet_syspt_vec",&jet_syspt_vec);
       
       if(m_isMC) {
@@ -773,8 +779,10 @@ class MiniTreeMakerCommon {
     u_sumet = new std::map<std::string, float>();
   
     jet_pt = new std::vector<float>();
+    jet_pt_raw = new std::vector<float>();
     jet_eta = new std::vector<float>();
     jet_phi = new std::vector<float>();
+    jet_status = new std::vector<unsigned int>();
     jet_syspt_vec = new std::vector< std::map<std::string, float> >();
 
     mu_trkSummType = new std::vector< std::vector<int> >();
@@ -981,8 +989,10 @@ class MiniTreeMakerCommon {
    passTrigger_el = false;
    passTrigger_mu = false;
     jet_pt->clear();
+    jet_pt_raw->clear();
     jet_eta->clear();
     jet_phi->clear();
+    jet_status->clear();
     jet_syspt_vec->clear();
     mcChannelNumber = 0;
     EventWeight->clear();
