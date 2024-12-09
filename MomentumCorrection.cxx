@@ -1,7 +1,7 @@
 #ifndef MOMENTUMCORRECTION_CXX
 #define MOMENTUMCORRECTION_CXX
 
-#include "MomentumCorrection.h"
+#include "include/MomentumCorrection.h"
 
 #include "Utils/HistUtils.h"
 
