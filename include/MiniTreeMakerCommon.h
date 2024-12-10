@@ -43,10 +43,8 @@ class MiniTreeMakerCommon {
   
   //eventwise variables
   std::map<std::string, float> * EventWeight;
-  //unsigned long    RunNumber;
   unsigned long long    RunNumber;
   unsigned long long    EvtNumber;
-  //unsigned long    EvtNumber;
   float    vxp_z0;
   float    npv;
   unsigned int nTracksPV;
@@ -65,11 +63,8 @@ class MiniTreeMakerCommon {
 
   //jets "just for fun"
   std::vector<float> * jet_pt;
-  std::vector<float> * jet_pt_raw; //before TileCorrection
   std::vector<float> * jet_eta;
   std::vector<float> * jet_phi;
-  std::vector<unsigned int> * jet_status; // Tile Correction status
-  std::vector< std::map<std::string, float> > * jet_syspt_vec;
 
   //muon kinematics and variables
   std::vector< std::vector<int> > * mu_trkSummType;
@@ -434,11 +429,10 @@ class MiniTreeMakerCommon {
       t->Branch("fwdel_eta",&fwdel_eta);
       t->Branch("fwdel_phi",&fwdel_phi);
       }
-      //if(m_doRecoil){
+      if(m_doRecoil){
       t->Branch("u_pt",&u_pt);
       t->Branch("u_phi",&u_phi);
       t->Branch("u_sumet",&u_sumet);
-      if(m_doRecoil){
       t->Branch("el_loose_u_ncones_removed",&el_loose_u_ncones_removed);
       t->Branch("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->Branch("u_nPFO_charged",&u_nPFO_charged);
@@ -457,11 +451,8 @@ class MiniTreeMakerCommon {
       
       
       t->Branch("jet_pt",&jet_pt);
-      t->Branch("jet_pt_raw",&jet_pt_raw);
-      t->Branch("jet_syspt_vec",&jet_syspt_vec);
       t->Branch("jet_eta",&jet_eta);
       t->Branch("jet_phi",&jet_phi);
-      t->Branch("jet_status",&jet_status);
       
       if(m_isMC) {
 	
@@ -675,11 +666,10 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("fwdel_eta",&fwdel_eta);
       t->SetBranchAddress("fwdel_phi",&fwdel_phi);
       }
-      //if(m_doRecoil){
+      if(m_doRecoil){
       t->SetBranchAddress("u_pt",&u_pt);
       t->SetBranchAddress("u_phi",&u_phi);
       t->SetBranchAddress("u_sumet",&u_sumet);
-      if(m_doRecoil){
       t->SetBranchAddress("el_loose_u_ncones_removed",&el_loose_u_ncones_removed);
       t->SetBranchAddress("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
       t->SetBranchAddress("u_nPFO_charged",&u_nPFO_charged);
@@ -698,11 +688,8 @@ class MiniTreeMakerCommon {
       
       
       t->SetBranchAddress("jet_pt",&jet_pt);
-      t->SetBranchAddress("jet_pt_raw",&jet_pt_raw);
       t->SetBranchAddress("jet_eta",&jet_eta);
       t->SetBranchAddress("jet_phi",&jet_phi);
-      t->SetBranchAddress("jet_status",&jet_status);
-      t->SetBranchAddress("jet_syspt_vec",&jet_syspt_vec);
       
       if(m_isMC) {
 	
@@ -779,11 +766,8 @@ class MiniTreeMakerCommon {
     u_sumet = new std::map<std::string, float>();
   
     jet_pt = new std::vector<float>();
-    jet_pt_raw = new std::vector<float>();
     jet_eta = new std::vector<float>();
     jet_phi = new std::vector<float>();
-    jet_status = new std::vector<unsigned int>();
-    jet_syspt_vec = new std::vector< std::map<std::string, float> >();
 
     mu_trkSummType = new std::vector< std::vector<int> >();
     mu_trkMuonSummType = new std::vector< std::vector<int> >();
@@ -989,11 +973,8 @@ class MiniTreeMakerCommon {
    passTrigger_el = false;
    passTrigger_mu = false;
     jet_pt->clear();
-    jet_pt_raw->clear();
     jet_eta->clear();
     jet_phi->clear();
-    jet_status->clear();
-    jet_syspt_vec->clear();
     mcChannelNumber = 0;
     EventWeight->clear();
 
