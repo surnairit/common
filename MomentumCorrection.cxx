@@ -10,36 +10,7 @@ using namespace HistUtils;
 MomentumCorrection::MomentumCorrection() {}
 
 MomentumCorrection::~MomentumCorrection() {
-    if (m_shift)
-        delete m_shift;
-    if (m_alpha)
-        delete m_alpha;
-    if (m_alpha_up)
-        delete m_alpha_up;
-    if (m_alpha_down)
-        delete m_alpha_down;
-    if (m_s1Trk)
-        delete m_s1Trk;
-    if (m_s1Trk_down)
-        delete m_s1Trk_down;
-    if (m_s1Trk_up)
-        delete m_s1Trk_up;
-    if (m_s2Trk)
-        delete m_s2Trk;
-    if (m_s2Trk_down)
-        delete m_s2Trk_down;
-    if (m_s2Trk_up)
-        delete m_s2Trk_up;
-    if (m_cCalo)
-        delete m_cCalo;
-    if (m_aCalo)
-        delete m_aCalo;
-    if (m_bCalo)
-        delete m_bCalo;
-    if (m_pCritTrk)
-        delete m_pCritTrk;
-    if (m_auxSigmaScatTrk)
-        delete m_auxSigmaScatTrk;
+    delete m_random;
 }
 
 void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
@@ -154,7 +125,7 @@ void MomentumCorrection::finalize() {
 }
 
 double MomentumCorrection::getScale(double eta, double phi, VariationType var,
-                                    int binsyst) {
+                                    int binsyst) const {
 
     // set default and exit if there nothing to do
     double scale = 1.;
@@ -247,7 +218,7 @@ double MomentumCorrection::getScale(double eta, double phi, VariationType var,
 }
 
 double MomentumCorrection::getShift(double eta, double phi, VariationType var,
-                                    int binsyst) {
+                                    int binsyst) const {
 
     // set default and exit if there nothing to do
     double shift = 0.;
@@ -278,7 +249,7 @@ double MomentumCorrection::getShift(double eta, double phi, VariationType var,
 // - correction on MC   : E --> shift + scale * Emc
 
 double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
-                                              VariationType var, int binsyst) {
+                                              VariationType var, int binsyst) const {
 
     double ptcorr = pt;
     if (var == None)
@@ -302,7 +273,7 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
 // - Tracker : sigma/pT = s0/pT ++ s1 ++ s2*pT
 
 double MomentumCorrection::getResolution(double pt, double eta, double phi,
-                                         VariationType var, int binsyst) {
+                                         VariationType var, int binsyst) const {
 
     double sigma2 = 0.;
 
@@ -460,7 +431,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
 
 double MomentumCorrection::getErrorScaleCorr(double pt, double eta,
                                              VariationType, int,
-                                             double ptTrue) {
+                                             double ptTrue) const {
     if (ptTrue < 0) {
         /// no truth: Fallback to smearing
         return -1;
@@ -532,7 +503,7 @@ double MomentumCorrection::getResolutionCorrection(double pt, double eta,
 
 double MomentumCorrection::getSystVariationWeight(double pt, double eta,
                                                   double phi, VariationType var,
-                                                  int binsyst) {
+                                                  int binsyst) const {
 
     double den = TMath::Gaus(m_rn, 0., 1.);
     double num = den;
@@ -554,7 +525,7 @@ double MomentumCorrection::getSystVariationWeight(double pt, double eta,
     return num / den;
 }
 
-int MomentumCorrection::getAlphaBin(double eta, double phi) {
+int MomentumCorrection::getAlphaBin(double eta, double phi) const {
 
     int bin = -1;
     if (m_alpha)
@@ -562,7 +533,7 @@ int MomentumCorrection::getAlphaBin(double eta, double phi) {
     return bin;
 }
 
-int MomentumCorrection::getCCaloBin(double eta, double phi) {
+int MomentumCorrection::getCCaloBin(double eta, double phi) const {
 
     int bin = -1;
     if (m_cCalo)

@@ -65,16 +65,16 @@ class MomentumCorrection {
     void finalize();
 
     double getScale(double eta, double phi, VariationType var = Nominal,
-                    int binsyst = -1);
+                    int binsyst = -1) const;
     double getShift(double eta, double phi, VariationType var = Nominal,
-                    int binsyst = -1);
+                    int binsyst = -1) const;
     double getScaleCorrection(double pt, double eta, double phi,
-                              VariationType var = Nominal, int binsyst = -1);
+                              VariationType var = Nominal, int binsyst = -1) const;
 
     double getResolution(double pt, double eta, double phi,
-                         VariationType var = Nominal, int binsyst = -1);
+                         VariationType var = Nominal, int binsyst = -1) const;
     double getErrorScaleCorr(double pt, double eta, VariationType var = Nominal,
-                             int binsyst = -1, double ptTrue = -1);
+                             int binsyst = -1, double ptTrue = -1) const;
     double getResolutionCorrection(double pt, double eta, double phi,
                                    VariationType var = Nominal,
                                    int binsyst = -1, int seed = -1,
@@ -82,50 +82,50 @@ class MomentumCorrection {
 
     double getSystVariationWeight(double pt, double eta, double phi,
                                   VariationType var = Nominal,
-                                  int binsyst = -1);
+                                  int binsyst = -1) const;
 
     // Versions without phi
-    double getScale(double eta, VariationType var = Nominal, int binsyst = -1) {
+    double getScale(double eta, VariationType var = Nominal, int binsyst = -1) const {
         return getScale(eta, 0., var, binsyst);
-    }
-    double getShift(double eta, VariationType var = Nominal, int binsyst = -1) {
+    } 
+    double getShift(double eta, VariationType var = Nominal, int binsyst = -1) const {
         return getShift(eta, 0., var, binsyst);
-    }
+    } 
     double getScaleCorrection(double pt, double eta,
-                              VariationType var = Nominal, int binsyst = -1) {
+                              VariationType var = Nominal, int binsyst = -1) const {
         return getScaleCorrection(pt, eta, 0., var, binsyst);
-    }
+    } 
     double getResolution(double pt, double eta, VariationType var = Nominal,
-                         int binsyst = -1) {
+                         int binsyst = -1) const {
         return getResolution(pt, eta, 0., var, binsyst);
-    }
+    } 
     double getResolutionCorrection(double pt, double eta,
                                    VariationType var = Nominal,
                                    int binsyst = -1, int seed = -1,
                                    double ptTrue = -1) {
         return getResolutionCorrection(pt, eta, 0., var, binsyst, seed, ptTrue);
-    }
+    } 
     double getSystVariationWeight(double pt, double eta,
                                   VariationType var = Nominal,
-                                  int binsyst = -1) {
+                                  int binsyst = -1) const {
         return getSystVariationWeight(pt, eta, 0., var, binsyst);
     }
 
     void setSeed(int seed) { m_random->SetSeed(seed); }
 
-    int getAlphaNbins() { return m_alphaNbins; }
-    int getShiftNbins() { return m_shiftNbins; }
-    int getACaloNbins() { return m_aCaloNbins; }
-    int getBCaloNbins() { return m_bCaloNbins; }
-    int getCCaloNbins() { return m_cCaloNbins; }
-    int getS0TrkNbins() { return m_s0TrkNbins; }
-    int getS1TrkNbins() { return m_s1TrkNbins; }
-    int getS2TrkNbins() { return m_s2TrkNbins; }
+    int getAlphaNbins() const { return m_alphaNbins; }
+    int getShiftNbins() const { return m_shiftNbins; }
+    int getACaloNbins() const { return m_aCaloNbins; }
+    int getBCaloNbins() const { return m_bCaloNbins; }
+    int getCCaloNbins() const { return m_cCaloNbins; }
+    int getS0TrkNbins() const { return m_s0TrkNbins; }
+    int getS1TrkNbins() const { return m_s1TrkNbins; }
+    int getS2TrkNbins() const { return m_s2TrkNbins; }
 
-    int getAlphaBin(double eta, double phi);
-    int getCCaloBin(double eta, double phi);
-    int getAlphaBin(double eta) { return getAlphaBin(eta, 0.); }
-    int getCCaloBin(double eta) { return getCCaloBin(eta, 0.); }
+    int getAlphaBin(double eta, double phi) const;
+    int getCCaloBin(double eta, double phi) const;
+    int getAlphaBin(double eta) const { return getAlphaBin(eta, 0.); }
+    int getCCaloBin(double eta) const { return getCCaloBin(eta, 0.); }
 
    private:
     TFile* m_file;
