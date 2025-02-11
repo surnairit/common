@@ -290,6 +290,7 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
             ptcorr = (pt - shift) / scale;
         } else if (m_scaleType == MCRel || m_scaleType == MCAbs) {
             ptcorr = shift + pt * scale;
+        }
     } else {
         ptcorr = pt * scale;
     }
