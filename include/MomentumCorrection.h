@@ -69,7 +69,8 @@ class MomentumCorrection {
     double getShift(double eta, double phi, VariationType var = Nominal,
                     int binsyst = -1) const;
     double getScaleCorrection(double pt, double eta, double phi,
-                              VariationType var = Nominal, int binsyst = -1) const;
+                              VariationType var = Nominal,
+                              int binsyst = -1) const;
 
     double getResolution(double pt, double eta, double phi,
                          VariationType var = Nominal, int binsyst = -1) const;
@@ -85,26 +86,29 @@ class MomentumCorrection {
                                   int binsyst = -1) const;
 
     // Versions without phi
-    double getScale(double eta, VariationType var = Nominal, int binsyst = -1) const {
+    double getScale(double eta, VariationType var = Nominal,
+                    int binsyst = -1) const {
         return getScale(eta, 0., var, binsyst);
-    } 
-    double getShift(double eta, VariationType var = Nominal, int binsyst = -1) const {
+    }
+    double getShift(double eta, VariationType var = Nominal,
+                    int binsyst = -1) const {
         return getShift(eta, 0., var, binsyst);
-    } 
+    }
     double getScaleCorrection(double pt, double eta,
-                              VariationType var = Nominal, int binsyst = -1) const {
+                              VariationType var = Nominal,
+                              int binsyst = -1) const {
         return getScaleCorrection(pt, eta, 0., var, binsyst);
-    } 
+    }
     double getResolution(double pt, double eta, VariationType var = Nominal,
                          int binsyst = -1) const {
         return getResolution(pt, eta, 0., var, binsyst);
-    } 
+    }
     double getResolutionCorrection(double pt, double eta,
                                    VariationType var = Nominal,
                                    int binsyst = -1, int seed = -1,
                                    double ptTrue = -1) {
         return getResolutionCorrection(pt, eta, 0., var, binsyst, seed, ptTrue);
-    } 
+    }
     double getSystVariationWeight(double pt, double eta,
                                   VariationType var = Nominal,
                                   int binsyst = -1) const {

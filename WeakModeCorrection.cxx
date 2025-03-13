@@ -5,7 +5,8 @@
 using namespace std;
 
 WeakModeCorrection::~WeakModeCorrection() {
-    if (m_file && m_file->IsOpen()) m_file->Close();
+    if (m_file && m_file->IsOpen())
+        m_file->Close();
 }
 
 void WeakModeCorrection::initialize(std::string file, std::string tracktype,
