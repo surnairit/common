@@ -171,7 +171,8 @@ double MomentumCorrection::getScale(double eta, double phi, VariationType var,
         }
 
         // correction defined as Edata = (1+alpha)*Emc; everything applied on MC
-    } else if (m_scaleType == MCRel && ( m_CalibrationStyle == "MCP" || m_CalibrationStyle == "ErrorScaling" ) ) {
+    } else if (m_scaleType == MCRel && (m_CalibrationStyle == "MCP" ||
+                                        m_CalibrationStyle == "ErrorScaling")) {
 
         if (!m_isMC)  // data
             scale = 1.;
@@ -249,7 +250,8 @@ double MomentumCorrection::getShift(double eta, double phi, VariationType var,
 // - correction on MC   : E --> shift + scale * Emc
 
 double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
-                                              VariationType var, int binsyst) const {
+                                              VariationType var,
+                                              int binsyst) const {
 
     double ptcorr = pt;
     if (var == None)

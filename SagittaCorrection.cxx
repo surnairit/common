@@ -23,11 +23,11 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
     if (CalibrationStyle == "Wmass") {
         m_sagittaBias = Convert1DTo2D(m_file, histo_name_sagitta);
         m_uncOffset = Convert1DTo2D(m_file, histo_name_uncOffset);
-        m_convfactor = 1e6; // TeV-1 to MeV-1
+        m_convfactor = 1e6;  // TeV-1 to MeV-1
     } else if (CalibrationStyle == "MCP") {
         m_sagittaBias = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
         m_uncOffset = (TH2D *)m_file->Get(histo_name_uncOffset.c_str());
-        m_convfactor = 1e3; // GeV-1 to MeV-1
+        m_convfactor = 1e3;  // GeV-1 to MeV-1
     } else if (CalibrationStyle == "PseudoMass") {
         TString filename_L1(File);
         filename_L1.ReplaceAll("etasag_L2", "etaphisag_L1");
@@ -35,7 +35,7 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
         m_sagittaBias_L1 = (TH1D *)m_file_L1->Get(histo_name_sagitta.c_str());
         m_sagittaBias = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
         m_uncOffset = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
-        m_convfactor = 1e3; // GeV-1 to MeV-1
+        m_convfactor = 1e3;  // GeV-1 to MeV-1
     } else {
         std::cout << "Sagitta Correction :: Calibration Style --> "
                   << CalibrationStyle
@@ -62,15 +62,19 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
 void SagittaCorrection::finalize() {
 
     m_file->Close();
-    if (m_file_L1 && m_file_L1->IsOpen()) m_file_L1->Close();
+    if (m_file_L1 && m_file_L1->IsOpen())
+        m_file_L1->Close();
     return;
 }
 
 double SagittaCorrection::getSagittaBias(float eta, float phi, int step) {
     if (m_CalibrationStyle == "PseudoMass" && step == 1)
-        return m_sagittaBias_L1->GetBinContent(m_sagittaBias_L1->FindBin(eta, phi)) / m_convfactor; 
+        return m_sagittaBias_L1->GetBinContent(
+                   m_sagittaBias_L1->FindBin(eta, phi)) /
+               m_convfactor;
     else
-        return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta)) / m_convfactor;
+        return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta)) /
+               m_convfactor;
 }
 
 float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
@@ -80,16 +84,16 @@ float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
     int bin = m_sagittaBias->FindBin(eta, phi);
     float deltaS = 0, deltaS_L1 = 0;
 
-    if (m_CalibrationStyle != "PseudoMass") // MCP or Wmass
+    if (m_CalibrationStyle != "PseudoMass")  // MCP or Wmass
         deltaS = getSagittaBias(eta, phi);
     else {
-        deltaS_L1 = getSagittaBias(eta, phi, 1); // L1 correction
-        deltaS = getSagittaBias(eta, phi, 2); // L2 correction
+        deltaS_L1 = getSagittaBias(eta, phi, 1);  // L1 correction
+        deltaS = getSagittaBias(eta, phi, 2);     // L2 correction
     }
 
     if (!isMC && m_applyOnData) {
         return applyCorrection(pt, charge, deltaS, deltaS_L1);
-    } else if (isMC && !m_applyOnData) { // NOT YET WORKING FOR PSEUDOMASS
+    } else if (isMC && !m_applyOnData) {  // NOT YET WORKING FOR PSEUDOMASS
         if (var == Nominal)
             return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
         else if (var == OffsetUp) {
@@ -105,7 +109,7 @@ float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
                 deltaS -= m_sagittaBias->GetBinError(bin) / m_convfactor;
             return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
         }
-    } else if (isMC && m_applyOnData) { // NOT YET WORKING FOR PSEUDOMASS
+    } else if (isMC && m_applyOnData) {  // NOT YET WORKING FOR PSEUDOMASS
         if (var == Nominal)
             return pt;
         else if (var == OffsetUp) {
@@ -180,7 +184,8 @@ std::string SagittaCorrection::toString(SagittaCorrection::VariationType var) {
     return "None";
 }
 
-float SagittaCorrection::applyCorrection(float pt, int charge, float deltaS, float deltaS_L1, bool forsyst) {
+float SagittaCorrection::applyCorrection(float pt, int charge, float deltaS,
+                                         float deltaS_L1, bool forsyst) {
     if (!forsyst) {
         if (m_CalibrationStyle == "MCP")
             return pt / (1. + deltaS * charge * pt);

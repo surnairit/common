@@ -27,4 +27,4 @@ class WeakModeCorrection {
     bool m_applyOnData;
 };
 
-#endif // #ifndef WEAKMODECORRECTION_H
+#endif  // #ifndef WEAKMODECORRECTION_H
