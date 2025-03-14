@@ -210,6 +210,9 @@ class MiniTreeMakerCommon {
   std::map<std::string, float> *u_pt;
   std::map<std::string, float> *u_phi;
   std::map<std::string, float> *u_sumet;
+  float UECorr_pt;
+  float UECorr_phi;
+  float UECorr_sumet;
   int el_loose_u_ncones_removed;
   int el_medium_u_ncones_removed;
   int u_nPFO_charged;
@@ -438,6 +441,9 @@ class MiniTreeMakerCommon {
       t->Branch("u_pt",&u_pt);
       t->Branch("u_phi",&u_phi);
       t->Branch("u_sumet",&u_sumet);
+      t->Branch("UECorr_pt",&UECorr_pt);
+      t->Branch("UECorr_phi",&UECorr_phi);
+      t->Branch("UECorr_sumet",&UECorr_sumet);
       if(m_doRecoil){
       t->Branch("el_loose_u_ncones_removed",&el_loose_u_ncones_removed);
       t->Branch("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
@@ -679,6 +685,9 @@ class MiniTreeMakerCommon {
       t->SetBranchAddress("u_pt",&u_pt);
       t->SetBranchAddress("u_phi",&u_phi);
       t->SetBranchAddress("u_sumet",&u_sumet);
+      t->SetBranchAddress("UECorr_pt",&UECorr_pt);
+      t->SetBranchAddress("UECorr_phi",&UECorr_phi);
+      t->SetBranchAddress("UECorr_sumet",&UECorr_sumet);
       if(m_doRecoil){
       t->SetBranchAddress("el_loose_u_ncones_removed",&el_loose_u_ncones_removed);
       t->SetBranchAddress("el_medium_u_ncones_removed",&el_medium_u_ncones_removed);
@@ -1127,13 +1136,17 @@ class MiniTreeMakerCommon {
     el_sys_tight_idsf_vec->clear();
     el_sys_tight_isosf_vec->clear();
 
-    u_pt->clear();
     el_loose_u_ncones_removed = -1;
     el_medium_u_ncones_removed = -1;
     u_nPFO_charged = -1;
     u_nPFO_neutral = -1;
+    u_pt->clear();
     u_phi->clear();
     u_sumet->clear();
+    UECorr_pt = -1;
+    UECorr_phi=999;
+    UECorr_sumet = -1;
+
     incl_mu_pt->clear();
     incl_mu_idpt->clear();
     incl_mu_ptloss->clear();
