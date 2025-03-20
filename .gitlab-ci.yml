@@ -1,0 +1,26 @@
+# This CI is formatting python files using the common ATLAS/XAMPP style
+stages:
+  - format_code
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH
+  
+format_code:
+ stage: format_code
+ image: gitlab-registry.cern.ch/xampp/atlas-code-format
+ variables: {
+     clang_dirs: '.',                    # clang-format headers and source files
+ }
+ before_script:
+   - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
+   - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/Common
+   - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout ${CI_COMMIT_REF_NAME}
+   - git status
+ script:
+    - /scripts/format_code
+ rules:
+   - if: $CI_COMMIT_AUTHOR == "$CERN_USER" # do not try to format_code if CI just pushed a commit
+     when: manual
+   - when: on_success
