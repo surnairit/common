@@ -47,7 +47,8 @@ class SagittaCorrection {
                                 std::vector<float>* mu_charge,
                                 std::vector<float>* mu_pt_corr);
     int getDeltaBin(double eta, double phi);
-    float applyCorrection(float pt, int charge, float deltaS, float deltaS_L1=0., bool forsyst=false);
+    float applyCorrection(float pt, int charge, float deltaS,
+                          float deltaS_L1 = 0., bool forsyst = false);
 
    private:
     TFile *m_file, *m_file_L1;
@@ -56,7 +57,9 @@ class SagittaCorrection {
     TH2D* m_uncOffset;
     bool m_applyOnData;
     TString m_CalibrationStyle;
-    float m_convfactor; // for converting GeV-1 or TeV-1 from the inputs to MeV-1
+
+    // for converting GeV-1 or TeV-1 from the inputs to MeV-1
+    float m_convfactor;
 };
 
 #endif
