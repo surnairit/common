@@ -49,6 +49,7 @@ class SagittaCorrection {
     int getDeltaBin(double eta, double phi);
     float applyCorrection(float pt, int charge, float deltaS,
                           float deltaS_L1 = 0., bool forsyst = false);
+    bool isReady() const { return m_isReady; }
 
    private:
     TFile *m_file, *m_file_L1;
@@ -59,6 +60,7 @@ class SagittaCorrection {
     TString m_CalibrationStyle;
     float
         m_convfactor;  // for converting GeV-1 or TeV-1 from the inputs to MeV-1
+    bool m_isReady = false;
 };
 
 #endif

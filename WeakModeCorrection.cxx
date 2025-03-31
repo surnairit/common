@@ -22,6 +22,8 @@ void WeakModeCorrection::initialize(std::string file, std::string tracktype,
 
         cout << "WeakModeCorrection: initialised! file = " << file
              << " tracktype = " << tracktype << endl;
+
+        m_isReady = m_heZ && m_heB && m_heR;
     } else {
         cout << "FAILED to initialise WeakModeCorrection!" << endl;
     }

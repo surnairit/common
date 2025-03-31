@@ -17,6 +17,8 @@ class WeakModeCorrection {
 
     TLorentzVector correct(const TLorentzVector &l_uncor);
 
+    bool isReady() const { return m_isReady; }
+
    private:
     TFile *m_file;
     TH1D *m_heZ = NULL;
@@ -25,6 +27,7 @@ class WeakModeCorrection {
 
     bool m_isMC;
     bool m_applyOnData;
+    bool m_isReady = false;
 };
 
 #endif  // #ifndef WEAKMODECORRECTION_H
