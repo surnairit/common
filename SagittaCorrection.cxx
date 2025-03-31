@@ -53,6 +53,8 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
         exit(10);
     }
 
+    m_isReady = true;
+
     m_applyOnData = applyOnData;
     m_CalibrationStyle = CalibrationStyle;
 

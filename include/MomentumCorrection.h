@@ -131,6 +131,8 @@ class MomentumCorrection {
     int getAlphaBin(double eta) const { return getAlphaBin(eta, 0.); }
     int getCCaloBin(double eta) const { return getCCaloBin(eta, 0.); }
 
+    bool isReady() const { return m_isReady; }
+
    private:
     TFile* m_file;
 
@@ -172,6 +174,7 @@ class MomentumCorrection {
     double m_rn;
 
     bool m_isMC;
+    bool m_isReady = false;
 };
 
 #endif

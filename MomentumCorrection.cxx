@@ -97,6 +97,9 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
                      "'Wmass' or 'ErrorScaling'"
                   << std::endl;
         // exit(10);
+    } else {
+        // we probably need at least alpha and one of the two resolutions
+        m_isReady = m_alpha && (m_s1Trk || m_s2Trk);
     }
 
     std::cout << " - from file : " << file << std::endl;
@@ -114,6 +117,7 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     std::cout << " - scale type : " << m_scaleType << std::endl;
     std::cout << " - resolution type : " << m_resolType << std::endl;
     std::cout << " - MC/Data (1/0)   : " << m_isMC << std::endl;
+    std::cout << " - Ready? (1/0) " << m_isReady << std::endl;
 
     return;
 }
