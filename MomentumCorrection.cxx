@@ -15,7 +15,8 @@ MomentumCorrection::~MomentumCorrection() {
 
 void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
                                     ResolutionCorrectionType rtype, bool isMC,
-                                    std::string CalibrationStyle) {
+                                    std::string CalibrationStyle,
+                                    std::string suffix) {
 
     m_random = new TRandom3();
     m_scaleType = stype;
@@ -31,34 +32,38 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     }
     m_CalibrationStyle = CalibrationStyle;
     if (CalibrationStyle == "Wmass") {
-        m_alpha = Convert1DTo2D(m_file, "alpha");
-        m_shift = Convert1DTo2D(m_file, "shift");
-        m_aCalo = Convert1DTo2D(m_file, "aCalo");
-        m_bCalo = Convert1DTo2D(m_file, "bCalo");
-        m_cCalo = Convert1DTo2D(m_file, "cCalo");
-        m_s0Trk = Convert1DTo2D(m_file, "s0Trk");
-        m_s1Trk = Convert1DTo2D(m_file, "s1Trk");
-        m_s2Trk = Convert1DTo2D(m_file, "s2Trk");
+        m_alpha = Convert1DTo2D(m_file, "alpha", suffix);
+        m_shift = Convert1DTo2D(m_file, "shift", suffix);
+        m_aCalo = Convert1DTo2D(m_file, "aCalo", suffix);
+        m_bCalo = Convert1DTo2D(m_file, "bCalo", suffix);
+        m_cCalo = Convert1DTo2D(m_file, "cCalo", suffix);
+        m_s0Trk = Convert1DTo2D(m_file, "s0Trk", suffix);
+        m_s1Trk = Convert1DTo2D(m_file, "s1Trk", suffix);
+        m_s2Trk = Convert1DTo2D(m_file, "s2Trk", suffix);
     } else if (CalibrationStyle.starts_with("MCP")) {
-        m_alpha = (TH2D *)m_file->Get("alpha");
-        m_shift = (TH2D *)m_file->Get("shift");
-        m_s0Trk = (TH2D *)m_file->Get("s0Trk");
-        m_s1Trk = (TH2D *)m_file->Get("s1Trk");
-        m_s2Trk = (TH2D *)m_file->Get("s2Trk");
-        m_alpha2nd = (TH2D *)m_file->Get("alpha_lvl2");
-        m_s1Trk2nd = (TH2D *)m_file->Get("s1Trk_lvl2");
-        m_s2Trk2nd = (TH2D *)m_file->Get("s2Trk_lvl2");
+        m_alpha = HistUtils::GetFromTFile<TH2D>(m_file, "alpha", suffix);
+        m_shift = HistUtils::GetFromTFile<TH2D>(m_file, "shift", suffix);
+        m_s0Trk = HistUtils::GetFromTFile<TH2D>(m_file, "s0Trk", suffix);
+        m_s1Trk = HistUtils::GetFromTFile<TH2D>(m_file, "s1Trk", suffix);
+        m_s2Trk = HistUtils::GetFromTFile<TH2D>(m_file, "s2Trk", suffix);
+        m_alpha2nd =
+            HistUtils::GetFromTFile<TH2D>(m_file, "alpha_lvl2", suffix);
+        m_s1Trk2nd =
+            HistUtils::GetFromTFile<TH2D>(m_file, "s1Trk_lvl2", suffix);
+        m_s2Trk2nd =
+            HistUtils::GetFromTFile<TH2D>(m_file, "s2Trk_lvl2", suffix);
     } else if (CalibrationStyle == "ErrorScaling") {
-        m_alpha = Convert1DTo2D(m_file, "SCALEBIAS");
-        m_s1Trk = Convert1DTo2D(m_file, "RESSCALESCAT");
-        m_s2Trk = Convert1DTo2D(m_file, "RESSCALEINTRINSIC");
-        m_pCritTrk = Convert1DTo2D(m_file, "RESSCALEMCTERM");
-        m_auxSigmaScatTrk = Convert1DTo2D(m_file, "RESSCALEMCSIGMASCAT");
+        m_alpha = Convert1DTo2D(m_file, "SCALEBIAS", suffix);
+        m_s1Trk = Convert1DTo2D(m_file, "RESSCALESCAT", suffix);
+        m_s2Trk = Convert1DTo2D(m_file, "RESSCALEINTRINSIC", suffix);
+        m_pCritTrk = Convert1DTo2D(m_file, "RESSCALEMCTERM", suffix);
+        m_auxSigmaScatTrk =
+            Convert1DTo2D(m_file, "RESSCALEMCSIGMASCAT", suffix);
     } else if (CalibrationStyle == "Matrix") {
-        m_alpha = Convert1DTo2D(m_file, "scale");
-        m_s1Trk = Convert1DTo2D(m_file, "resolution");
-        m_alpha2nd = Convert1DTo2D(m_file, "scale2nd");
-        m_s1Trk2nd = Convert1DTo2D(m_file, "resolution2nd");
+        m_alpha = Convert1DTo2D(m_file, "scale", suffix);
+        m_s1Trk = Convert1DTo2D(m_file, "resolution", suffix);
+        m_alpha2nd = Convert1DTo2D(m_file, "scale2nd", suffix);
+        m_s1Trk2nd = Convert1DTo2D(m_file, "resolution2nd", suffix);
         TH1D *hfactor = (TH1D *)m_file->Get("factor");
         if (hfactor)
             m_factor = hfactor->GetBinContent(1);
@@ -128,6 +133,7 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     std::cout << " - scale type : " << m_scaleType << std::endl;
     std::cout << " - resolution type : " << m_resolType << std::endl;
     std::cout << " - MC/Data (1/0)   : " << m_isMC << std::endl;
+    std::cout << " - suffix : " << suffix << std::endl;
     std::cout << " - Ready? (1/0) " << m_isReady << std::endl;
 
     return;
