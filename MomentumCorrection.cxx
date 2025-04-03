@@ -31,7 +31,6 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     }
     m_CalibrationStyle = CalibrationStyle;
     if (CalibrationStyle == "Wmass") {
-
         m_alpha = Convert1DTo2D(m_file, "alpha");
         m_shift = Convert1DTo2D(m_file, "shift");
         m_aCalo = Convert1DTo2D(m_file, "aCalo");
@@ -40,15 +39,15 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
         m_s0Trk = Convert1DTo2D(m_file, "s0Trk");
         m_s1Trk = Convert1DTo2D(m_file, "s1Trk");
         m_s2Trk = Convert1DTo2D(m_file, "s2Trk");
-    } else if (CalibrationStyle == "MCP") {
+    } else if (CalibrationStyle.starts_with("MCP")) {
         m_alpha = (TH2D *)m_file->Get("alpha");
         m_shift = (TH2D *)m_file->Get("shift");
-        m_aCalo = (TH2D *)m_file->Get("aCalo");
-        m_bCalo = (TH2D *)m_file->Get("bCalo");
-        m_cCalo = (TH2D *)m_file->Get("cCalo");
         m_s0Trk = (TH2D *)m_file->Get("s0Trk");
         m_s1Trk = (TH2D *)m_file->Get("s1Trk");
         m_s2Trk = (TH2D *)m_file->Get("s2Trk");
+        m_alpha2nd = (TH2D *)m_file->Get("alpha_lvl2");
+        m_s1Trk2nd = (TH2D *)m_file->Get("s1Trk_lvl2");
+        m_s2Trk2nd = (TH2D *)m_file->Get("s2Trk_lvl2");
     } else if (CalibrationStyle == "ErrorScaling") {
         m_alpha = Convert1DTo2D(m_file, "SCALEBIAS");
         m_s1Trk = Convert1DTo2D(m_file, "RESSCALESCAT");
@@ -98,6 +97,7 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     }
 
     if (CalibrationStyle != "Wmass" && CalibrationStyle != "MCP" &&
+        CalibrationStyle != "MCP_eta" && CalibrationStyle != "MCP_etaphi" &&
         CalibrationStyle != "ErrorScaling" && CalibrationStyle != "Matrix") {
         std::cout << "Momentum Correction :: Calibration Style --> "
                   << CalibrationStyle
@@ -110,6 +110,7 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     std::cout << " - from file : " << file << std::endl;
     std::cout << " - found histograms : " << std::endl;
     std::cout << "     alpha : " << m_alpha << std::endl;
+    std::cout << "     alpha_lvl2 : " << m_alpha2nd << std::endl;
     std::cout << "     shift : " << m_shift << std::endl;
     std::cout << "     aCalo : " << m_aCalo << std::endl;
     std::cout << "     bCalo : " << m_bCalo << std::endl;
@@ -117,6 +118,8 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     std::cout << "     s0Trk : " << m_s0Trk << std::endl;
     std::cout << "     s1Trk : " << m_s1Trk << std::endl;
     std::cout << "     s2Trk : " << m_s2Trk << std::endl;
+    std::cout << "     s1Trk_lvl2 : " << m_s1Trk2nd << std::endl;
+    std::cout << "     s2Trk_lvl2 : " << m_s2Trk2nd << std::endl;
     std::cout << "     pCritTrk : " << m_pCritTrk << std::endl;
     std::cout << " - calibration style : " << CalibrationStyle << std::endl;
     std::cout << " - scale type : " << m_scaleType << std::endl;
@@ -146,8 +149,8 @@ double MomentumCorrection::getScale(double eta, double phi, VariationType var,
 
     int bin = halpha->FindBin(eta, phi);
 
-    // std::cout << " BIN " << eta << " " << bin <<  " / " << std::endl;
-    // halpha->GetBinCenter(binsyst) << " " << binsyst << std::endl;
+    // std::cout << " eta--> " << eta << "   " << " phi-->"  << phi << "  "  <<
+    // bin <<  " / " << std::endl;
 
     // correction defined as Edata = (1+alpha)*Emc; applied to data; systematics
     // on MC
@@ -182,7 +185,7 @@ double MomentumCorrection::getScale(double eta, double phi, VariationType var,
         }
 
         // correction defined as Edata = (1+alpha)*Emc; everything applied on MC
-    } else if (m_scaleType == MCRel && (m_CalibrationStyle == "MCP" ||
+    } else if (m_scaleType == MCRel && (m_CalibrationStyle.starts_with("MCP") ||
                                         m_CalibrationStyle == "ErrorScaling" ||
                                         m_CalibrationStyle == "Matrix")) {
 
@@ -276,6 +279,12 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
 
     double scale = getScale(eta, phi, var, binsyst);
     double shift = getShift(eta, phi, var, binsyst);
+    double scale2 = 0;
+    if (m_CalibrationStyle == "MCP_etaphi")
+        scale2 = getScale(eta, phi, var, binsyst,
+                          true);  // scale as a function of phi, to be applied
+                                  // as on top of eta
+
     if (m_CalibrationStyle == "Wmass") {
         if (m_scaleType == DataRel || DataAbs) {
             ptcorr = (pt - shift) / scale;
@@ -284,6 +293,9 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
         }
     } else {
         ptcorr = pt * scale;
+    }
+    if (m_CalibrationStyle == "MCP_etaphi") {
+        ptcorr = ptcorr * scale2;
     }
     return ptcorr;
 }
@@ -360,7 +372,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
                     s0 -= m_s0Trk->GetBinError(bin);
             }
         }
-        if (m_CalibrationStyle == "MCP") {
+        if (m_CalibrationStyle.starts_with("MCP")) {
             if (hs1Trk) {
                 int bin = hs1Trk->FindBin(eta, phi);
                 s1 = hs1Trk->GetBinContent(bin);
@@ -443,11 +455,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
         if (s1 > 0)
             sigma2 += pow(s1, 2);
         if (s2 > 0) {
-            if (m_CalibrationStyle == "Wmass" ||
-                m_CalibrationStyle == "ErrorScaling")
-                sigma2 += pow(s2 * pt, 2);
-            else if (m_CalibrationStyle == "MCP")
-                sigma2 += pow(s2 * pt / 1000, 2);
+            sigma2 += pow(s2 * pt, 2);
         }
     }
 
@@ -527,12 +535,19 @@ double MomentumCorrection::getResolutionCorrection(double pt, double eta,
     } else {
         m_rn = m_random->Gaus(0., 1.);
         double sigma = getResolution(pt, eta, phi, var, binsyst);
-        if (m_CalibrationStyle == "MCP")
+        if (m_CalibrationStyle.starts_with("MCP")) {
             ptcorr = pt / (1. + m_rn * sigma);
+            if (m_CalibrationStyle == "MCP_etaphi") {
+                double sigma2 = getResolution(pt, eta, phi, var, binsyst, true);
+                m_rn = m_random->Gaus(0., 1.);
+                ptcorr = ptcorr / (1. + m_rn * sigma2);
+            }
+        }
         if (m_CalibrationStyle == "Wmass" ||
             m_CalibrationStyle == "ErrorScaling" ||
             m_CalibrationStyle == "Matrix") {
             ptcorr = pt * (1. + m_rn * sigma);
+
             if (m_CalibrationStyle == "Matrix") {
                 double sigma2 = getResolution(pt, eta, phi, var, binsyst, true);
                 m_rn = m_random->Gaus(0., 1.);
