@@ -167,6 +167,7 @@ class MomentumCorrection {
     // for the matrix method
     TH2D* m_alpha2nd = NULL;
     TH2D* m_s1Trk2nd = NULL;
+    TH2D* m_s2Trk2nd = NULL;
     double m_factor = 1.;
 
     std::string m_CalibrationStyle;
