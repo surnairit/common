@@ -4,10 +4,14 @@
 
 #include "TH1.h"
 
-TH2D* HistUtils::Convert1DTo2D(TFile* file, std::string name) {
+TH2D* HistUtils::Convert1DTo2D(TFile* file, std::string name,
+                               std::string suffix) {
     if (!file || !file->IsOpen())
         return NULL;
-    TH1D* h1 = (TH1D*)file->Get(name.c_str());
+    std::string histname_suffix = name + "_" + suffix;
+    TH1D* h1 = (TH1D*)file->Get(histname_suffix.c_str());
+    if (!h1)
+        h1 = (TH1D*)file->Get(name.c_str());
     if (!h1)
         return NULL;
 

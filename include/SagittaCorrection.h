@@ -58,6 +58,7 @@ class SagittaCorrection {
     TH2D* m_uncOffset;
     bool m_applyOnData;
     TString m_CalibrationStyle;
+    bool m_isReady;
 
     // for converting GeV-1 or TeV-1 from the inputs to MeV-1
     float m_convfactor;

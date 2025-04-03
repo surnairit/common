@@ -61,7 +61,7 @@ class MomentumCorrection {
 
     void initialize(std::string file, ScaleCorrectionType stype,
                     ResolutionCorrectionType rtype, bool isMC,
-                    std::string name = "Wmass");
+                    std::string name = "Wmass", std::string suffix = "");
     void finalize();
 
     double getScale(double eta, double phi, VariationType var = Nominal,
