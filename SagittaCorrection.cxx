@@ -24,11 +24,14 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
         m_sagittaBias = Convert1DTo2D(m_file, histo_name_sagitta);
         m_uncOffset = Convert1DTo2D(m_file, histo_name_uncOffset);
         m_convfactor = 1e6;  // TeV-1 to MeV-1
-    } else if (CalibrationStyle == "MCP") {
+        m_CalibrationStyle = "Wmass";
+    } else if (CalibrationStyle == "MCP" || CalibrationStyle == "Matrix") {
         m_sagittaBias = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
         m_uncOffset = (TH2D *)m_file->Get(histo_name_uncOffset.c_str());
         m_convfactor = 1e3;  // GeV-1 to MeV-1
-    } else if (CalibrationStyle == "PseudoMass") {
+        m_CalibrationStyle = "MCP";
+    } else if (CalibrationStyle == "PseudoMass" ||
+               CalibrationStyle == "ErrorScaling") {
         TString filename_L1(File);
         filename_L1.ReplaceAll("etasag_L2", "etaphisag_L1");
         m_file_L1 = TFile::Open(filename_L1);
@@ -36,6 +39,7 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
         m_sagittaBias = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
         m_uncOffset = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
         m_convfactor = 1e3;  // GeV-1 to MeV-1
+        m_CalibrationStyle = "PseudoMass";
     } else {
         std::cout << "Sagitta Correction :: Calibration Style --> "
                   << CalibrationStyle
@@ -50,13 +54,12 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
     if (m_uncOffset == NULL) {
         std::cout << "Sagitta correction uncertainty histogram not found!"
                   << std::endl;
-        exit(10);
+        // exit(10);
     }
 
     m_isReady = true;
 
     m_applyOnData = applyOnData;
-    m_CalibrationStyle = CalibrationStyle;
 
     return;
 }
@@ -75,7 +78,7 @@ double SagittaCorrection::getSagittaBias(float eta, float phi, int step) {
                    m_sagittaBias_L1->FindBin(eta, phi)) /
                m_convfactor;
     else
-        return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta)) /
+        return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta, phi)) /
                m_convfactor;
 }
 

@@ -65,7 +65,7 @@ class MomentumCorrection {
     void finalize();
 
     double getScale(double eta, double phi, VariationType var = Nominal,
-                    int binsyst = -1) const;
+                    int binsyst = -1, bool step2 = false) const;
     double getShift(double eta, double phi, VariationType var = Nominal,
                     int binsyst = -1) const;
     double getScaleCorrection(double pt, double eta, double phi,
@@ -73,7 +73,8 @@ class MomentumCorrection {
                               int binsyst = -1) const;
 
     double getResolution(double pt, double eta, double phi,
-                         VariationType var = Nominal, int binsyst = -1) const;
+                         VariationType var = Nominal, int binsyst = -1,
+                         bool step2 = false) const;
     double getErrorScaleCorr(double pt, double eta, VariationType var = Nominal,
                              int binsyst = -1, double ptTrue = -1) const;
     double getResolutionCorrection(double pt, double eta, double phi,
@@ -86,9 +87,9 @@ class MomentumCorrection {
                                   int binsyst = -1) const;
 
     // Versions without phi
-    double getScale(double eta, VariationType var = Nominal,
-                    int binsyst = -1) const {
-        return getScale(eta, 0., var, binsyst);
+    double getScale(double eta, VariationType var = Nominal, int binsyst = -1,
+                    bool step2 = false) const {
+        return getScale(eta, 0., var, binsyst, step2);
     }
     double getShift(double eta, VariationType var = Nominal,
                     int binsyst = -1) const {
@@ -100,8 +101,8 @@ class MomentumCorrection {
         return getScaleCorrection(pt, eta, 0., var, binsyst);
     }
     double getResolution(double pt, double eta, VariationType var = Nominal,
-                         int binsyst = -1) const {
-        return getResolution(pt, eta, 0., var, binsyst);
+                         int binsyst = -1, bool step2 = false) const {
+        return getResolution(pt, eta, 0., var, binsyst, step2);
     }
     double getResolutionCorrection(double pt, double eta,
                                    VariationType var = Nominal,
@@ -164,6 +165,12 @@ class MomentumCorrection {
     int m_pCritTrkNbins = -1;
     TH2D* m_auxSigmaScatTrk = NULL;
     int m_auxSigmaScatTrkNbins = -1;
+
+    // for the matrix method
+    TH2D* m_alpha2nd = NULL;
+    TH2D* m_s1Trk2nd = NULL;
+    TH2D* m_s2Trk2nd = NULL;
+    double m_factor = 1.;
 
     std::string m_CalibrationStyle;
 
