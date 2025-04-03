@@ -60,208 +60,221 @@ class MiniTreeMakerCommon {
     bool tWZtop;
 
     // jets "just for fun"
-    std::vector<float> *jet_pt;
-    std::vector<float> *jet_eta;
-    std::vector<float> *jet_phi;
+    std::vector<float> *jet_pt = nullptr;
+    std::vector<float> *jet_eta = nullptr;
+    std::vector<float> *jet_phi = nullptr;
 
     // muon kinematics and variables
-    std::vector<std::vector<int> > *mu_trkSummType;
-    std::vector<std::vector<int> > *mu_trkMuonSummType;
-    std::vector<float> *mu_pt;
-    std::vector<float> *mu_uncalib_pt;
-    std::vector<float> *mu_idpt;
-    std::vector<float> *mu_uncalib_idpt;
-    std::vector<float> *mu_uncalib_ideta;
-    std::vector<float> *mu_uncalib_idphi;
-    std::vector<float> *mu_mspt;
-    std::vector<float> *mu_uncalib_mspt;
-    std::vector<float> *mu_uncalib_mseta;
-    std::vector<float> *mu_uncalib_msphi;
+    std::vector<std::vector<int> > *mu_trkSummType = nullptr;
+    std::vector<std::vector<int> > *mu_trkMuonSummType = nullptr;
+    std::vector<float> *mu_pt = nullptr;
+    std::vector<float> *mu_uncalib_pt = nullptr;
+    std::vector<float> *mu_idpt = nullptr;
+    std::vector<float> *mu_uncalib_idpt = nullptr;
+    std::vector<float> *mu_uncalib_ideta = nullptr;
+    std::vector<float> *mu_uncalib_idphi = nullptr;
+    std::vector<float> *mu_mspt = nullptr;
+    std::vector<float> *mu_uncalib_mspt = nullptr;
+    std::vector<float> *mu_uncalib_mseta = nullptr;
+    std::vector<float> *mu_uncalib_msphi = nullptr;
     // MB -- remove
-    /* std::vector<float> * mu_resolCB; */
-    /* std::vector<float> * mu_resolID; */
-    /* std::vector<float> * mu_resolMS; */
-    /* std::vector<float> * mu_scaleCB; */
-    /* std::vector<float> * mu_scaleID; */
-    /* std::vector<float> * mu_scaleMS; */
-    /* std::vector<float> * mu_elossMS; */
-    /* std::vector<float> * mu_weightID; */
-    /* std::vector<float> * mu_weightMS; */
-    std::vector<float> *mu_ptloss;
-    std::vector<float> *mu_eta;
-    std::vector<float> *mu_phi;
-    std::vector<float> *mu_charge;
-    std::vector<float> *mu_d0sig;
-    std::vector<float> *mu_d0;
-    std::vector<float> *mu_delta_z0;
-    std::vector<float> *mu_delta_z0sinth;
-    std::vector<float> *mu_id_d0;
-    std::vector<float> *mu_id_z0;
-    std::vector<float> *mu_id_phi;
-    std::vector<float> *mu_id_theta;
-    std::vector<float> *mu_id_qOverP;
-    std::vector<std::vector<float> > *mu_id_cov;
-    std::vector<float> *mu_id_delta_z0;
-    std::vector<float> *mu_id_delta_z0sinth;
-    std::vector<float> *mu_ms_d0;
-    std::vector<float> *mu_ms_z0;
-    std::vector<float> *mu_ms_phi;
-    std::vector<float> *mu_ms_theta;
-    std::vector<float> *mu_ms_qOverP;
-    std::vector<std::vector<float> > *mu_ms_cov;
-    std::vector<float> *mu_ms_delta_z0;
-    std::vector<float> *mu_ms_delta_z0sinth;
-    std::vector<std::map<std::string, float> >
-        *mu_isolation;  // string = e.g. ptvarcone30, topoetcone20 (13 TeV
-                        // analysis)
-    std::vector<int> *mu_author;
-    std::vector<int> *mu_type;
-    std::vector<bool> *mu_isTight;
-    std::vector<float> *mu_medium_recosf;
-    std::vector<float> *mu_medium_recodataeff;
-    std::vector<float> *mu_tight_recosf;
-    std::vector<float> *mu_ttvasf;
-    std::vector<float> *mu_isodataeff;
-    std::vector<float> *mu_isosf;
-    std::vector<float> *mu_trigsf;
-    std::vector<float> *mu_trigmceff;
-    std::vector<bool> *mu_trigMatch;
-    std::vector<bool> *mu_inrecoil;
-    std::vector<float> *mu_UECorr_pt;
-    std::vector<float> *mu_UECorr_eta;
-    std::vector<float> *mu_UECorr_phi;
-    std::vector<float> *mu_UECorr_m;
+    /* std::vector<float> * mu_resolCB = nullptr; */
+    /* std::vector<float> * mu_resolID = nullptr; */
+    /* std::vector<float> * mu_resolMS = nullptr; */
+    /* std::vector<float> * mu_scaleCB = nullptr; */
+    /* std::vector<float> * mu_scaleID = nullptr; */
+    /* std::vector<float> * mu_scaleMS = nullptr; */
+    /* std::vector<float> * mu_elossMS = nullptr; */
+    /* std::vector<float> * mu_weightID = nullptr; */
+    /* std::vector<float> * mu_weightMS = nullptr; */
+    std::vector<float> *mu_ptloss = nullptr;
+    std::vector<float> *mu_eta = nullptr;
+    std::vector<float> *mu_phi = nullptr;
+    std::vector<float> *mu_charge = nullptr;
+    std::vector<float> *mu_d0sig = nullptr;
+    std::vector<float> *mu_d0 = nullptr;
+    std::vector<float> *mu_delta_z0 = nullptr;
+    std::vector<float> *mu_delta_z0sinth = nullptr;
+    std::vector<float> *mu_id_d0 = nullptr;
+    std::vector<float> *mu_id_z0 = nullptr;
+    std::vector<float> *mu_id_phi = nullptr;
+    std::vector<float> *mu_id_theta = nullptr;
+    std::vector<float> *mu_id_qOverP = nullptr;
+    std::vector<std::vector<float> > *mu_id_cov = nullptr;
+    std::vector<float> *mu_id_delta_z0 = nullptr;
+    std::vector<float> *mu_id_delta_z0sinth = nullptr;
+    std::vector<float> *mu_ms_d0 = nullptr;
+    std::vector<float> *mu_ms_z0 = nullptr;
+    std::vector<float> *mu_ms_phi = nullptr;
+    std::vector<float> *mu_ms_theta = nullptr;
+    std::vector<float> *mu_ms_qOverP = nullptr;
+    std::vector<std::vector<float> > *mu_ms_cov = nullptr;
+    std::vector<float> *mu_ms_delta_z0 = nullptr;
+    std::vector<float> *mu_ms_delta_z0sinth = nullptr;
+    std::vector<std::map<std::string, float> > *mu_isolation =
+        nullptr;  // string = e.g. ptvarcone30, topoetcone20 (13 TeV
+                  // analysis)
+    std::vector<int> *mu_author = nullptr;
+    std::vector<int> *mu_type = nullptr;
+    std::vector<bool> *mu_isTight = nullptr;
+    std::vector<float> *mu_medium_recosf = nullptr;
+    std::vector<float> *mu_medium_recodataeff = nullptr;
+    std::vector<float> *mu_tight_recosf = nullptr;
+    std::vector<float> *mu_ttvasf = nullptr;
+    std::vector<float> *mu_isodataeff = nullptr;
+    std::vector<float> *mu_isosf = nullptr;
+    std::vector<float> *mu_trigsf = nullptr;
+    std::vector<float> *mu_trigmceff = nullptr;
+    std::vector<bool> *mu_trigMatch = nullptr;
+    std::vector<bool> *mu_inrecoil = nullptr;
+    std::vector<float> *mu_UECorr_pt = nullptr;
+    std::vector<float> *mu_UECorr_eta = nullptr;
+    std::vector<float> *mu_UECorr_phi = nullptr;
+    std::vector<float> *mu_UECorr_m = nullptr;
 
     // muon systematics
-    std::vector<std::map<std::string, float> > *mu_syspt_vec;
-    std::vector<std::map<std::string, float> > *mu_sysidpt_vec;
-    std::vector<std::map<std::string, float> > *mu_systtvasf_vec;
-    std::vector<std::map<std::string, float> > *mu_sys_medium_recosf_vec;
-    std::vector<std::map<std::string, float> > *mu_sys_medium_recodataeff_vec;
-    std::vector<std::map<std::string, float> > *mu_sys_tight_recosf_vec;
-    std::vector<std::map<std::string, float> > *mu_sysisosf_vec;
-    std::vector<std::map<std::string, float> > *mu_sysisodataeff_vec;
-    std::vector<std::map<std::string, float> > *mu_systrigsf_vec;
-    std::vector<std::map<std::string, float> > *mu_systrigmceff_vec;
+    std::vector<std::map<std::string, float> > *mu_syspt_vec = nullptr;
+    std::vector<std::map<std::string, float> > *mu_sysidpt_vec = nullptr;
+    std::vector<std::map<std::string, float> > *mu_systtvasf_vec = nullptr;
+    std::vector<std::map<std::string, float> > *mu_sys_medium_recosf_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *mu_sys_medium_recodataeff_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *mu_sys_tight_recosf_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *mu_sysisosf_vec = nullptr;
+    std::vector<std::map<std::string, float> > *mu_sysisodataeff_vec = nullptr;
+    std::vector<std::map<std::string, float> > *mu_systrigsf_vec = nullptr;
+    std::vector<std::map<std::string, float> > *mu_systrigmceff_vec = nullptr;
 
     // electron kinematics and variables
-    std::vector<float> *el_pt;
-    std::vector<float> *el_uncalib_pt;
+    std::vector<float> *el_pt = nullptr;
+    std::vector<float> *el_uncalib_pt = nullptr;
     // MB -- remove
-    /* std::vector<float> * el_resol; */
-    std::vector<float> *el_eta;
-    std::vector<float> *el_phi;
-    std::vector<float> *el_qOverP;
-    std::vector<float> *el_charge;
-    std::vector<float> *el_d0sig;
-    std::vector<float> *el_d0;
-    std::vector<float> *el_delta_z0;
-    std::vector<float> *el_delta_z0sinth;
-    std::vector<std::map<std::string, float> >
-        *el_isolation;  // string = e.g. ptvarcone20, topoetcone20 (13 TeV
-                        // analysis)
-    std::vector<bool> *el_isTight;
-    std::vector<bool> *el_isMedium;
-    std::vector<float> *el_recosf;
-    std::vector<float> *el_loose_idsf;
-    std::vector<float> *el_medium_idsf;
-    std::vector<float> *el_tight_idsf;
-    std::vector<float> *el_loose_isosf;
-    std::vector<float> *el_medium_isosf;
-    std::vector<float> *el_tight_isosf;
-    std::vector<float> *el_loose_trigsf;
-    std::vector<float> *el_loose_trigmceff;
-    std::vector<float> *el_medium_trigsf;
-    std::vector<float> *el_medium_trigmceff;
-    std::vector<float> *el_tight_trigsf;
-    std::vector<float> *el_tight_trigmceff;
-    std::vector<bool> *el_trigMatch;
-    std::vector<bool> *el_inrecoil;
-    std::vector<float> *el_UECorr_pt;
-    std::vector<float> *el_UECorr_eta;
-    std::vector<float> *el_UECorr_phi;
-    std::vector<float> *el_UECorr_m;
-    std::vector<bool> *el_inrecoil_loose;
-    std::vector<bool> *el_inrecoil_medium;
-    std::vector<float> *fwdel_pt;
-    std::vector<float> *fwdel_eta;
-    std::vector<float> *fwdel_phi;
+    /* std::vector<float> * el_resol = nullptr; */
+    std::vector<float> *el_eta = nullptr;
+    std::vector<float> *el_phi = nullptr;
+    std::vector<float> *el_qOverP = nullptr;
+    std::vector<float> *el_charge = nullptr;
+    std::vector<float> *el_d0sig = nullptr;
+    std::vector<float> *el_d0 = nullptr;
+    std::vector<float> *el_delta_z0 = nullptr;
+    std::vector<float> *el_delta_z0sinth = nullptr;
+    std::vector<std::map<std::string, float> > *el_isolation =
+        nullptr;  // string = e.g. ptvarcone20, topoetcone20 (13 TeV
+                  // analysis)
+    std::vector<bool> *el_isTight = nullptr;
+    std::vector<bool> *el_isMedium = nullptr;
+    std::vector<float> *el_recosf = nullptr;
+    std::vector<float> *el_loose_idsf = nullptr;
+    std::vector<float> *el_medium_idsf = nullptr;
+    std::vector<float> *el_tight_idsf = nullptr;
+    std::vector<float> *el_loose_isosf = nullptr;
+    std::vector<float> *el_medium_isosf = nullptr;
+    std::vector<float> *el_tight_isosf = nullptr;
+    std::vector<float> *el_loose_trigsf = nullptr;
+    std::vector<float> *el_loose_trigmceff = nullptr;
+    std::vector<float> *el_medium_trigsf = nullptr;
+    std::vector<float> *el_medium_trigmceff = nullptr;
+    std::vector<float> *el_tight_trigsf = nullptr;
+    std::vector<float> *el_tight_trigmceff = nullptr;
+    std::vector<bool> *el_trigMatch = nullptr;
+    std::vector<bool> *el_inrecoil = nullptr;
+    std::vector<float> *el_UECorr_pt = nullptr;
+    std::vector<float> *el_UECorr_eta = nullptr;
+    std::vector<float> *el_UECorr_phi = nullptr;
+    std::vector<float> *el_UECorr_m = nullptr;
+    std::vector<bool> *el_inrecoil_loose = nullptr;
+    std::vector<bool> *el_inrecoil_medium = nullptr;
+    std::vector<float> *fwdel_pt = nullptr;
+    std::vector<float> *fwdel_eta = nullptr;
+    std::vector<float> *fwdel_phi = nullptr;
 
     // electron systematics
-    std::vector<std::map<std::string, float> > *el_syspt_vec;
-    std::vector<std::map<std::string, float> > *el_sysrecosf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_loose_idsf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_loose_isosf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_loose_trigsf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_loose_trigmceff_vec;
-    std::vector<std::map<std::string, float> > *el_sys_medium_idsf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_medium_isosf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_medium_trigsf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_medium_trigmceff_vec;
-    std::vector<std::map<std::string, float> > *el_sys_tight_trigsf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_tight_trigmceff_vec;
-    std::vector<std::map<std::string, float> > *el_sys_tight_idsf_vec;
-    std::vector<std::map<std::string, float> > *el_sys_tight_isosf_vec;
+    std::vector<std::map<std::string, float> > *el_syspt_vec = nullptr;
+    std::vector<std::map<std::string, float> > *el_sysrecosf_vec = nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_loose_idsf_vec = nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_loose_isosf_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_loose_trigsf_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_loose_trigmceff_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_medium_idsf_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_medium_isosf_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_medium_trigsf_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_medium_trigmceff_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_tight_trigsf_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_tight_trigmceff_vec =
+        nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_tight_idsf_vec = nullptr;
+    std::vector<std::map<std::string, float> > *el_sys_tight_isosf_vec =
+        nullptr;
 
     // recoil variables
-    std::map<std::string, float> *u_pt;
-    std::map<std::string, float> *u_phi;
-    std::map<std::string, float> *u_sumet;
+    std::map<std::string, float> *u_pt = nullptr;
+    std::map<std::string, float> *u_phi = nullptr;
+    std::map<std::string, float> *u_sumet = nullptr;
     int el_loose_u_ncones_removed;
     int el_medium_u_ncones_removed;
     int u_nPFO_charged;
     int u_nPFO_neutral;
-    std::vector<float> *incl_mu_pt;
-    std::vector<float> *incl_mu_idpt;
-    std::vector<float> *incl_mu_ptloss;
-    std::vector<float> *incl_mu_eta;
-    std::vector<float> *incl_mu_phi;
-    std::vector<float> *incl_mu_d0sig;
-    std::vector<float> *incl_mu_d0;
-    std::vector<float> *incl_mu_delta_z0;
-    std::vector<float> *incl_mu_delta_z0sinth;
+    std::vector<float> *incl_mu_pt = nullptr;
+    std::vector<float> *incl_mu_idpt = nullptr;
+    std::vector<float> *incl_mu_ptloss = nullptr;
+    std::vector<float> *incl_mu_eta = nullptr;
+    std::vector<float> *incl_mu_phi = nullptr;
+    std::vector<float> *incl_mu_d0sig = nullptr;
+    std::vector<float> *incl_mu_d0 = nullptr;
+    std::vector<float> *incl_mu_delta_z0 = nullptr;
+    std::vector<float> *incl_mu_delta_z0sinth = nullptr;
 
     // truth variables
     // truth recoil
-    std::map<std::string, float> *tu_pt;
-    std::map<std::string, float> *tu_phi;
-    std::map<std::string, float> *tu_sumet;
+    std::map<std::string, float> *tu_pt = nullptr;
+    std::map<std::string, float> *tu_phi = nullptr;
+    std::map<std::string, float> *tu_sumet = nullptr;
     // truth leptons
-    std::vector<float> *tlep_dressed_pt;
-    std::vector<float> *tlep_dressed_eta;
-    std::vector<float> *tlep_dressed_phi;
-    std::vector<float> *tlep_dressed_e;
-    std::vector<int> *tlep_dressed_pdgId;
-    std::vector<float> *tlep_bare_pt;
-    std::vector<float> *tlep_bare_eta;
-    std::vector<float> *tlep_bare_phi;
-    std::vector<float> *tlep_bare_e;
-    std::vector<int> *tlep_bare_pdgId;
-    std::vector<float> *tlep_born_pt;
-    std::vector<float> *tlep_born_eta;
-    std::vector<float> *tlep_born_phi;
-    std::vector<float> *tlep_born_e;
-    std::vector<int> *tlep_born_pdgId;
-    std::vector<float> *tneutrino_pt;
-    std::vector<float> *tneutrino_eta;
-    std::vector<float> *tneutrino_phi;
-    std::vector<float> *tneutrino_e;
-    std::vector<int> *tneutrino_pdgId;
-    std::vector<float> *tbornneutrino_pt;
-    std::vector<float> *tbornneutrino_eta;
-    std::vector<float> *tbornneutrino_phi;
-    std::vector<float> *tbornneutrino_e;
-    std::vector<int> *tbornneutrino_pdgId;
+    std::vector<float> *tlep_dressed_pt = nullptr;
+    std::vector<float> *tlep_dressed_eta = nullptr;
+    std::vector<float> *tlep_dressed_phi = nullptr;
+    std::vector<float> *tlep_dressed_e = nullptr;
+    std::vector<int> *tlep_dressed_pdgId = nullptr;
+    std::vector<float> *tlep_bare_pt = nullptr;
+    std::vector<float> *tlep_bare_eta = nullptr;
+    std::vector<float> *tlep_bare_phi = nullptr;
+    std::vector<float> *tlep_bare_e = nullptr;
+    std::vector<int> *tlep_bare_pdgId = nullptr;
+    std::vector<float> *tlep_born_pt = nullptr;
+    std::vector<float> *tlep_born_eta = nullptr;
+    std::vector<float> *tlep_born_phi = nullptr;
+    std::vector<float> *tlep_born_e = nullptr;
+    std::vector<int> *tlep_born_pdgId = nullptr;
+    std::vector<float> *tneutrino_pt = nullptr;
+    std::vector<float> *tneutrino_eta = nullptr;
+    std::vector<float> *tneutrino_phi = nullptr;
+    std::vector<float> *tneutrino_e = nullptr;
+    std::vector<int> *tneutrino_pdgId = nullptr;
+    std::vector<float> *tbornneutrino_pt = nullptr;
+    std::vector<float> *tbornneutrino_eta = nullptr;
+    std::vector<float> *tbornneutrino_phi = nullptr;
+    std::vector<float> *tbornneutrino_e = nullptr;
+    std::vector<int> *tbornneutrino_pdgId = nullptr;
     // truth photons
-    std::vector<float> *tphoton_pt;
-    std::vector<float> *tphoton_eta;
-    std::vector<float> *tphoton_phi;
-    std::vector<float> *tphoton_e;
+    std::vector<float> *tphoton_pt = nullptr;
+    std::vector<float> *tphoton_eta = nullptr;
+    std::vector<float> *tphoton_phi = nullptr;
+    std::vector<float> *tphoton_e = nullptr;
     // truth jets
-    std::vector<float> *tjet_pt;
-    std::vector<float> *tjet_eta;
-    std::vector<float> *tjet_phi;
-    std::vector<float> *tjet_e;
+    std::vector<float> *tjet_pt = nullptr;
+    std::vector<float> *tjet_eta = nullptr;
+    std::vector<float> *tjet_phi = nullptr;
+    std::vector<float> *tjet_e = nullptr;
     // truth boson
     float tboson_pt;
     float tboson_eta;
