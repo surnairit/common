@@ -5,7 +5,12 @@
 
 SagittaCorrection::SagittaCorrection() {}
 
-SagittaCorrection::~SagittaCorrection() {}
+SagittaCorrection::~SagittaCorrection() {
+    if (m_file && m_file->IsOpen())
+        m_file->Close();
+    if (m_file_L1 && m_file_L1->IsOpen())
+        m_file_L1->Close();
+}
 
 using namespace HistUtils;
 
