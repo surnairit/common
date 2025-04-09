@@ -10,7 +10,10 @@ using namespace HistUtils;
 MomentumCorrection::MomentumCorrection() {}
 
 MomentumCorrection::~MomentumCorrection() {
-    delete m_random;
+    if (m_random)
+        delete m_random;
+    if (m_file && m_file->IsOpen())
+        m_file->Close();
 }
 
 void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,

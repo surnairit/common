@@ -135,7 +135,7 @@ class MomentumCorrection {
     bool isReady() const { return m_isReady; }
 
    private:
-    TFile* m_file;
+    TFile* m_file = NULL;
 
     TH2D* m_alpha = NULL;
     TH2D* m_alpha_up = NULL;
@@ -177,7 +177,7 @@ class MomentumCorrection {
     ScaleCorrectionType m_scaleType;
     ResolutionCorrectionType m_resolType;
 
-    TRandom3* m_random;
+    TRandom3* m_random = NULL;
     double m_rn;
 
     bool m_isMC;
