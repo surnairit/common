@@ -51,7 +51,7 @@ TLorentzVector WeakModeCorrection::correct(const TLorentzVector &l_uncor) {
     double etal = l_uncor.Eta();
 
     // the sign of the correction depends on whether we correct data or MC
-    double pm = m_applyOnData ? 1. : -1.;
+    double pm = m_applyOnData ? -1. : 1.;
 
     // find the eta of the muon and get the correction
     // NB: corrections are derived in J/psi rapidity
