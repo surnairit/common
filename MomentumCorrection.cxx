@@ -556,17 +556,9 @@ double MomentumCorrection::getResolutionCorrection(double pt, double eta,
                 m_rn = m_random->Gaus(0., 1.);
                 ptcorr = ptcorr / (1. + m_rn * sigma2);
             }
-        }
-        if (m_CalibrationStyle == "Wmass" ||
-            m_CalibrationStyle == "ErrorScaling" ||
-            m_CalibrationStyle == "Matrix") {
+        } else if (m_CalibrationStyle == "Wmass" ||
+                   m_CalibrationStyle == "ErrorScaling") {
             ptcorr = pt * (1. + m_rn * sigma);
-
-            if (m_CalibrationStyle == "Matrix") {
-                double sigma2 = getResolution(pt, eta, phi, var, binsyst, true);
-                m_rn = m_random->Gaus(0., 1.);
-                ptcorr = pt * (1. * m_rn * sigma2);
-            }
         }
     }
     return ptcorr;
