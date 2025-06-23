@@ -406,6 +406,9 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
                     else if (var == s2Down)
                         s2 = m_s2Trk_down->GetBinContent(bin);
                 }
+
+                // convert to MeV-1
+                s2 = s2 * 1e-3;
             }
         }
         if (m_CalibrationStyle == "Wmass" || m_CalibrationStyle == "Matrix") {

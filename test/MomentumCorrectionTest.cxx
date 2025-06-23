@@ -46,6 +46,7 @@ int main(int argc, const char** argv) {
                                    : MomentumCorrection::MCRel);
     MomentumCorrection::ResolutionCorrectionType rtype =
         MomentumCorrection::ResolutionCorrectionType::Tracker;
+    int seed = conf.GetValue("seed", -1);
 
     MomentumCorrection tool;
     cout << "tool.initialize(" << corrfile << ", " << stype << ", " << rtype
@@ -65,7 +66,8 @@ int main(int argc, const char** argv) {
     cout << "getErrorScaleCorr: "
          << tool.getErrorScaleCorr(pt, eta, var, binsyst, ptTrue) << endl;
     cout << "getResolutionCorrection: "
-         << tool.getResolutionCorrection(pt, eta, phi, var, binsyst, 42, ptTrue)
+         << tool.getResolutionCorrection(pt, eta, phi, var, binsyst, seed,
+                                         ptTrue)
          << endl;
     cout << "getSystVariationWeight: "
          << tool.getSystVariationWeight(pt, eta, phi, var, binsyst) << endl;
