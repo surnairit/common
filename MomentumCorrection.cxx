@@ -298,7 +298,7 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
                           true);  // scale as a function of phi, to be applied
                                   // as on top of eta
 
-    if (m_CalibrationStyle == "Wmass") {
+    if (m_CalibrationStyle == "Wmass" || m_CalibrationStyle == "ErrorScaling") {
         if (m_scaleType == DataRel || DataAbs) {
             ptcorr = (pt - shift) / scale;
         } else if (m_scaleType == MCRel || m_scaleType == MCAbs) {
