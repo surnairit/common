@@ -1,5 +1,5 @@
 #ifndef WEAKMODECORRECTION_H
-#define WEAKMODEOCRRECTION_H
+#define WEAKMODECORRECTION_H
 
 #include <string>
 
