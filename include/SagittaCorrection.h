@@ -53,7 +53,7 @@ class SagittaCorrection {
 
    private:
     TFile *m_file = NULL, *m_file_L1 = NULL;
-    TH1D* m_sagittaBias_L1;
+    TH1D* m_sagittaBias_L2;
     TH2D* m_sagittaBias;
     TH2D* m_uncOffset;
     bool m_applyOnData;
