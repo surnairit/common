@@ -40,9 +40,9 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
         TString filename_L1(File);
         filename_L1.ReplaceAll("etasag_L2", "etaphisag_L1");
         m_file_L1 = TFile::Open(filename_L1);
-        m_sagittaBias_L1 = (TH1D *)m_file_L1->Get(histo_name_sagitta.c_str());
-        m_sagittaBias = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
-        m_uncOffset = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
+        m_sagittaBias_L2 = (TH1D *)m_file->Get(histo_name_sagitta.c_str());
+        m_sagittaBias = (TH2D *)m_file_L1->Get(histo_name_sagitta.c_str());
+        m_uncOffset = (TH2D *)m_file_L1->Get(histo_name_sagitta.c_str());
         m_convfactor = 1e3;  // GeV-1 to MeV-1
         m_CalibrationStyle = "PseudoMass";
     } else {
@@ -78,11 +78,14 @@ void SagittaCorrection::finalize() {
 }
 
 double SagittaCorrection::getSagittaBias(float eta, float phi, int step) {
-    if (m_CalibrationStyle == "PseudoMass" && step == 1)
-        return m_sagittaBias_L1->GetBinContent(
-                   m_sagittaBias_L1->FindBin(eta, phi)) /
-               m_convfactor;
-    else
+    if (m_CalibrationStyle == "PseudoMass" && step == 2) {
+        if (m_sagittaBias_L2)
+            return m_sagittaBias_L2->GetBinContent(
+                       m_sagittaBias_L2->FindBin(eta, phi)) /
+                   m_convfactor;
+        else
+            return 0.;
+    } else
         return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta, phi)) /
                m_convfactor;
 }
