@@ -68,6 +68,7 @@ class MomentumCorrection {
                     int binsyst = -1, bool step2 = false) const;
     double getShift(double eta, double phi, VariationType var = Nominal,
                     int binsyst = -1) const;
+    double getEloss(double eta, bool dosyst = false) const;
     double getScaleCorrection(double pt, double eta, double phi,
                               VariationType var = Nominal,
                               int binsyst = -1) const;
@@ -76,11 +77,12 @@ class MomentumCorrection {
                          VariationType var = Nominal, int binsyst = -1,
                          bool step2 = false) const;
     double getErrorScaleCorr(double pt, double eta, VariationType var = Nominal,
-                             int binsyst = -1, double ptTrue = -1) const;
+                             int binsyst = -1, double ptTrue = -1,
+                             double pTrue = -1) const;
     double getResolutionCorrection(double pt, double eta, double phi,
                                    VariationType var = Nominal,
                                    int binsyst = -1, int seed = -1,
-                                   double ptTrue = -1);
+                                   double ptTrue = -1, double pTrue = -1);
 
     double getSystVariationWeight(double pt, double eta, double phi,
                                   VariationType var = Nominal,
@@ -161,16 +163,24 @@ class MomentumCorrection {
     TH2D* m_s2Trk_up = NULL;
     TH2D* m_s2Trk_down = NULL;
     int m_s2TrkNbins = -1;
+
+    // for the matrix method
+    TH2D* m_alpha2nd = NULL;
+    TH2D* m_alpha2nd_up = NULL;
+    TH2D* m_s1Trk2nd = NULL;
+    TH2D* m_s2Trk2nd = NULL;
+    double m_factor = 1.;
+
+    // for the ErrorScaling method
+    TFile* m_file_data_l4 = NULL;
+    TFile* m_file_mc_l4 = NULL;
+    TH2D* m_eloss_l4 = NULL;
+    TH2D* m_eloss_l4_syst = NULL;
     TH2D* m_pCritTrk = NULL;
     int m_pCritTrkNbins = -1;
     TH2D* m_auxSigmaScatTrk = NULL;
     int m_auxSigmaScatTrkNbins = -1;
-
-    // for the matrix method
-    TH2D* m_alpha2nd = NULL;
-    TH2D* m_s1Trk2nd = NULL;
-    TH2D* m_s2Trk2nd = NULL;
-    double m_factor = 1.;
+    bool m_dosyst = false;
 
     std::string m_CalibrationStyle;
 

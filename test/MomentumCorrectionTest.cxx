@@ -56,9 +56,10 @@ int main(int argc, const char** argv) {
     cout << "getScale: " << tool.getScale(eta, phi, var, binsyst) << endl;
     cout << "getScale (step 2): " << tool.getScale(eta, phi, var, binsyst, true)
          << endl;
+    cout << "getEloss: " << tool.getEloss(eta) << endl;
     cout << "getShift: " << tool.getShift(eta, phi, var, binsyst) << endl;
     cout << "getScaleCorrection: "
-         << tool.getScaleCorrection(pt, eta, var, binsyst) << endl;
+         << tool.getScaleCorrection(pt, eta, phi, var, binsyst) << endl;
     cout << "getResolution: " << tool.getResolution(pt, eta, phi, var, binsyst)
          << endl;
     cout << "getResolution (step 2): "
