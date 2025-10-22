@@ -3,6 +3,8 @@
 
 #include "include/SagittaCorrection.h"
 
+#include <cmath>
+
 SagittaCorrection::SagittaCorrection() {}
 
 SagittaCorrection::~SagittaCorrection() {
@@ -78,16 +80,22 @@ void SagittaCorrection::finalize() {
 }
 
 double SagittaCorrection::getSagittaBias(float eta, float phi, int step) {
+    // PseudoMass for mZ uses p instead of pt: need to compute the corresponding
+    // factor
+    float etafactor = 1.;
+    if (m_CalibrationStyle == "PseudoMass")
+        etafactor = std::cosh(eta);
+
     if (m_CalibrationStyle == "PseudoMass" && step == 2) {
         if (m_sagittaBias_L2)
             return m_sagittaBias_L2->GetBinContent(
-                       m_sagittaBias_L2->FindBin(eta, phi)) /
-                   m_convfactor;
+                       m_sagittaBias_L2->FindBin(eta, phi)) *
+                   etafactor / m_convfactor;
         else
             return 0.;
     } else
-        return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta, phi)) /
-               m_convfactor;
+        return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta, phi)) *
+               etafactor / m_convfactor;
 }
 
 float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
@@ -206,7 +214,7 @@ float SagittaCorrection::applyCorrection(float pt, int charge, float deltaS,
             return pt * (1. - deltaS * charge * pt);
         else {  // PseudoMass
             double pt_L1 = pt / (1. + deltaS_L1 * charge * pt);
-            return pt_L1 / (1. + deltaS * charge * pt);
+            return pt_L1 / (1. + deltaS * charge * pt_L1);
         }
     } else {
         if (m_CalibrationStyle == "MCP")
@@ -215,7 +223,7 @@ float SagittaCorrection::applyCorrection(float pt, int charge, float deltaS,
             return pt / (1. - deltaS * charge * pt);
         else {  // PseudoMass
             double pt_L1 = pt * (1. + deltaS_L1 * charge * pt);
-            return pt_L1 * (1. + deltaS * charge * pt);
+            return pt_L1 * (1. + deltaS * charge * pt_L1);
         }
     }
 }

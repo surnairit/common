@@ -53,7 +53,7 @@ int main(int argc, const char** argv) {
                     applyOnData);
 
     cout << "getSagittaBias: " << tool.getSagittaBias(eta, phi) << endl;
-    cout << "getSagittaBias (step 2): " << tool.getSagittaBias(eta, phi, 1)
+    cout << "getSagittaBias (step 2): " << tool.getSagittaBias(eta, phi, 2)
          << endl;
     cout << "getSagittaCorrection: "
          << tool.getSagittaCorrection(pt, eta, phi, charge, isMC, var, binsyst)

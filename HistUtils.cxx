@@ -8,12 +8,19 @@ TH2D* HistUtils::Convert1DTo2D(TFile* file, std::string name,
                                std::string suffix) {
     if (!file || !file->IsOpen())
         return NULL;
-    std::string histname_suffix = name + "_" + suffix;
+    std::string histname_suffix = (suffix != "") ? name + "_" + suffix : name;
     TH1D* h1 = (TH1D*)file->Get(histname_suffix.c_str());
-    if (!h1)
+    if (!h1) {
+        std::cerr << "Could not find " << histname_suffix << " in file "
+                  << file->GetName() << ", falling back to " << name
+                  << std::endl;
         h1 = (TH1D*)file->Get(name.c_str());
-    if (!h1)
+    }
+    if (!h1) {
+        std::cerr << "Could not find " << name << " in file " << file->GetName()
+                  << ", returning a null pointer." << std::endl;
         return NULL;
+    }
 
     // Create a 2D histogram with 1 bin in the Y-axis
     TH2D* h2 = NULL;
@@ -21,15 +28,17 @@ TH2D* HistUtils::Convert1DTo2D(TFile* file, std::string name,
     const TArrayD* xbins = h1->GetXaxis()->GetXbins();
     int nbinsX = xbins->GetSize() - 1;
     if (nbinsX > 0) {
-        h2 = new TH2D("h2", "2D Histogram with one Y bin", nbinsX,
-                      xbins->GetArray(), 1, -4, 4);
+        h2 = new TH2D(std::string(name + "_2D").c_str(),
+                      "2D Histogram with one Y bin", nbinsX, xbins->GetArray(),
+                      1, -4, 4);
     } else {  // fixed bin size
         nbinsX = h1->GetNbinsX();
         double xMin = h1->GetXaxis()->GetXmin();
         double xMax = h1->GetXaxis()->GetXmax();
 
-        h2 = new TH2D("h2", "2D Histogram with one Y bin", nbinsX, xMin, xMax,
-                      1, -4, 4);
+        h2 = new TH2D(std::string(name + "_2D").c_str(),
+                      "2D Histogram with one Y bin", nbinsX, xMin, xMax, 1, -4,
+                      4);
     }
 
     // Fill the 2D histogram with the content of the 1D histogram
