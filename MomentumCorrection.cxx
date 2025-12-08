@@ -75,8 +75,8 @@ void MomentumCorrection::initialize(string file, ScaleCorrectionType stype,
         }
         if (m_file_mc_l4 == NULL) {
             cout << "Calibration file " << file_mc_l4
-                 << " not found! Using instead " << file << endl;
-            m_file_mc_l4 = TFile::Open(file.c_str());
+                 << " not found! Using instead " << file_data_l4 << endl;
+            m_file_mc_l4 = TFile::Open(file_data_l4);
         }
 
         // read the histos
