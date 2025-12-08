@@ -5,6 +5,8 @@
 
 #include <cmath>
 
+#include "include/HistUtils.h"
+
 SagittaCorrection::SagittaCorrection() {}
 
 SagittaCorrection::~SagittaCorrection() {
@@ -44,7 +46,7 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
         m_file_L1 = TFile::Open(filename_L1);
         m_sagittaBias_L2 = (TH1D *)m_file->Get(histo_name_sagitta.c_str());
         m_sagittaBias = (TH2D *)m_file_L1->Get(histo_name_sagitta.c_str());
-        m_uncOffset = (TH2D *)m_file_L1->Get(histo_name_sagitta.c_str());
+        m_uncOffset = Convert1DTo2D(m_file, histo_name_uncOffset, "");
         m_convfactor = 1e3;  // GeV-1 to MeV-1
         m_CalibrationStyle = "PseudoMass";
     } else {
@@ -79,7 +81,8 @@ void SagittaCorrection::finalize() {
     return;
 }
 
-double SagittaCorrection::getSagittaBias(float eta, float phi, int step) {
+double SagittaCorrection::getSagittaBias(float eta, float phi, int step,
+                                         bool forsyst) {
     // PseudoMass for mZ uses p instead of pt: need to compute the corresponding
     // factor
     float etafactor = 1.;
@@ -87,15 +90,20 @@ double SagittaCorrection::getSagittaBias(float eta, float phi, int step) {
         etafactor = std::cosh(eta);
 
     if (m_CalibrationStyle == "PseudoMass" && step == 2) {
-        if (m_sagittaBias_L2)
+        if (!forsyst && m_sagittaBias_L2)
             return m_sagittaBias_L2->GetBinContent(
-                       m_sagittaBias_L2->FindBin(eta, phi)) *
+                       m_sagittaBias_L2->FindBin(eta)) *
+                   etafactor / m_convfactor;
+        else if (forsyst && m_uncOffset)
+            return m_uncOffset->GetBinContent(m_uncOffset->FindBin(eta, phi)) *
                    etafactor / m_convfactor;
         else
             return 0.;
-    } else
-        return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta, phi)) *
+    } else {
+        TH2D *h_sagbias = forsyst ? m_uncOffset : m_sagittaBias;
+        return h_sagbias->GetBinContent(h_sagbias->FindBin(eta, phi)) *
                etafactor / m_convfactor;
+    }
 }
 
 float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
@@ -103,7 +111,7 @@ float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
                                               VariationType var, int binsyst) {
     // std::cout<<"Apply On Data " << m_applyOnData << std::endl;
     int bin = m_sagittaBias->FindBin(eta, phi);
-    float deltaS = 0, deltaS_L1 = 0;
+    float deltaS = 0., deltaS_L1 = 0., deltaS_nominal = 0.;
 
     if (m_CalibrationStyle != "PseudoMass")  // MCP or Wmass
         deltaS = getSagittaBias(eta, phi);
@@ -130,21 +138,31 @@ float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
                 deltaS -= m_sagittaBias->GetBinError(bin) / m_convfactor;
             return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
         }
-    } else if (isMC && m_applyOnData) {  // NOT YET WORKING FOR PSEUDOMASS
+    } else if (isMC && m_applyOnData) {
+        if (m_CalibrationStyle != "PseudoMass")  // MCP or Wmass
+            deltaS_nominal = getSagittaBias(eta, phi);
+        else
+            deltaS_nominal =
+                getSagittaBias(eta, phi, 2);  // no syst for L1 correction
+
         if (var == Nominal)
             return pt;
         else if (var == OffsetUp) {
-            deltaS = m_uncOffset->GetBinContent(bin) / m_convfactor;
-            return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
+            deltaS = getSagittaBias(
+                eta, phi, m_CalibrationStyle == "PseudoMass" ? 2 : 1, true);
+            deltaS = deltaS_nominal + fabs(deltaS_nominal - deltaS);
+            return applyCorrection(pt, charge, deltaS, 0., deltaS_nominal);
         } else if (var == OffsetDown) {
-            deltaS = -1. * m_uncOffset->GetBinContent(bin) / m_convfactor;
-            return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
+            deltaS = getSagittaBias(
+                eta, phi, m_CalibrationStyle == "PseudoMass" ? 2 : 1, true);
+            deltaS = deltaS_nominal - fabs(deltaS_nominal - deltaS);
+            return applyCorrection(pt, charge, deltaS, 0., deltaS_nominal);
         } else if (var > Nominal && binsyst > 0 && bin == binsyst) {
             if (var == statUp)
                 deltaS = m_sagittaBias->GetBinError(bin) / m_convfactor;
             if (var == statDown)
                 deltaS = -1. * m_sagittaBias->GetBinError(bin) / m_convfactor;
-            return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
+            return applyCorrection(pt, charge, deltaS, 0., deltaS_nominal);
         }
     }
     // case !isMC and !m_applyOnData
@@ -206,8 +224,9 @@ std::string SagittaCorrection::toString(SagittaCorrection::VariationType var) {
 }
 
 float SagittaCorrection::applyCorrection(float pt, int charge, float deltaS,
-                                         float deltaS_L1, bool forsyst) {
-    if (!forsyst) {
+                                         float deltaS_L1,
+                                         float deltaS_nominal) {
+    if (deltaS_nominal < -1e99) {
         if (m_CalibrationStyle == "MCP")
             return pt / (1. + deltaS * charge * pt);
         else if (m_CalibrationStyle == "Wmass")
@@ -218,12 +237,15 @@ float SagittaCorrection::applyCorrection(float pt, int charge, float deltaS,
         }
     } else {
         if (m_CalibrationStyle == "MCP")
-            return pt * (1. + deltaS * charge * pt);
+            return pt * (1. + deltaS * charge * pt) /
+                   (1. + deltaS_nominal * charge * pt);
         else if (m_CalibrationStyle == "Wmass")
-            return pt / (1. - deltaS * charge * pt);
+            return pt * (1. + deltaS_nominal * charge * pt) /
+                   (1. - deltaS * charge * pt);
         else {  // PseudoMass
             double pt_L1 = pt * (1. + deltaS_L1 * charge * pt);
-            return pt_L1 * (1. + deltaS * charge * pt_L1);
+            return pt_L1 * (1. + deltaS * charge * pt_L1) /
+                   (1. + deltaS_nominal * charge * pt_L1);
         }
     }
 }
