@@ -37,8 +37,7 @@ class SagittaCorrection {
                     std::string CalibrationType, bool applyOnData = true);
     void finalize();
 
-    double getSagittaBias(float eta, float phi, int step = 0,
-                          bool forsyst = false);
+    double getSagittaBias(float eta, float phi, int step = 0);
     float getSagittaCorrection(float pt, float eta, float phi, float charge,
                                bool isMC = false, VariationType var = Nominal,
                                int binsyst = -1);
@@ -49,7 +48,7 @@ class SagittaCorrection {
                                 std::vector<float>* mu_pt_corr);
     int getDeltaBin(double eta, double phi);
     float applyCorrection(float pt, int charge, float deltaS,
-                          float deltaS_L1 = 0., float deltaS_nominal = -9e99);
+                          float deltaS_L1 = 0., bool forsyst = false);
     bool isReady() const { return m_isReady; }
 
    private:
