@@ -9,18 +9,27 @@ TH2D* HistUtils::Convert1DTo2D(TFile* file, std::string name,
     if (!file || !file->IsOpen())
         return NULL;
     std::string histname_suffix = (suffix != "") ? name + "_" + suffix : name;
-    TH1D* h1 = (TH1D*)file->Get(histname_suffix.c_str());
-    if (!h1) {
+    TObject* h = file->Get(histname_suffix.c_str());
+
+    // check if the histogram exists
+    if (!h) {
         std::cerr << "Could not find " << histname_suffix << " in file "
                   << file->GetName() << ", falling back to " << name
                   << std::endl;
-        h1 = (TH1D*)file->Get(name.c_str());
+        h = file->Get(name.c_str());
     }
-    if (!h1) {
+    if (!h) {
         std::cerr << "Could not find " << name << " in file " << file->GetName()
                   << ", returning a null pointer." << std::endl;
         return NULL;
     }
+
+    // check if it is already a TH2D
+    if (h->InheritsFrom("TH2D"))
+        return (TH2D*)h;
+
+    // Otherwise we need to do the conversion
+    TH1D* h1 = (TH1D*)h;
 
     // Create a 2D histogram with 1 bin in the Y-axis
     TH2D* h2 = NULL;
