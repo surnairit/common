@@ -5,6 +5,8 @@
 
 #include <cmath>
 
+#include "include/HistUtils.h"
+
 SagittaCorrection::SagittaCorrection() {}
 
 SagittaCorrection::~SagittaCorrection() {
@@ -44,7 +46,7 @@ void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
         m_file_L1 = TFile::Open(filename_L1);
         m_sagittaBias_L2 = (TH1D *)m_file->Get(histo_name_sagitta.c_str());
         m_sagittaBias = (TH2D *)m_file_L1->Get(histo_name_sagitta.c_str());
-        m_uncOffset = (TH2D *)m_file_L1->Get(histo_name_sagitta.c_str());
+        m_uncOffset = Convert1DTo2D(m_file, histo_name_uncOffset, "");
         m_convfactor = 1e3;  // GeV-1 to MeV-1
         m_CalibrationStyle = "PseudoMass";
     } else {
@@ -130,14 +132,28 @@ float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
                 deltaS -= m_sagittaBias->GetBinError(bin) / m_convfactor;
             return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
         }
-    } else if (isMC && m_applyOnData) {  // NOT YET WORKING FOR PSEUDOMASS
+    } else if (isMC && m_applyOnData) {
+        // for PseudoMass, systs are only for the L2 part
+        if (m_CalibrationStyle == "PseudoMass")
+            deltaS_L1 = 0.;
+
         if (var == Nominal)
             return pt;
         else if (var == OffsetUp) {
-            deltaS = m_uncOffset->GetBinContent(bin) / m_convfactor;
+            // m_uncOffset contains the varied sag bias for Pseudomass,
+            // but the difference with nominal otherwise
+            if (m_CalibrationStyle != "PseudoMass")
+                deltaS = m_uncOffset->GetBinContent(bin) / m_convfactor;
+            else
+                deltaS += m_uncOffset->GetBinContent(bin) / m_convfactor;
             return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
         } else if (var == OffsetDown) {
-            deltaS = -1. * m_uncOffset->GetBinContent(bin) / m_convfactor;
+            // m_uncOffset contains the varied sag bias for Pseudomass,
+            // but the difference with nominal otherwise
+            if (m_CalibrationStyle != "PseudoMass")
+                deltaS = -1. * m_uncOffset->GetBinContent(bin) / m_convfactor;
+            else
+                deltaS -= m_uncOffset->GetBinContent(bin) / m_convfactor;
             return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
         } else if (var > Nominal && binsyst > 0 && bin == binsyst) {
             if (var == statUp)
