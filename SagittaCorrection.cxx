@@ -144,23 +144,35 @@ float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
             // but the difference with nominal otherwise
             if (m_CalibrationStyle != "PseudoMass")
                 deltaS = m_uncOffset->GetBinContent(bin) / m_convfactor;
-            else
-                deltaS += m_uncOffset->GetBinContent(bin) / m_convfactor;
-            return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
+            else {
+                int bin2 = m_sagittaBias_L2->FindBin(eta);
+                int bin_unc = m_uncOffset->FindBin(eta, phi);
+                float etafactor = std::cosh(eta);
+                deltaS = (m_uncOffset->GetBinContent(bin_unc) -
+                          m_sagittaBias_L2->GetBinContent(bin2)) *
+                         etafactor / m_convfactor;
+            }
+            return applyCorrection(pt, charge, deltaS, 0, true);
         } else if (var == OffsetDown) {
             // m_uncOffset contains the varied sag bias for Pseudomass,
             // but the difference with nominal otherwise
             if (m_CalibrationStyle != "PseudoMass")
                 deltaS = -1. * m_uncOffset->GetBinContent(bin) / m_convfactor;
-            else
-                deltaS -= m_uncOffset->GetBinContent(bin) / m_convfactor;
-            return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
+            else {
+                int bin2 = m_sagittaBias_L2->FindBin(eta);
+                int bin_unc = m_uncOffset->FindBin(eta, phi);
+                float etafactor = std::cosh(eta);
+                deltaS = -(m_uncOffset->GetBinContent(bin_unc) -
+                           m_sagittaBias_L2->GetBinContent(bin2)) *
+                         etafactor / m_convfactor;
+            }
+            return applyCorrection(pt, charge, deltaS, 0, true);
         } else if (var > Nominal && binsyst > 0 && bin == binsyst) {
             if (var == statUp)
                 deltaS = m_sagittaBias->GetBinError(bin) / m_convfactor;
             if (var == statDown)
                 deltaS = -1. * m_sagittaBias->GetBinError(bin) / m_convfactor;
-            return applyCorrection(pt, charge, deltaS, deltaS_L1, true);
+            return applyCorrection(pt, charge, deltaS, 0, true);
         }
     }
     // case !isMC and !m_applyOnData
