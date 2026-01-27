@@ -136,6 +136,8 @@ class MomentumCorrection {
 
     bool isReady() const { return m_isReady; }
 
+    void setDoStep2(bool dostep2 = true) { m_dostep2 = dostep2; }
+
    private:
     TFile* m_file = NULL;
 
@@ -181,6 +183,9 @@ class MomentumCorrection {
     TH2D* m_auxSigmaScatTrk = NULL;
     int m_auxSigmaScatTrkNbins = -1;
     bool m_dosyst = false;
+
+    // disable the second step of the correction
+    bool m_dostep2 = true;
 
     std::string m_CalibrationStyle;
 
