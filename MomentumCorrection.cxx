@@ -399,7 +399,8 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
             // L3
             ptcorr = pt * scale;
             // L4
-            ptcorr = ptcorr * scale2;
+            if (m_dostep2)
+                ptcorr = ptcorr * scale2;
             // Eloss (applies on p instead of pt!!)
             ptcorr += eloss / cosh(eta);
         } else {  // syst
@@ -418,7 +419,7 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
     } else {
         ptcorr = pt * scale;
     }
-    if (m_CalibrationStyle == "MCP_etaphi") {
+    if (m_CalibrationStyle == "MCP_etaphi" && m_dostep2) {
         ptcorr = ptcorr * scale2;
     }
     return ptcorr;
@@ -652,14 +653,15 @@ double MomentumCorrection::getResolutionCorrection(
         // first step
         ptcorr = scale1 * (ptTrue + (1. + beta1) * (pt - ptTrue));
         // second step
-        ptcorr =
-            scale2 * (ptTrue + (1. + beta2) * (ptcorr - ptTrue)) * m_factor;
+        if (m_dostep2)
+            ptcorr =
+                scale2 * (ptTrue + (1. + beta2) * (ptcorr - ptTrue)) * m_factor;
     } else {
         m_rn = m_random->Gaus(0., 1.);
         double sigma = getResolution(pt, eta, phi, var, binsyst);
         if (m_CalibrationStyle.starts_with("MCP")) {
             ptcorr = pt / (1. + m_rn * sigma);
-            if (m_CalibrationStyle == "MCP_etaphi") {
+            if (m_CalibrationStyle == "MCP_etaphi" && m_dostep2) {
                 double sigma2 = getResolution(pt, eta, phi, var, binsyst, true);
                 m_rn = m_random->Gaus(0., 1.);
                 ptcorr = ptcorr / (1. + m_rn * sigma2);
